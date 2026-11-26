@@ -323,3 +323,38 @@ export interface ScanRunItem {
   summary: string;
 }
 
+export type SecurityTierLevel = 1 | 2 | 3;
+
+export interface SecurityTierDescriptor {
+  level: SecurityTierLevel;
+  name: string;
+  invasive: boolean;
+  requiresUnlock: boolean;
+  description: string;
+  capabilities: string[];
+}
+
+export interface SecurityAuditRecord {
+  id: string;
+  tier: SecurityTierLevel;
+  actor: string;
+  action: string;
+  targetId: string | null;
+  outcome: 'ALLOWED' | 'BLOCKED' | 'SECURITY_EVENT';
+  reason: string;
+  createdAt: string;
+}
+
+export interface SecurityStatusPayload {
+  tiers: SecurityTierDescriptor[];
+  level3Protection: {
+    passcodeSource: 'env' | 'claimed' | 'unclaimed';
+    needsInitialClaim: boolean;
+    unlocked: boolean;
+    expiresAt: string | null;
+    actor: string | null;
+  };
+  recentAudit: SecurityAuditRecord[];
+}
+
+

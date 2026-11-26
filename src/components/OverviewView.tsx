@@ -14,6 +14,7 @@ import { InteractionMode, OverviewPayload } from '../types/apidacs';
 interface OverviewViewProps {
   overview: OverviewPayload;
   interactionMode: InteractionMode;
+  level3Unlocked: boolean;
   onModeChange: (mode: 'AUDIT' | 'MONITOR' | 'ENFORCEMENT') => void;
   onSwitchWorkspace: (workspaceId: string) => void;
   onNavigate: (
@@ -53,6 +54,7 @@ function decisionTone(decision: string): { colorClass: string; label: string } {
 export function OverviewView({
   overview,
   interactionMode,
+  level3Unlocked,
   onModeChange,
   onSwitchWorkspace,
   onNavigate,
@@ -231,7 +233,9 @@ export function OverviewView({
             </div>
 
             <div className="space-y-1">
-              <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Enforcement Mode</div>
+              <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                Enforcement Mode ({level3Unlocked ? 'L3 Unlocked' : 'L3 Protected'})
+              </div>
               <div className="inline-flex items-center p-1 bg-slate-100 dark:bg-slate-800 rounded-md">
                 {(['AUDIT', 'MONITOR', 'ENFORCEMENT'] as const).map((m) => (
                   <button

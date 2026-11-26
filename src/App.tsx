@@ -5,6 +5,7 @@ import {
   FileCode2,
   FolderGit2,
   HardDrive,
+  Lock,
   Moon,
   Network,
   Package,
@@ -13,6 +14,7 @@ import {
   Shield,
   Sliders,
   Sun,
+  Unlock,
 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { AcceptanceView } from './components/AcceptanceView';
@@ -24,6 +26,7 @@ import { FindingsView } from './components/FindingsView';
 import { OverviewView } from './components/OverviewView';
 import { ProcessingLogsView } from './components/ProcessingLogsView';
 import { ScanConfigView } from './components/ScanConfigView';
+import { SecurityGateModal } from './components/SecurityGateModal';
 import { WorkspacesView } from './components/WorkspacesView';
 import {
   FindingItem,
@@ -31,6 +34,7 @@ import {
   OverviewPayload,
   ProcessingLogEntryItem,
   ScanConfigPayload,
+  SecurityStatusPayload,
 } from './types/apidacs';
 
 type NavSection =
@@ -73,6 +77,13 @@ export default function App() {
   const [isStreaming, setIsStreaming] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  // Level 3 Authorization token stays strictly in React memory (never localStorage/sessionStorage)
+  const [level3Token, setLevel3Token] = useState<string | null>(null);
+  const [securityStatus, setSecurityStatus] = useState<SecurityStatusPayload | null>(null);
+  const [securityModalOpen, setSecurityModalOpen] = useState(false);
+  const [securityNotice, setSecurityNotice] = useState<string | null>(null);
+
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('apidacs-theme');
@@ -105,6 +116,24 @@ export default function App() {
     }
   }, [interactionMode]);
 
+  const loadSecurityStatus = useCallback(async (tokenOverride?: string | null) => {
+    const activeToken = tokenOverride !== undefined ? tokenOverride : level3Token;
+    try {
+      const res = await fetch('/api/security/status', {
+        headers: activeToken ? { Authorization: `Bearer ${activeToken}` } : undefined,
+      });
+      if (res.ok) {
+        const data = (await res.json()) as SecurityStatusPayload;
+        setSecurityStatus(data);
+        if (!data.level3Protection.unlocked && activeToken) {
+          setLevel3Token(null);
+        }
+      }
+    } catch {
+      // Non-blocking status sync
+    }
+  }, [level3Token]);
+
   const loadData = useCallback(async () => {
     try {
       setError(null);
@@ -123,7 +152,14 @@ export default function App() {
 
   useEffect(() => {
     void loadData();
-  }, [loadData]);
+    void loadSecurityStatus();
+  }, [loadData, loadSecurityStatus]);
+
+  function openSecurityGate(notice?: string) {
+    setSecurityNotice(notice || null);
+    setSecurityModalOpen(true);
+    void loadSecurityStatus();
+  }
 
   async function handleRunLiveScan(overrideConfig?: ScanConfigPayload) {
     if (isStreaming) return;
@@ -186,12 +222,25 @@ export default function App() {
   }
 
   async function handleModeChange(mode: 'AUDIT' | 'MONITOR' | 'ENFORCEMENT') {
-    await fetch('/api/mode', {
+    if (!level3Token || !securityStatus?.level3Protection.unlocked) {
+      openSecurityGate(`Changing enforcement mode to ${mode} requires Level 3 authorization.`);
+      return;
+    }
+    const res = await fetch('/api/mode', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${level3Token}`,
+      },
       body: JSON.stringify({ mode }),
     });
+    if (res.status === 403) {
+      const errData = await res.json().catch(() => ({}));
+      openSecurityGate(errData.error || 'Unlock Level 3 authorization to change enforcement mode.');
+      return;
+    }
     await loadData();
+    await loadSecurityStatus();
   }
 
   async function handleSwitchWorkspace(workspaceId: string) {
@@ -213,6 +262,8 @@ export default function App() {
     }
   }
 
+  const level3Unlocked = Boolean(level3Token && securityStatus?.level3Protection.unlocked);
+  const needsInitialClaim = securityStatus?.level3Protection.needsInitialClaim ?? false;
   const currentNavLabel = NAV_ITEMS.find((n) => n.id === section)?.label || 'Overview';
 
   return (
@@ -255,6 +306,31 @@ export default function App() {
               </button>
             ))}
           </div>
+        </div>
+
+        {/* 3-Level Security Gate Status */}
+        <div className="px-3 py-2.5 border-b border-slate-200 dark:border-slate-800 space-y-1.5 text-[11px]">
+          <div className="flex items-center justify-between px-1 text-slate-500 dark:text-slate-400">
+            <span>L1–L2 Findings &amp; Trace</span>
+            <span className="font-mono text-emerald-700 dark:text-emerald-400">Open</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => openSecurityGate()}
+            className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-md border text-xs font-medium transition-colors ${
+              level3Unlocked
+                ? 'border-emerald-300 dark:border-emerald-800/80 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300'
+                : 'border-amber-300 dark:border-amber-800/80 bg-amber-50/70 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200 hover:bg-amber-100/70 dark:hover:bg-amber-950/50'
+            }`}
+          >
+            <span className="inline-flex items-center gap-1.5 truncate">
+              {level3Unlocked ? <Unlock className="w-3.5 h-3.5 shrink-0" /> : <Lock className="w-3.5 h-3.5 shrink-0" />}
+              <span className="truncate">L3 Remediation</span>
+            </span>
+            <span className="font-mono text-[11px] shrink-0">
+              {level3Unlocked ? 'Unlocked' : needsInitialClaim ? 'Setup' : 'Locked'}
+            </span>
+          </button>
         </div>
 
         <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
@@ -364,6 +440,9 @@ export default function App() {
                   activeWorkspace={overview.activeWorkspace}
                   workspaces={overview.workspaces}
                   interactionMode={interactionMode}
+                  level3Token={level3Token}
+                  level3Unlocked={level3Unlocked}
+                  onRequestLevel3Unlock={openSecurityGate}
                   onRefresh={loadData}
                   onNavigate={(tab) => setSection(tab)}
                 />
@@ -372,6 +451,7 @@ export default function App() {
                 <OverviewView
                   overview={overview}
                   interactionMode={interactionMode}
+                  level3Unlocked={level3Unlocked}
                   onModeChange={handleModeChange}
                   onSwitchWorkspace={handleSwitchWorkspace}
                   onNavigate={(tab) => setSection(tab)}
@@ -396,7 +476,13 @@ export default function App() {
                 />
               )}
               {section === 'findings' && (
-                <FindingsView findings={findings} onRefresh={loadData} />
+                <FindingsView
+                  findings={findings}
+                  onRefresh={loadData}
+                  level3Token={level3Token}
+                  level3Unlocked={level3Unlocked}
+                  onRequestLevel3Unlock={openSecurityGate}
+                />
               )}
               {section === 'architecture' && (
                 <ArchitectureView activeTarget={overview.activeTarget} />
@@ -415,6 +501,27 @@ export default function App() {
           )}
         </main>
       </div>
+
+      <SecurityGateModal
+        open={securityModalOpen}
+        status={securityStatus}
+        notice={securityNotice}
+        level3Token={level3Token}
+        onClose={() => {
+          setSecurityModalOpen(false);
+          setSecurityNotice(null);
+        }}
+        onAuthenticated={(token, nextStatus) => {
+          setLevel3Token(token);
+          setSecurityStatus(nextStatus);
+          setSecurityNotice(null);
+          setSecurityModalOpen(false);
+        }}
+        onLocked={(nextStatus) => {
+          setLevel3Token(null);
+          setSecurityStatus(nextStatus);
+        }}
+      />
     </div>
   );
 }

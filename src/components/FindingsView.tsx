@@ -1,11 +1,27 @@
-import { CheckCircle2, FileSearch, Lock, RotateCcw, Search, ShieldCheck } from 'lucide-react';
+import {
+  CheckCircle2,
+  FileSearch,
+  Lock,
+  RotateCcw,
+  Search,
+  ShieldAlert,
+  ShieldCheck,
+  Unlock,
+} from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { FindingDetailPayload, FindingItem } from '../types/apidacs';
 
 interface FindingsViewProps {
   findings: FindingItem[];
   onRefresh: () => Promise<void>;
+  level3Token: string | null;
+  level3Unlocked: boolean;
+  onRequestLevel3Unlock: (notice?: string) => void;
 }
+
+type PendingConfirmation =
+  | { type: 'approve'; planId: string; scope: string; proposed: string }
+  | { type: 'close'; findingId: string; rationale: string };
 
 function severityColor(sev: string): string {
   switch (sev) {
@@ -19,7 +35,13 @@ function severityColor(sev: string): string {
   }
 }
 
-export function FindingsView({ findings, onRefresh }: FindingsViewProps) {
+export function FindingsView({
+  findings,
+  onRefresh,
+  level3Token,
+  level3Unlocked,
+  onRequestLevel3Unlock,
+}: FindingsViewProps) {
   const [search, setSearch] = useState('');
   const [stateFilter, setStateFilter] = useState<'ALL' | 'OPEN' | 'CLOSED' | 'STALE'>('ALL');
   const [selectedId, setSelectedId] = useState<string | null>(findings[0]?.id || null);
@@ -32,6 +54,8 @@ export function FindingsView({ findings, onRefresh }: FindingsViewProps) {
   const [dispositionChoice, setDispositionChoice] = useState('FIX_REQUIRED');
   const [classificationChoice, setClassificationChoice] = useState('DISCONNECTED_DATA_FLOW');
   const [rationaleInput, setRationaleInput] = useState('');
+  const [pendingConfirmation, setPendingConfirmation] = useState<PendingConfirmation | null>(null);
+  const [confirmChecked, setConfirmChecked] = useState(false);
 
   const filtered = findings.filter((f) => {
     if (stateFilter === 'OPEN' && f.lifecycleState === 'CLOSED') return false;
@@ -58,6 +82,8 @@ export function FindingsView({ findings, onRefresh }: FindingsViewProps) {
   async function loadDetail(id: string) {
     setLoadingDetail(true);
     setActionError(null);
+    setPendingConfirmation(null);
+    setConfirmChecked(false);
     try {
       const res = await fetch(`/api/findings/${encodeURIComponent(id)}`);
       if (res.ok) {
@@ -77,27 +103,48 @@ export function FindingsView({ findings, onRefresh }: FindingsViewProps) {
 
   useEffect(() => {
     if (selectedId) {
-      loadDetail(selectedId);
+      void loadDetail(selectedId);
     } else {
       setDetail(null);
     }
   }, [selectedId]);
 
-  async function runAction(url: string, body: Record<string, unknown>, successMsg: string) {
+  async function runAction(
+    url: string,
+    body: Record<string, unknown>,
+    successMsg: string,
+    requiresLevel3 = false,
+  ) {
     setActionError(null);
     setActionStatus(null);
+
+    if (requiresLevel3 && (!level3Unlocked || !level3Token)) {
+      onRequestLevel3Unlock('Level 3 protection active: unlock Level 3 authorization to perform remediation or gate actions.');
+      return;
+    }
+
     try {
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      if (requiresLevel3 && level3Token) {
+        headers.Authorization = `Bearer ${level3Token}`;
+      }
       const res = await fetch(url, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify(body),
       });
       const data = await res.json();
+      if (res.status === 403 && data?.code === 'LEVEL_3_LOCKED') {
+        onRequestLevel3Unlock(data.error || 'Level 3 remediation authorization required.');
+        return;
+      }
       if (!res.ok) {
         setActionError(data.error || 'Action failed');
         return;
       }
       setActionStatus(successMsg);
+      setPendingConfirmation(null);
+      setConfirmChecked(false);
       await onRefresh();
       if (selectedId) await loadDetail(selectedId);
     } catch (err) {
@@ -114,6 +161,9 @@ export function FindingsView({ findings, onRefresh }: FindingsViewProps) {
             <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
               Authoritative Finding Register ({filtered.length})
             </h2>
+            <span className="text-[11px] font-mono text-emerald-700 dark:text-emerald-400">
+              L1 Read-Only
+            </span>
           </div>
 
           <div className="relative">
@@ -231,71 +281,84 @@ export function FindingsView({ findings, onRefresh }: FindingsViewProps) {
               <button
                 type="button"
                 onClick={() =>
-                  runAction(
+                  void runAction(
                     `/api/findings/${encodeURIComponent(detail.finding.id)}/investigate`,
                     {},
                     'Completed 8-step read-only investigation.',
+                    false,
                   )
                 }
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-slate-300 dark:border-slate-700 rounded-md text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
               >
                 <FileSearch className="w-3.5 h-3.5" />
-                <span>Re-Investigate</span>
+                <span>Re-Investigate (L2 Safe)</span>
               </button>
 
               <button
                 type="button"
                 onClick={() =>
-                  runAction(
+                  void runAction(
                     `/api/findings/${encodeURIComponent(detail.finding.id)}/verify`,
                     {},
                     'Executed verification and baseline regression check.',
+                    true,
                   )
                 }
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-slate-300 dark:border-slate-700 rounded-md text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
               >
                 <ShieldCheck className="w-3.5 h-3.5" />
-                <span>Verify &amp; Check Regressions</span>
+                <span>Verify &amp; Check Regressions (L3)</span>
               </button>
 
               {detail.finding.lifecycleState !== 'CLOSED' ? (
                 <button
                   type="button"
-                  onClick={() =>
-                    runAction(
-                      `/api/findings/${encodeURIComponent(detail.finding.id)}/close`,
-                      { rationale: rationaleInput || 'Closure criteria satisfied' },
-                      'Formally closed finding with immutable closure record.',
-                    )
-                  }
+                  onClick={() => {
+                    if (!level3Unlocked) {
+                      onRequestLevel3Unlock('Unlock Level 3 authorization before closing findings.');
+                      return;
+                    }
+                    setConfirmChecked(false);
+                    setPendingConfirmation({
+                      type: 'close',
+                      findingId: detail.finding.id,
+                      rationale: rationaleInput || 'Closure criteria satisfied',
+                    });
+                  }}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-950 rounded-md hover:bg-slate-800 dark:hover:bg-white whitespace-nowrap"
                 >
                   <Lock className="w-3.5 h-3.5" />
-                  <span>Formal Closure</span>
+                  <span>Formal Closure (L3)</span>
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={() =>
-                    runAction(
+                    void runAction(
                       `/api/findings/${encodeURIComponent(detail.finding.id)}/reopen`,
                       { reason: 'Reopened via operator review' },
                       'Reopened finding into new investigation cycle.',
+                      true,
                     )
                   }
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-red-300 dark:border-red-900/70 text-red-700 dark:text-red-400 rounded-md hover:bg-red-50 dark:hover:bg-red-950/40 whitespace-nowrap"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  <span>Reopen Finding</span>
+                  <span>Reopen Finding (L3)</span>
                 </button>
               )}
             </div>
 
-            {/* Investigation & Classification Summary */}
+            {/* Level 2: Non-Invasive Investigation & Classification */}
             <div className="space-y-3">
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                01. Investigation &amp; Classification Evidence
-              </h3>
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  01. Investigation &amp; Classification Evidence
+                </h3>
+                <span className="text-[11px] font-mono text-emerald-700 dark:text-emerald-400">
+                  Level 2 · Non-Invasive
+                </span>
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 border border-slate-200 dark:border-slate-800 rounded-md p-4 bg-slate-50 dark:bg-slate-800/60 text-xs">
                 <div>
                   <div className="text-slate-500 dark:text-slate-400">Classification</div>
@@ -381,7 +444,7 @@ export function FindingsView({ findings, onRefresh }: FindingsViewProps) {
                 <button
                   type="button"
                   onClick={() =>
-                    runAction(
+                    void runAction(
                       `/api/findings/${encodeURIComponent(detail.finding.id)}/disposition`,
                       {
                         classification: classificationChoice,
@@ -390,6 +453,7 @@ export function FindingsView({ findings, onRefresh }: FindingsViewProps) {
                         rationale: rationaleInput || 'Reviewed in APIDACSI lifecycle console',
                       },
                       'Updated finding classification and disposition.',
+                      false,
                     )
                   }
                   className="px-3 py-1.5 text-xs font-medium border border-slate-300 dark:border-slate-700 rounded-md text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
@@ -406,11 +470,111 @@ export function FindingsView({ findings, onRefresh }: FindingsViewProps) {
               />
             </div>
 
-            {/* Remediation Planning & Approval Gate */}
-            <div className="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                02. Remediation Plan &amp; Authorization Gate
-              </h3>
+            {/* Level 3: Protected Remediation Planning & Approval Gate */}
+            <div className="space-y-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  02. Remediation Plan &amp; Authorization Gate
+                </h3>
+                <span
+                  className={`inline-flex items-center gap-1 text-[11px] font-mono ${
+                    level3Unlocked
+                      ? 'text-emerald-700 dark:text-emerald-400'
+                      : 'text-amber-700 dark:text-amber-400'
+                  }`}
+                >
+                  {level3Unlocked ? <Unlock className="w-3 h-3" /> : <Lock className="w-3 h-3" />}
+                  <span>{level3Unlocked ? 'Level 3 · Unlocked' : 'Level 3 · Protected'}</span>
+                </span>
+              </div>
+
+              {!level3Unlocked && (
+                <div className="p-3.5 border border-amber-300 dark:border-amber-800/80 bg-amber-50/70 dark:bg-amber-950/30 rounded-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs">
+                  <div className="flex items-start gap-2 text-amber-900 dark:text-amber-200">
+                    <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-amber-700 dark:text-amber-400" />
+                    <span>
+                      Findings and investigations are open and non-invasive. Creating, authorizing, verifying, or closing remediation requires Level 3 authorization.
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onRequestLevel3Unlock()}
+                    className="px-3 py-1.5 text-xs font-medium bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-950 rounded hover:bg-slate-800 dark:hover:bg-white whitespace-nowrap shrink-0"
+                  >
+                    Unlock Level 3
+                  </button>
+                </div>
+              )}
+
+              {/* Explicit Safety Confirmation Dialog for Authorize / Close */}
+              {pendingConfirmation && (
+                <div className="p-4 border border-amber-300 dark:border-amber-800/80 bg-amber-50 dark:bg-amber-950/40 rounded-md space-y-3 text-xs">
+                  <div className="font-semibold text-amber-900 dark:text-amber-200">
+                    {pendingConfirmation.type === 'approve'
+                      ? 'Level 3 Safety Check — Confirm Remediation Authorization'
+                      : 'Level 3 Safety Check — Confirm Formal Finding Closure'}
+                  </div>
+                  <div className="text-slate-700 dark:text-slate-300 space-y-1">
+                    {pendingConfirmation.type === 'approve' ? (
+                      <>
+                        <div>Plan: <span className="font-mono">{pendingConfirmation.planId}</span></div>
+                        <div>Scope: <span className="font-mono">{pendingConfirmation.scope}</span></div>
+                        <div>Action: {pendingConfirmation.proposed}</div>
+                      </>
+                    ) : (
+                      <>
+                        <div>Finding: <span className="font-mono">{pendingConfirmation.findingId}</span></div>
+                        <div>Rationale: {pendingConfirmation.rationale}</div>
+                      </>
+                    )}
+                  </div>
+                  <label className="flex items-center gap-2 text-slate-800 dark:text-slate-200 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={confirmChecked}
+                      onChange={(e) => setConfirmChecked(e.target.checked)}
+                    />
+                    <span>I verified the blast radius, scope limits, and rollback plan for this Level 3 action.</span>
+                  </label>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={!confirmChecked}
+                      onClick={() => {
+                        if (pendingConfirmation.type === 'approve') {
+                          void runAction(
+                            `/api/remediation/${encodeURIComponent(pendingConfirmation.planId)}/approve`,
+                            { approver: approverName, confirmed: true },
+                            `Approved remediation plan ${pendingConfirmation.planId}.`,
+                            true,
+                          );
+                        } else {
+                          void runAction(
+                            `/api/findings/${encodeURIComponent(pendingConfirmation.findingId)}/close`,
+                            { rationale: pendingConfirmation.rationale, confirmed: true },
+                            'Formally closed finding with immutable closure record.',
+                            true,
+                          );
+                        }
+                      }}
+                      className="px-3 py-1.5 text-xs font-medium bg-emerald-700 text-white rounded hover:bg-emerald-800 disabled:opacity-40 whitespace-nowrap"
+                    >
+                      Confirm &amp; Execute
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPendingConfirmation(null);
+                        setConfirmChecked(false);
+                      }}
+                      className="px-3 py-1.5 text-xs font-medium border border-slate-300 dark:border-slate-700 rounded text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              )}
+
               <div className="flex flex-col sm:flex-row gap-2">
                 <input
                   type="text"
@@ -422,15 +586,16 @@ export function FindingsView({ findings, onRefresh }: FindingsViewProps) {
                 <button
                   type="button"
                   onClick={() =>
-                    runAction(
+                    void runAction(
                       `/api/findings/${encodeURIComponent(detail.finding.id)}/plan`,
                       { proposedChanges },
                       'Created 15-point remediation plan.',
+                      true,
                     )
                   }
                   className="px-3 py-1.5 text-xs font-medium bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-950 rounded-md hover:bg-slate-800 dark:hover:bg-white whitespace-nowrap shrink-0"
                 >
-                  Create Remediation Plan
+                  Create Remediation Plan (L3)
                 </button>
               </div>
 
@@ -453,16 +618,22 @@ export function FindingsView({ findings, onRefresh }: FindingsViewProps) {
                       />
                       <button
                         type="button"
-                        onClick={() =>
-                          runAction(
-                            `/api/remediation/${encodeURIComponent(String(plan.id))}/approve`,
-                            { approver: approverName },
-                            `Approved remediation plan ${String(plan.id)}.`,
-                          )
-                        }
+                        onClick={() => {
+                          if (!level3Unlocked) {
+                            onRequestLevel3Unlock('Unlock Level 3 authorization to approve remediation plans.');
+                            return;
+                          }
+                          setConfirmChecked(false);
+                          setPendingConfirmation({
+                            type: 'approve',
+                            planId: String(plan.id),
+                            scope: String(plan.approval_scope),
+                            proposed: String(plan.proposed_changes),
+                          });
+                        }}
                         className="px-3 py-1 text-xs font-medium bg-emerald-700 text-white rounded hover:bg-emerald-800 whitespace-nowrap"
                       >
-                        Authorize Plan
+                        Authorize Plan (L3)
                       </button>
                     </div>
                   )}

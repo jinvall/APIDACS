@@ -49,6 +49,7 @@ import {
   PrimaryClassification,
   ProcessingLogInput,
 } from './src/apidacs/types.js';
+import { SecurityTierManager } from './src/apidacs/security-tiers.js';
 import {
   deleteWorkspaceById,
   getActiveWorkspace,
@@ -62,6 +63,68 @@ import {
 
 const PORT = 3000;
 const WORKSPACE_ROOT = process.cwd();
+const securityManager = new SecurityTierManager(WORKSPACE_ROOT);
+
+function requireLevel3(
+  actionName: string,
+  options: { requireConfirmation?: boolean } = {},
+): express.RequestHandler {
+  return (req, res, next) => {
+    const verified = securityManager.verifyBearerHeader(req.headers.authorization);
+    const targetId =
+      typeof req.params?.id === 'string'
+        ? req.params.id
+        : typeof req.params?.planId === 'string'
+          ? req.params.planId
+          : null;
+
+    if (!verified) {
+      securityManager.recordAudit(
+        3,
+        'unauthenticated',
+        actionName,
+        targetId,
+        'BLOCKED',
+        'Blocked Level 3 action because Level 3 remediation gate is locked.',
+      );
+      res.status(403).json({
+        error: 'Level 3 remediation authorization is locked. Unlock Level 3 in the Security Gate to continue.',
+        code: 'LEVEL_3_LOCKED',
+        tier: 3,
+        needsInitialClaim: securityManager.getPasscodeSource() === 'unclaimed',
+      });
+      return;
+    }
+
+    if (options.requireConfirmation && req.body?.confirmed !== true) {
+      securityManager.recordAudit(
+        3,
+        verified.sub,
+        actionName,
+        targetId,
+        'BLOCKED',
+        'Blocked Level 3 action without explicit remediation safety confirmation.',
+      );
+      res.status(400).json({
+        error: 'Explicit safety confirmation is required for this Level 3 action.',
+        code: 'LEVEL_3_CONFIRMATION_REQUIRED',
+        tier: 3,
+      });
+      return;
+    }
+
+    (req as express.Request & { level3Actor?: string }).level3Actor = verified.sub;
+    securityManager.recordAudit(
+      3,
+      verified.sub,
+      actionName,
+      targetId,
+      'ALLOWED',
+      `Authorized Level 3 operation (${actionName}).`,
+    );
+    next();
+  };
+}
 
 function getActiveWorkspaceInfo(): WorkspaceEntry {
   return getActiveWorkspace(WORKSPACE_ROOT);
@@ -97,6 +160,52 @@ async function startServer(): Promise<void> {
 
   const app = express();
   app.use(express.json({ limit: '25mb' }));
+
+  app.get('/api/security/status', (req, res) => {
+    try {
+      res.json(securityManager.getStatus(req.headers.authorization));
+    } catch (err) {
+      res.status(500).json({ error: (err as Error).message });
+    }
+  });
+
+  app.post('/api/security/claim', (req, res) => {
+    try {
+      const passcode = typeof req.body?.passcode === 'string' ? req.body.passcode : '';
+      const actor = typeof req.body?.actor === 'string' && req.body.actor.trim() ? req.body.actor.trim() : 'workspace-admin';
+      const issued = securityManager.claimInitialPasscode(passcode, actor);
+      res.json({
+        ok: true,
+        ...issued,
+        status: securityManager.getStatus(`Bearer ${issued.token}`),
+      });
+    } catch (err) {
+      res.status(400).json({ error: (err as Error).message });
+    }
+  });
+
+  app.post('/api/security/unlock', (req, res) => {
+    try {
+      const passcode = typeof req.body?.passcode === 'string' ? req.body.passcode : '';
+      const actor = typeof req.body?.actor === 'string' && req.body.actor.trim() ? req.body.actor.trim() : 'workspace-operator';
+      const issued = securityManager.unlockWithPasscode(passcode, actor);
+      res.json({
+        ok: true,
+        ...issued,
+        status: securityManager.getStatus(`Bearer ${issued.token}`),
+      });
+    } catch (err) {
+      res.status(401).json({ error: (err as Error).message });
+    }
+  });
+
+  app.post('/api/security/lock', (req, res) => {
+    securityManager.revokeBearerHeader(req.headers.authorization);
+    res.json({
+      ok: true,
+      status: securityManager.getStatus(undefined),
+    });
+  });
 
   app.get('/api/overview', (_req, res) => {
     try {
@@ -276,7 +385,7 @@ async function startServer(): Promise<void> {
     }
   });
 
-  app.delete('/api/workspaces/:id', (req, res) => {
+  app.delete('/api/workspaces/:id', requireLevel3('DELETE_WORKSPACE', { requireConfirmation: true }), (req, res) => {
     try {
       deleteWorkspaceById(WORKSPACE_ROOT, req.params.id);
       res.json({ ok: true });
@@ -463,7 +572,7 @@ async function startServer(): Promise<void> {
     }
   });
 
-  app.post('/api/mode', (req, res) => {
+  app.post('/api/mode', requireLevel3('SET_ENFORCEMENT_MODE'), (req, res) => {
     const mode = req.body?.mode as EnforcementMode;
     if (!Object.values(EnforcementMode).includes(mode)) {
       res.status(400).json({ error: 'Invalid enforcement mode' });
@@ -586,7 +695,7 @@ async function startServer(): Promise<void> {
     }
   });
 
-  app.post('/api/findings/:id/plan', (req, res) => {
+  app.post('/api/findings/:id/plan', requireLevel3('CREATE_REMEDIATION_PLAN'), (req, res) => {
     try {
       const proposedChanges = typeof req.body?.proposedChanges === 'string' ? req.body.proposedChanges : undefined;
       const plan = withRegistry((_reg, engine) =>
@@ -598,7 +707,7 @@ async function startServer(): Promise<void> {
     }
   });
 
-  app.post('/api/remediation/:planId/approve', (req, res) => {
+  app.post('/api/remediation/:planId/approve', requireLevel3('APPROVE_REMEDIATION_PLAN', { requireConfirmation: true }), (req, res) => {
     try {
       const cfg = loadReleaseConfig(WORKSPACE_ROOT);
       const approver =
@@ -614,7 +723,7 @@ async function startServer(): Promise<void> {
     }
   });
 
-  app.post('/api/findings/:id/verify', (req, res) => {
+  app.post('/api/findings/:id/verify', requireLevel3('VERIFY_REMEDIATION'), (req, res) => {
     try {
       const out = withRegistry((_reg, engine, root) => engine.verifyFinding(root, req.params.id, 'web-verifier'));
       res.json(out);
@@ -623,7 +732,7 @@ async function startServer(): Promise<void> {
     }
   });
 
-  app.post('/api/findings/:id/close', (req, res) => {
+  app.post('/api/findings/:id/close', requireLevel3('CLOSE_FINDING', { requireConfirmation: true }), (req, res) => {
     try {
       const rationale = typeof req.body?.rationale === 'string' ? req.body.rationale : undefined;
       const out = withRegistry((_reg, engine) =>
@@ -635,7 +744,7 @@ async function startServer(): Promise<void> {
     }
   });
 
-  app.post('/api/findings/:id/reopen', (req, res) => {
+  app.post('/api/findings/:id/reopen', requireLevel3('REOPEN_FINDING'), (req, res) => {
     try {
       const reason = typeof req.body?.reason === 'string' && req.body.reason.trim() ? req.body.reason.trim() : 'Reopened for reassessment';
       withRegistry((_reg, engine) => engine.reopenFinding(req.params.id, reason, 'web-operator'));
@@ -747,7 +856,7 @@ async function startServer(): Promise<void> {
     }
   });
 
-  app.post('/api/exceptions', (req, res) => {
+  app.post('/api/exceptions', requireLevel3('CREATE_EXCEPTION'), (req, res) => {
     try {
       const { elementRef, exceptionType, reason, scope, risk, evidence, approver, expiresAt, followUp, findingId } =
         req.body || {};
@@ -971,7 +1080,7 @@ async function startServer(): Promise<void> {
     });
   });
 
-  app.post('/api/settings/release', (req, res) => {
+  app.post('/api/settings/release', requireLevel3('UPDATE_RELEASE_SETTINGS'), (req, res) => {
     try {
       const updated = saveReleaseConfig(WORKSPACE_ROOT, req.body || {});
       res.json({ ok: true, config: updated });

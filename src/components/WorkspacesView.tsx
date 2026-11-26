@@ -25,6 +25,9 @@ interface WorkspacesViewProps {
   activeWorkspace: WorkspaceEntry;
   workspaces: WorkspaceEntry[];
   interactionMode: InteractionMode;
+  level3Token: string | null;
+  level3Unlocked: boolean;
+  onRequestLevel3Unlock: (notice?: string) => void;
   onRefresh: () => Promise<void>;
   onNavigate: (tab: 'overview' | 'config' | 'logs' | 'findings') => void;
 }
@@ -52,6 +55,9 @@ export function WorkspacesView({
   activeWorkspace,
   workspaces,
   interactionMode,
+  level3Token,
+  level3Unlocked,
+  onRequestLevel3Unlock,
   onRefresh,
   onNavigate,
 }: WorkspacesViewProps) {
@@ -70,6 +76,7 @@ export function WorkspacesView({
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
 
   const folderInputRef = useRef<HTMLInputElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -272,11 +279,27 @@ export function WorkspacesView({
   }
 
   async function handleDeleteWorkspace(id: string) {
+    if (!level3Unlocked || !level3Token) {
+      onRequestLevel3Unlock('Unlock Level 3 authorization to remove a workspace.');
+      return;
+    }
     setErrorMsg(null);
     try {
-      const res = await fetch(`/api/workspaces/${encodeURIComponent(id)}`, { method: 'DELETE' });
+      const res = await fetch(`/api/workspaces/${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${level3Token}`,
+        },
+        body: JSON.stringify({ confirmed: true }),
+      });
       const data = await res.json();
+      if (res.status === 403 && data?.code === 'LEVEL_3_LOCKED') {
+        onRequestLevel3Unlock(data.error || 'Level 3 authorization required.');
+        return;
+      }
       if (!res.ok) throw new Error(data.error || 'Delete failed');
+      setPendingDeleteId(null);
       setStatusMsg('Removed workspace from GUI catalog.');
       await onRefresh();
     } catch (err) {
@@ -390,16 +413,40 @@ export function WorkspacesView({
                             Open Workspace
                           </button>
                         )}
-                        {!ws.isBuiltin && (
-                          <button
-                            type="button"
-                            onClick={() => void handleDeleteWorkspace(ws.id)}
-                            aria-label={`Remove ${ws.name}`}
-                            className="p-1.5 text-slate-500 hover:text-red-700 dark:text-slate-400 dark:hover:text-red-400 rounded hover:bg-slate-100 dark:hover:bg-slate-800"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        )}
+                        {!ws.isBuiltin &&
+                          (pendingDeleteId === ws.id ? (
+                            <span className="inline-flex items-center gap-1">
+                              <button
+                                type="button"
+                                onClick={() => void handleDeleteWorkspace(ws.id)}
+                                className="px-2 py-1 text-[11px] font-medium bg-red-700 text-white rounded hover:bg-red-800 whitespace-nowrap"
+                              >
+                                Confirm Remove (L3)
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setPendingDeleteId(null)}
+                                className="px-2 py-1 text-[11px] border border-slate-300 dark:border-slate-700 rounded text-slate-600 dark:text-slate-300"
+                              >
+                                Cancel
+                              </button>
+                            </span>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (!level3Unlocked) {
+                                  onRequestLevel3Unlock('Unlock Level 3 authorization to remove a workspace.');
+                                  return;
+                                }
+                                setPendingDeleteId(ws.id);
+                              }}
+                              aria-label={`Remove ${ws.name}`}
+                              className="p-1.5 text-slate-500 hover:text-red-700 dark:text-slate-400 dark:hover:text-red-400 rounded hover:bg-slate-100 dark:hover:bg-slate-800"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          ))}
                       </div>
                     </td>
                   </tr>
