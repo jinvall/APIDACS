@@ -1,0 +1,5 @@
+6fc914d383a32e3876991ca12c4d5a7e9ccfb3bcd0cfcda327bf7a9c86420d82  apidacs-v1.0.0-cross-platform.zip
+a5c0c20ba28c867e80724a37025abc57463b7f6fd736b1c78739a224b067fe51  apidacs-v1.0.0-linux-amd64.deb
+c9ee900ca824b7e2b838dfc5f6302d760c2c871ee44bfe89a3f73f1508f4990e  apidacs-v1.0.0-linux-x64.tar.gz
+5cc27fc9617f05750bc71b098225baa9ecdd2bb721501a870379f03d6d7a99fd  apidacs-v1.0.0-macos-universal.zip
+fd34b22307a131b0e099d47967ee6932fe78786b6955ba5dfb90a7578e250925  apidacs-v1.0.0-windows-x64.zip

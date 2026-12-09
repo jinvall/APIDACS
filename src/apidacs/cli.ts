@@ -125,11 +125,6 @@ export async function runCli(argv: string[]): Promise<number> {
   const asJson = Boolean(flags.json);
   const projectRoot = path.resolve(typeof flags.project === 'string' ? flags.project : process.cwd());
 
-  if (flags.help || positional.length === 0 || positional[0] === 'help') {
-    printHelp();
-    return 0;
-  }
-
   const cmd = positional[0];
   const sub = positional[1];
   const arg2 = positional[2];
@@ -141,6 +136,11 @@ export async function runCli(argv: string[]): Promise<number> {
       asJson,
       () => `apidacs v1.0.0 (${plat.os}/${plat.arch}, Node ${plat.nodeVersion})`,
     );
+    return 0;
+  }
+
+  if (flags.help || positional.length === 0 || positional[0] === 'help') {
+    printHelp();
     return 0;
   }
 
@@ -224,6 +224,17 @@ export async function runCli(argv: string[]): Promise<number> {
             ? ['Review Required:', ...comp.reviewRequiredReasons.map((r) => `  - ${r}`)]
             : []),
         ].join('\n'),
+      );
+      return comp.exitCode;
+    }
+
+    if (cmd === 'status' || cmd === 'gate') {
+      const comp = engine.evaluateCompliance(projectRoot, Boolean(flags.strict));
+      printJsonOrText(
+        { project: { name: project.name, rootPath: projectRoot, mode: project.enforcementMode }, compliance: comp },
+        asJson,
+        () =>
+          `${project.name} [${project.enforcementMode}] — ${comp.decision} (exit ${comp.exitCode})\nFiles: ${comp.metrics.totalFiles} | Open Findings: ${comp.metrics.openFindings} | Regressions: ${comp.metrics.newRegressions} | Cycles: ${comp.metrics.cyclesDetected}\n${comp.summary}`,
       );
       return comp.exitCode;
     }
@@ -534,24 +545,57 @@ export async function runCli(argv: string[]): Promise<number> {
   }
 }
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 async function startStandaloneServe(projectRoot: string, port: number): Promise<number> {
   const server = http.createServer((req, res) => {
     const reg = new IntegrityRegistry(projectRoot);
     const engine = new LifecycleEngine(reg);
     try {
       const proj = reg.ensureProject(projectRoot);
-      if (req.url === '/api/health') {
+      const urlPath = (req.url || '/').split('?')[0];
+      if (urlPath === '/api/health') {
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ ok: true, platform: getPlatformContext(), project: proj }));
         return;
       }
-      if (req.url === '/api/compliance') {
+      if (urlPath === '/api/compliance') {
         const comp = engine.evaluateCompliance(projectRoot, false);
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify(comp));
         return;
       }
       const findings = engine.getFindingSummaries(proj.id);
+      if (urlPath === '/' && (req.headers.accept || '').includes('text/html')) {
+        const comp = engine.evaluateCompliance(projectRoot, false);
+        const rows = findings
+          .slice(0, 25)
+          .map(
+            (f) =>
+              `<tr><td>${escapeHtml(f.severity)}</td><td>${escapeHtml(f.ruleId)}</td><td>${escapeHtml(f.lifecycleState)}</td><td><code>${escapeHtml(f.filePath)}:${f.line}</code></td></tr>`,
+          )
+          .join('');
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+        res.end(`<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>APIDACS Local Console</title>
+<style>body{font-family:system-ui,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:32px;line-height:1.5}main{max-width:960px;margin:0 auto}h1{font-size:20px;margin:0 0 8px}p{color:#94a3b8;font-size:14px}table{width:100%;border-collapse:collapse;margin-top:20px;font-size:13px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #1e293b}code{font-family:monospace;color:#cbd5e1}.card{background:#111827;border:1px solid #1e293b;border-radius:8px;padding:20px;margin-top:16px}a{color:#93c5fd}</style>
+</head>
+<body><main>
+<h1>APIDACS Local Console — ${escapeHtml(proj.name)}</h1>
+<p>Decision: <strong>${escapeHtml(comp.decision)}</strong> · Open Findings: ${comp.metrics.openFindings} · Files: ${comp.metrics.totalFiles}</p>
+<div class="card"><div>Endpoints: <a href="/api/health">/api/health</a> · <a href="/api/compliance">/api/compliance</a> · <a href="/api/findings">/api/findings</a></div></div>
+<table><thead><tr><th>Severity</th><th>Rule</th><th>State</th><th>Location</th></tr></thead><tbody>${rows || '<tr><td colspan="4">No findings recorded.</td></tr>'}</tbody></table>
+</main></body></html>`);
+        return;
+      }
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ project: proj, findingsCount: findings.length, findings }));
     } finally {
