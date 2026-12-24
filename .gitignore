@@ -2,7 +2,18 @@ node_modules/
 build/
 dist/
 coverage/
+dist-installers/
 .DS_Store
 *.log
 .env*
 !.env.example
+
+# APIDACS runtime artifacts (do not commit)
+.apidacs/security.db
+.apidacs/security.db-wal
+.apidacs/security.db-shm
+.apidacs/workspaces.json
+.apidacs/demo-workspace/
+.apidacs/imported-workspaces/
+.apidacs/*.db-wal
+.apidacs/*.db-shm

@@ -1,6 +1,0 @@
-{
-  "name": "WhisperSense",
-  "description": "High-sensitivity audio amplification, whisper detection, forensic audio timeline, and live transcription.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
