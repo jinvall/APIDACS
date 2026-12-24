@@ -1,6 +1,9 @@
 import {
   CheckCircle2,
+  ChevronRight,
+  Code2,
   FileSearch,
+  GitBranch,
   Lock,
   RotateCcw,
   Search,
@@ -10,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { FindingDetailPayload, FindingItem } from '../types/apidacs';
+import { SuggestedFixesPanel } from './SuggestedFixesPanel';
 
 interface FindingsViewProps {
   findings: FindingItem[];
@@ -224,6 +228,18 @@ export function FindingsView({
                   <div className="mt-0.5 text-xs font-mono text-slate-500 dark:text-slate-400 truncate">
                     {f.filePath}:{f.line}
                   </div>
+                  <div className="mt-1.5 flex items-center gap-3 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                    {f.hasDeepInvestigation !== false && (
+                      <span className="text-sky-700 dark:text-sky-400">Investigation available</span>
+                    )}
+                    {typeof f.suggestedFixCount === 'number' && f.suggestedFixCount > 0 ? (
+                      <span className="text-emerald-700 dark:text-emerald-400 tabular-nums">
+                        {f.suggestedFixCount} fix proposal{f.suggestedFixCount === 1 ? '' : 's'}
+                      </span>
+                    ) : f.hasSuggestedFixes !== false ? (
+                      <span>Fixes (Tier 2)</span>
+                    ) : null}
+                  </div>
                 </button>
               );
             })}
@@ -263,6 +279,58 @@ export function FindingsView({
                 {detail.finding.filePath}:{detail.finding.line}
                 {detail.finding.notObservedInLatestScan && ' (Not observed in latest scan — awaiting validation)'}
               </div>
+
+              {/* 7-Stage Developer Workflow Progression */}
+              {(() => {
+                const canInv = detail.entitlements?.capabilities.DETAILED_INVESTIGATION ?? false;
+                const canFix = detail.entitlements?.capabilities.SUGGESTED_FIX_GENERATION ?? false;
+                const proposals = detail.fixes?.proposals ?? [];
+                const executions = detail.fixes?.executions ?? [];
+                const hasInv = canInv && (detail.investigations.length > 0 || Boolean(detail.detailedInvestigation));
+                const hasProposals = canFix && proposals.length > 0;
+                const hasDiff = proposals.some((p) => p.changes.length > 0);
+                const hasApproved = proposals.some((p) => p.status === 'APPROVED' || p.status === 'APPLIED');
+                const hasApplied = executions.some((e) => e.status === 'APPLIED');
+                const hasVerified = executions.some((e) => Boolean(e.verificationReport));
+
+                const steps = [
+                  { label: 'Finding', done: true },
+                  { label: 'Investigate', done: hasInv },
+                  { label: 'Suggested Fixes', done: hasProposals },
+                  { label: 'Review Diff', done: hasDiff },
+                  { label: 'Approve', done: hasApproved },
+                  { label: 'Apply', done: hasApplied },
+                  { label: 'Verify', done: hasVerified },
+                ];
+
+                return (
+                  <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 space-y-2">
+                    <div className="flex flex-wrap items-center gap-1 text-[11px] font-mono">
+                      {steps.map((step, i) => (
+                        <div key={step.label} className="inline-flex items-center gap-1">
+                          <span
+                            className={`px-2 py-0.5 rounded border whitespace-nowrap ${
+                              step.done
+                                ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 font-semibold'
+                                : 'border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400'
+                            }`}
+                          >
+                            {step.label}
+                          </span>
+                          {i < steps.length - 1 && (
+                            <ChevronRight className="w-3 h-3 text-slate-400 shrink-0" aria-hidden="true" />
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                    {detail.entitlements && (
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                        Active server tier: <span className="font-mono font-semibold text-slate-800 dark:text-slate-200">{detail.entitlements.tierName}</span>
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
             </div>
 
             {actionError && (
@@ -280,6 +348,7 @@ export function FindingsView({
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
+                disabled={!(detail.entitlements?.capabilities.DETAILED_INVESTIGATION ?? false)}
                 onClick={() =>
                   void runAction(
                     `/api/findings/${encodeURIComponent(detail.finding.id)}/investigate`,
@@ -288,10 +357,10 @@ export function FindingsView({
                     false,
                   )
                 }
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-slate-300 dark:border-slate-700 rounded-md text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-slate-300 dark:border-slate-700 rounded-md text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-45 whitespace-nowrap"
               >
                 <FileSearch className="w-3.5 h-3.5" />
-                <span>Re-Investigate (L2 Safe)</span>
+                <span>Re-Investigate (Tier 1 / L2 Safe)</span>
               </button>
 
               <button
@@ -386,18 +455,193 @@ export function FindingsView({
                 </div>
               </div>
 
-              {detail.evidence.length > 0 && (
-                <div className="border border-slate-200 dark:border-slate-800 rounded-md divide-y divide-slate-100 dark:divide-slate-800/80">
-                  {detail.evidence.map((ev, idx) => (
-                    <div key={idx} className="p-3 text-xs space-y-1">
-                      <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 font-mono">
-                        <span>{String(ev.evidence_type)} · {String(ev.collection_method)}</span>
-                        <span>{String(ev.stance)} ({String(ev.confidence)})</span>
-                      </div>
-                      <div className="text-slate-800 dark:text-slate-200">{String(ev.observation)}</div>
-                    </div>
-                  ))}
+              {!(detail.entitlements?.capabilities.DETAILED_INVESTIGATION ?? false) ? (
+                <div className="p-4 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 rounded-md space-y-2 text-xs text-slate-700 dark:text-slate-300">
+                  <div className="flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100">
+                    <Lock className="w-4 h-4 text-sky-600 dark:text-sky-400" />
+                    <span>Detailed investigation requires Paid Tier 1</span>
+                  </div>
+                  <p>
+                    Root-cause tracing, real source code context, upstream/downstream dependency impact, related findings, and explanatory remediation steps are unlocked in <strong>Paid Tier 1 — Investigation &amp; Findings</strong>.
+                  </p>
+                  <p className="text-slate-500 dark:text-slate-400">
+                    {detail.entitlements?.billingNotice ||
+                      'Automated billing is not configured in this build. Set APIDACS_ENTITLEMENT_TIER=PAID_TIER_1 on the server to enable detailed investigation.'}
+                  </p>
                 </div>
+              ) : (
+                <>
+                  {detail.detailedInvestigation && (
+                    <div className="space-y-3 text-xs">
+                      <div className="p-3.5 border border-slate-200 dark:border-slate-800 rounded-md space-y-2">
+                        <div>
+                          <div className="font-semibold text-slate-800 dark:text-slate-200">Technical description</div>
+                          <p className="mt-0.5 text-slate-600 dark:text-slate-400 leading-relaxed">
+                            {detail.detailedInvestigation.fullTechnicalDescription}
+                          </p>
+                        </div>
+                        <div>
+                          <div className="font-semibold text-slate-800 dark:text-slate-200">Root-cause investigation</div>
+                          <p className="mt-0.5 text-slate-600 dark:text-slate-400 leading-relaxed">
+                            {detail.detailedInvestigation.rootCauseInvestigation}
+                          </p>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                          <div>
+                            <div className="font-semibold text-slate-800 dark:text-slate-200">Why this matters</div>
+                            <p className="mt-0.5 text-slate-600 dark:text-slate-400">{detail.detailedInvestigation.whyItMatters}</p>
+                          </div>
+                          <div>
+                            <div className="font-semibold text-slate-800 dark:text-slate-200">Severity &amp; confidence assessment</div>
+                            <p className="mt-0.5 text-slate-600 dark:text-slate-400">
+                              {detail.detailedInvestigation.severityAssessment.rationale} {detail.detailedInvestigation.confidenceAssessment.rationale}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Real Source Context */}
+                      {detail.detailedInvestigation.sourceContext ? (
+                        <div className="border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+                          <div className="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 flex items-center justify-between font-mono text-[11px] text-slate-700 dark:text-slate-300">
+                            <span className="inline-flex items-center gap-1.5">
+                              <Code2 className="w-3.5 h-3.5" />
+                              <span>{detail.detailedInvestigation.sourceContext.filePath} (lines {detail.detailedInvestigation.sourceContext.startLine}–{detail.detailedInvestigation.sourceContext.endLine})</span>
+                            </span>
+                            <span className="text-slate-500">
+                              SHA-256: {detail.detailedInvestigation.sourceContext.fileSha256.slice(0, 10)}…
+                            </span>
+                          </div>
+                          <div className="overflow-x-auto bg-slate-950 font-mono text-[11px] leading-5">
+                            {detail.detailedInvestigation.sourceContext.lines.map((line) => (
+                              <div
+                                key={line.lineNumber}
+                                className={`flex whitespace-pre ${
+                                  line.isTarget ? 'bg-amber-950/60 text-amber-100' : 'text-slate-300'
+                                }`}
+                              >
+                                <span className="w-10 px-2 text-right select-none text-slate-500 border-r border-slate-800 tabular-nums shrink-0">
+                                  {line.lineNumber}
+                                </span>
+                                <span className="px-3">{line.content || ' '}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      ) : detail.detailedInvestigation.sourceContextNote ? (
+                        <div className="p-2.5 border border-slate-200 dark:border-slate-800 rounded text-slate-500 dark:text-slate-400">
+                          {detail.detailedInvestigation.sourceContextNote}
+                        </div>
+                      ) : null}
+
+                      {/* Upstream & Downstream Dependency Impact */}
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div className="border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+                          <div className="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/60 font-semibold text-slate-700 dark:text-slate-300 inline-flex items-center gap-1.5 w-full">
+                            <GitBranch className="w-3.5 h-3.5" />
+                            <span>Upstream dependents ({detail.detailedInvestigation.upstreamDependencies.length})</span>
+                          </div>
+                          {detail.detailedInvestigation.upstreamDependencies.length === 0 ? (
+                            <div className="p-3 text-slate-500 dark:text-slate-400">No inbound dependency edges recorded.</div>
+                          ) : (
+                            <div className="max-h-36 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/80 font-mono text-[11px]">
+                              {detail.detailedInvestigation.upstreamDependencies.map((d, idx) => (
+                                <div key={idx} className="px-3 py-1.5">
+                                  <div className="text-slate-800 dark:text-slate-200 truncate">{d.sourceLabel} → {d.targetLabel}</div>
+                                  <div className="text-slate-500">{d.edgeType} · {d.filePath}:{d.line}</div>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                        <div className="border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+                          <div className="px-3 py-1.5 bg-slate-50 dark:bg-slate-800/60 font-semibold text-slate-700 dark:text-slate-300 inline-flex items-center gap-1.5 w-full">
+                            <GitBranch className="w-3.5 h-3.5" />
+                            <span>Downstream dependencies ({detail.detailedInvestigation.downstreamDependencies.length})</span>
+                          </div>
+                          {detail.detailedInvestigation.downstreamDependencies.length === 0 ? (
+                            <div className="p-3 text-slate-500 dark:text-slate-400">No outbound dependency edges recorded.</div>
+                          ) : (
+                            <div className="max-h-36 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/80 font-mono text-[11px]">
+                              {detail.detailedInvestigation.downstreamDependencies.map((d, idx) => (
+                                <div key={idx} className="px-3 py-1.5">
+                                  <div className="text-slate-800 dark:text-slate-200 truncate">{d.sourceLabel} → {d.targetLabel}</div>
+                                  <div className="text-slate-500">{d.edgeType} · {d.filePath}:{d.line}</div>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Related findings & common causes */}
+                      {(detail.detailedInvestigation.relatedFindings.length > 0 ||
+                        detail.detailedInvestigation.possibleCommonCauses.length > 0) && (
+                        <div className="p-3 border border-slate-200 dark:border-slate-800 rounded-md space-y-2">
+                          <div className="font-semibold text-slate-800 dark:text-slate-200">
+                            Related findings &amp; possible common causes
+                          </div>
+                          <ul className="list-disc pl-4 text-slate-600 dark:text-slate-400 space-y-0.5">
+                            {detail.detailedInvestigation.possibleCommonCauses.map((c, i) => (
+                              <li key={i}>{c}</li>
+                            ))}
+                          </ul>
+                          {detail.detailedInvestigation.relatedFindings.length > 0 && (
+                            <div className="pt-1 flex flex-wrap gap-1.5 font-mono text-[11px]">
+                              {detail.detailedInvestigation.relatedFindings.slice(0, 6).map((rf) => (
+                                <button
+                                  key={rf.id}
+                                  type="button"
+                                  onClick={() => setSelectedId(rf.id)}
+                                  className="px-2 py-0.5 border border-slate-200 dark:border-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300"
+                                >
+                                  {rf.ruleId} · {rf.relationship}
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      )}
+
+                      {/* Explanatory Remediation (Explicitly Non-Executable) */}
+                      <div className="p-3.5 border border-sky-200 dark:border-sky-900/70 bg-sky-50/60 dark:bg-sky-950/30 rounded-md space-y-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-semibold text-sky-900 dark:text-sky-200">
+                            Recommended remediation approach
+                          </span>
+                          <span className="font-mono text-[10px] text-sky-800 dark:text-sky-300">
+                            Explanatory only · Not an executable fix
+                          </span>
+                        </div>
+                        <p className="text-sky-900/90 dark:text-sky-200/90">
+                          {detail.detailedInvestigation.explanatoryRemediation.summary}
+                        </p>
+                        <ol className="list-decimal pl-4 space-y-0.5 text-sky-900/85 dark:text-sky-200/85">
+                          {detail.detailedInvestigation.explanatoryRemediation.recommendedSteps.map((step, i) => (
+                            <li key={i}>{step}</li>
+                          ))}
+                        </ol>
+                        <p className="text-[11px] text-slate-600 dark:text-slate-400 pt-1">
+                          {detail.detailedInvestigation.explanatoryRemediation.caution}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
+                  {detail.evidence.length > 0 && (
+                    <div className="border border-slate-200 dark:border-slate-800 rounded-md divide-y divide-slate-100 dark:divide-slate-800/80">
+                      {detail.evidence.map((ev, idx) => (
+                        <div key={idx} className="p-3 text-xs space-y-1">
+                          <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 font-mono">
+                            <span>{String(ev.evidence_type)} · {String(ev.collection_method)}</span>
+                            <span>{String(ev.stance)} ({String(ev.confidence)})</span>
+                          </div>
+                          <div className="text-slate-800 dark:text-slate-200">{String(ev.observation)}</div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </>
               )}
 
               {/* Disposition Update Form */}
@@ -469,6 +713,20 @@ export function FindingsView({
                 className="w-full px-3 py-1.5 text-xs bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-md focus:outline-none focus:border-slate-400 dark:focus:border-slate-500"
               />
             </div>
+
+            {/* Paid Tier 2: Suggested Fixes & Controlled Remediation */}
+            <SuggestedFixesPanel
+              findingId={detail.finding.id}
+              bundle={detail.fixes ?? null}
+              entitlements={detail.entitlements}
+              level3Token={level3Token}
+              level3Unlocked={level3Unlocked}
+              onRequestLevel3Unlock={onRequestLevel3Unlock}
+              onChanged={async () => {
+                await onRefresh();
+                if (selectedId) await loadDetail(selectedId);
+              }}
+            />
 
             {/* Level 3: Protected Remediation Planning & Approval Gate */}
             <div className="space-y-3 pt-4 border-t border-slate-200 dark:border-slate-800">

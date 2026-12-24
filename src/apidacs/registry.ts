@@ -8,6 +8,18 @@ import {
   EnforcementMode,
   EvidenceFreshness,
   FeatureRecord,
+  FixCategory,
+  FixExecutionBackup,
+  FixExecutionRecord,
+  FixFileChange,
+  FixHistoryAction,
+  FixHistoryEvent,
+  FixProposal,
+  FixProposalStatus,
+  FixRiskLevel,
+  FixValidationResult,
+  FixValidationStatus,
+  FixVerificationReport,
   FunctionRecord,
   ImpactCategory,
   LifecycleState,
@@ -552,6 +564,76 @@ export class IntegrityRegistry {
       );
 
       CREATE INDEX IF NOT EXISTS idx_scan_logs_proj_scan ON scan_logs(project_id, scan_id, seq);
+
+      CREATE TABLE IF NOT EXISTS fix_proposals (
+        id TEXT PRIMARY KEY,
+        project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+        finding_id TEXT NOT NULL REFERENCES findings(id) ON DELETE CASCADE,
+        provider_id TEXT NOT NULL,
+        title TEXT NOT NULL,
+        category TEXT NOT NULL,
+        affected_files_json TEXT NOT NULL,
+        changes_json TEXT NOT NULL,
+        original_context TEXT NOT NULL,
+        proposed_replacement TEXT NOT NULL,
+        unified_diff TEXT NOT NULL,
+        explanation TEXT NOT NULL,
+        expected_outcome TEXT NOT NULL,
+        potential_side_effects_json TEXT NOT NULL,
+        dependent_components_json TEXT NOT NULL,
+        risk_level TEXT NOT NULL,
+        confidence_score REAL NOT NULL,
+        validation_status TEXT NOT NULL,
+        validation_result_json TEXT,
+        manual_intervention_required INTEGER NOT NULL DEFAULT 0,
+        manual_guidance TEXT,
+        status TEXT NOT NULL,
+        approved_by TEXT,
+        approved_at TEXT,
+        rejected_by TEXT,
+        rejected_at TEXT,
+        rejection_reason TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+
+      CREATE INDEX IF NOT EXISTS idx_fix_proposals_finding ON fix_proposals(finding_id, created_at);
+
+      CREATE TABLE IF NOT EXISTS fix_executions (
+        id TEXT PRIMARY KEY,
+        project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+        finding_id TEXT NOT NULL REFERENCES findings(id) ON DELETE CASCADE,
+        proposal_id TEXT NOT NULL REFERENCES fix_proposals(id) ON DELETE CASCADE,
+        actor TEXT NOT NULL,
+        authorization_ref TEXT NOT NULL,
+        status TEXT NOT NULL,
+        affected_files_json TEXT NOT NULL,
+        backups_json TEXT NOT NULL,
+        applied_at TEXT NOT NULL,
+        rolled_back_at TEXT,
+        rolled_back_by TEXT,
+        rollback_reason TEXT,
+        verification_run_id TEXT,
+        verification_json TEXT,
+        error_message TEXT
+      );
+
+      CREATE INDEX IF NOT EXISTS idx_fix_executions_finding ON fix_executions(finding_id, applied_at);
+
+      CREATE TABLE IF NOT EXISTS fix_history (
+        id TEXT PRIMARY KEY,
+        project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+        finding_id TEXT NOT NULL REFERENCES findings(id) ON DELETE CASCADE,
+        proposal_id TEXT,
+        execution_id TEXT,
+        action TEXT NOT NULL,
+        actor TEXT NOT NULL,
+        details TEXT NOT NULL,
+        metadata_json TEXT,
+        created_at TEXT NOT NULL
+      );
+
+      CREATE INDEX IF NOT EXISTS idx_fix_history_finding ON fix_history(finding_id, created_at);
     `);
 
     const existing = this.db
@@ -988,6 +1070,351 @@ export class IntegrityRegistry {
       durationMs: typeof r.duration_ms === 'number' ? r.duration_ms : r.duration_ms !== null ? Number(r.duration_ms) : null,
       message: String(r.message),
       details: safeJsonParse<Record<string, unknown> | null>(r.details_json as string | null, null),
+    }));
+  }
+
+  public upsertFixProposal(proposal: FixProposal): void {
+    this.db
+      .prepare(
+        `INSERT INTO fix_proposals (
+          id, project_id, finding_id, provider_id, title, category, affected_files_json, changes_json,
+          original_context, proposed_replacement, unified_diff, explanation, expected_outcome,
+          potential_side_effects_json, dependent_components_json, risk_level, confidence_score,
+          validation_status, validation_result_json, manual_intervention_required, manual_guidance,
+          status, approved_by, approved_at, rejected_by, rejected_at, rejection_reason,
+          created_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(id) DO UPDATE SET
+          title = excluded.title,
+          category = excluded.category,
+          affected_files_json = excluded.affected_files_json,
+          changes_json = excluded.changes_json,
+          original_context = excluded.original_context,
+          proposed_replacement = excluded.proposed_replacement,
+          unified_diff = excluded.unified_diff,
+          explanation = excluded.explanation,
+          expected_outcome = excluded.expected_outcome,
+          potential_side_effects_json = excluded.potential_side_effects_json,
+          dependent_components_json = excluded.dependent_components_json,
+          risk_level = excluded.risk_level,
+          confidence_score = excluded.confidence_score,
+          validation_status = excluded.validation_status,
+          validation_result_json = excluded.validation_result_json,
+          manual_intervention_required = excluded.manual_intervention_required,
+          manual_guidance = excluded.manual_guidance,
+          status = excluded.status,
+          approved_by = excluded.approved_by,
+          approved_at = excluded.approved_at,
+          rejected_by = excluded.rejected_by,
+          rejected_at = excluded.rejected_at,
+          rejection_reason = excluded.rejection_reason,
+          updated_at = excluded.updated_at`,
+      )
+      .run(
+        proposal.id,
+        proposal.projectId,
+        proposal.findingId,
+        proposal.providerId,
+        proposal.title,
+        proposal.category,
+        JSON.stringify(proposal.affectedFiles),
+        JSON.stringify(proposal.changes),
+        proposal.originalContext,
+        proposal.proposedReplacement,
+        proposal.unifiedDiff,
+        proposal.explanation,
+        proposal.expectedOutcome,
+        JSON.stringify(proposal.potentialSideEffects),
+        JSON.stringify(proposal.dependentComponents),
+        proposal.riskLevel,
+        proposal.confidenceScore,
+        proposal.validationStatus,
+        proposal.validationResult ? JSON.stringify(proposal.validationResult) : null,
+        proposal.manualInterventionRequired ? 1 : 0,
+        proposal.manualGuidance,
+        proposal.status,
+        proposal.approvedBy,
+        proposal.approvedAt,
+        proposal.rejectedBy,
+        proposal.rejectedAt,
+        proposal.rejectionReason,
+        proposal.createdAt,
+        proposal.updatedAt,
+      );
+  }
+
+  private mapFixProposalRow(r: Record<string, unknown>): FixProposal {
+    return {
+      id: String(r.id),
+      projectId: String(r.project_id),
+      findingId: String(r.finding_id),
+      providerId: String(r.provider_id),
+      title: String(r.title),
+      category: r.category as FixCategory,
+      affectedFiles: safeJsonParse<string[]>(r.affected_files_json as string, []),
+      changes: safeJsonParse<FixFileChange[]>(r.changes_json as string, []),
+      originalContext: String(r.original_context),
+      proposedReplacement: String(r.proposed_replacement),
+      unifiedDiff: String(r.unified_diff),
+      explanation: String(r.explanation),
+      expectedOutcome: String(r.expected_outcome),
+      potentialSideEffects: safeJsonParse<string[]>(r.potential_side_effects_json as string, []),
+      dependentComponents: safeJsonParse<string[]>(r.dependent_components_json as string, []),
+      riskLevel: r.risk_level as FixRiskLevel,
+      confidenceScore: Number(r.confidence_score),
+      validationStatus: r.validation_status as FixValidationStatus,
+      validationResult: safeJsonParse<FixValidationResult | null>(r.validation_result_json as string | null, null),
+      manualInterventionRequired: Number(r.manual_intervention_required) === 1,
+      manualGuidance: r.manual_guidance ? String(r.manual_guidance) : null,
+      status: r.status as FixProposalStatus,
+      approvedBy: r.approved_by ? String(r.approved_by) : null,
+      approvedAt: r.approved_at ? String(r.approved_at) : null,
+      rejectedBy: r.rejected_by ? String(r.rejected_by) : null,
+      rejectedAt: r.rejected_at ? String(r.rejected_at) : null,
+      rejectionReason: r.rejection_reason ? String(r.rejection_reason) : null,
+      createdAt: String(r.created_at),
+      updatedAt: String(r.updated_at),
+    };
+  }
+
+  public getFixProposal(proposalId: string): FixProposal | null {
+    const row = this.db
+      .prepare('SELECT * FROM fix_proposals WHERE id = ?')
+      .get(proposalId) as Record<string, unknown> | undefined;
+    return row ? this.mapFixProposalRow(row) : null;
+  }
+
+  public listFixProposalsForFinding(findingId: string): FixProposal[] {
+    const rows = this.db
+      .prepare('SELECT * FROM fix_proposals WHERE finding_id = ? ORDER BY created_at DESC')
+      .all(findingId) as Array<Record<string, unknown>>;
+    return rows.map((r) => this.mapFixProposalRow(r));
+  }
+
+  public countFixProposalsForFinding(findingId: string): number {
+    const row = this.db
+      .prepare('SELECT COUNT(*) as c FROM fix_proposals WHERE finding_id = ?')
+      .get(findingId) as { c: number };
+    return Number(row?.c || 0);
+  }
+
+  public updateFixProposalState(
+    proposalId: string,
+    patch: {
+      status?: FixProposalStatus;
+      validationStatus?: FixValidationStatus;
+      validationResult?: FixValidationResult | null;
+      approvedBy?: string | null;
+      approvedAt?: string | null;
+      rejectedBy?: string | null;
+      rejectedAt?: string | null;
+      rejectionReason?: string | null;
+    },
+  ): void {
+    const current = this.getFixProposal(proposalId);
+    if (!current) throw new Error(`Fix proposal not found: ${proposalId}`);
+    const now = new Date().toISOString();
+    this.db
+      .prepare(
+        `UPDATE fix_proposals SET
+          status = ?,
+          validation_status = ?,
+          validation_result_json = ?,
+          approved_by = ?,
+          approved_at = ?,
+          rejected_by = ?,
+          rejected_at = ?,
+          rejection_reason = ?,
+          updated_at = ?
+         WHERE id = ?`,
+      )
+      .run(
+        patch.status ?? current.status,
+        patch.validationStatus ?? current.validationStatus,
+        patch.validationResult !== undefined
+          ? patch.validationResult
+            ? JSON.stringify(patch.validationResult)
+            : null
+          : current.validationResult
+            ? JSON.stringify(current.validationResult)
+            : null,
+        patch.approvedBy !== undefined ? patch.approvedBy : current.approvedBy,
+        patch.approvedAt !== undefined ? patch.approvedAt : current.approvedAt,
+        patch.rejectedBy !== undefined ? patch.rejectedBy : current.rejectedBy,
+        patch.rejectedAt !== undefined ? patch.rejectedAt : current.rejectedAt,
+        patch.rejectionReason !== undefined ? patch.rejectionReason : current.rejectionReason,
+        now,
+        proposalId,
+      );
+  }
+
+  public insertFixExecution(exec: FixExecutionRecord): void {
+    this.db
+      .prepare(
+        `INSERT INTO fix_executions (
+          id, project_id, finding_id, proposal_id, actor, authorization_ref, status,
+          affected_files_json, backups_json, applied_at, rolled_back_at, rolled_back_by,
+          rollback_reason, verification_run_id, verification_json, error_message
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      )
+      .run(
+        exec.id,
+        exec.projectId,
+        exec.findingId,
+        exec.proposalId,
+        exec.actor,
+        exec.authorizationRef,
+        exec.status,
+        JSON.stringify(exec.affectedFiles),
+        JSON.stringify(exec.backups),
+        exec.appliedAt,
+        exec.rolledBackAt,
+        exec.rolledBackBy,
+        exec.rollbackReason,
+        exec.verificationRunId,
+        exec.verificationReport ? JSON.stringify(exec.verificationReport) : null,
+        exec.errorMessage,
+      );
+  }
+
+  private mapFixExecutionRow(r: Record<string, unknown>): FixExecutionRecord {
+    return {
+      id: String(r.id),
+      projectId: String(r.project_id),
+      findingId: String(r.finding_id),
+      proposalId: String(r.proposal_id),
+      actor: String(r.actor),
+      authorizationRef: String(r.authorization_ref),
+      status: r.status as FixExecutionRecord['status'],
+      affectedFiles: safeJsonParse<string[]>(r.affected_files_json as string, []),
+      backups: safeJsonParse<FixExecutionBackup[]>(r.backups_json as string, []),
+      appliedAt: String(r.applied_at),
+      rolledBackAt: r.rolled_back_at ? String(r.rolled_back_at) : null,
+      rolledBackBy: r.rolled_back_by ? String(r.rolled_back_by) : null,
+      rollbackReason: r.rollback_reason ? String(r.rollback_reason) : null,
+      verificationRunId: r.verification_run_id ? String(r.verification_run_id) : null,
+      verificationReport: safeJsonParse<FixVerificationReport | null>(r.verification_json as string | null, null),
+      errorMessage: r.error_message ? String(r.error_message) : null,
+    };
+  }
+
+  public getFixExecution(executionId: string): FixExecutionRecord | null {
+    const row = this.db
+      .prepare('SELECT * FROM fix_executions WHERE id = ?')
+      .get(executionId) as Record<string, unknown> | undefined;
+    return row ? this.mapFixExecutionRow(row) : null;
+  }
+
+  public listFixExecutionsForFinding(findingId: string): FixExecutionRecord[] {
+    const rows = this.db
+      .prepare('SELECT * FROM fix_executions WHERE finding_id = ? ORDER BY applied_at DESC')
+      .all(findingId) as Array<Record<string, unknown>>;
+    return rows.map((r) => this.mapFixExecutionRow(r));
+  }
+
+  public updateFixExecution(
+    executionId: string,
+    patch: {
+      status?: FixExecutionRecord['status'];
+      rolledBackAt?: string | null;
+      rolledBackBy?: string | null;
+      rollbackReason?: string | null;
+      verificationRunId?: string | null;
+      verificationReport?: FixVerificationReport | null;
+      errorMessage?: string | null;
+    },
+  ): void {
+    const current = this.getFixExecution(executionId);
+    if (!current) throw new Error(`Fix execution not found: ${executionId}`);
+    this.db
+      .prepare(
+        `UPDATE fix_executions SET
+          status = ?,
+          rolled_back_at = ?,
+          rolled_back_by = ?,
+          rollback_reason = ?,
+          verification_run_id = ?,
+          verification_json = ?,
+          error_message = ?
+         WHERE id = ?`,
+      )
+      .run(
+        patch.status ?? current.status,
+        patch.rolledBackAt !== undefined ? patch.rolledBackAt : current.rolledBackAt,
+        patch.rolledBackBy !== undefined ? patch.rolledBackBy : current.rolledBackBy,
+        patch.rollbackReason !== undefined ? patch.rollbackReason : current.rollbackReason,
+        patch.verificationRunId !== undefined ? patch.verificationRunId : current.verificationRunId,
+        patch.verificationReport !== undefined
+          ? patch.verificationReport
+            ? JSON.stringify(patch.verificationReport)
+            : null
+          : current.verificationReport
+            ? JSON.stringify(current.verificationReport)
+            : null,
+        patch.errorMessage !== undefined ? patch.errorMessage : current.errorMessage,
+        executionId,
+      );
+  }
+
+  public appendFixHistory(event: {
+    projectId: string;
+    findingId: string;
+    proposalId?: string | null;
+    executionId?: string | null;
+    action: FixHistoryAction;
+    actor: string;
+    details: string;
+    metadata?: Record<string, unknown> | null;
+  }): FixHistoryEvent {
+    const now = new Date().toISOString();
+    const id = stableId('fixh', event.findingId, event.action, now, Math.random().toString());
+    this.db
+      .prepare(
+        `INSERT INTO fix_history (
+          id, project_id, finding_id, proposal_id, execution_id, action, actor, details, metadata_json, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      )
+      .run(
+        id,
+        event.projectId,
+        event.findingId,
+        event.proposalId ?? null,
+        event.executionId ?? null,
+        event.action,
+        event.actor,
+        event.details,
+        event.metadata ? JSON.stringify(event.metadata) : null,
+        now,
+      );
+    return {
+      id,
+      projectId: event.projectId,
+      findingId: event.findingId,
+      proposalId: event.proposalId ?? null,
+      executionId: event.executionId ?? null,
+      action: event.action,
+      actor: event.actor,
+      details: event.details,
+      metadata: event.metadata ?? null,
+      createdAt: now,
+    };
+  }
+
+  public listFixHistoryForFinding(findingId: string): FixHistoryEvent[] {
+    const rows = this.db
+      .prepare('SELECT * FROM fix_history WHERE finding_id = ? ORDER BY created_at ASC')
+      .all(findingId) as Array<Record<string, unknown>>;
+    return rows.map((r) => ({
+      id: String(r.id),
+      projectId: String(r.project_id),
+      findingId: String(r.finding_id),
+      proposalId: r.proposal_id ? String(r.proposal_id) : null,
+      executionId: r.execution_id ? String(r.execution_id) : null,
+      action: r.action as FixHistoryAction,
+      actor: String(r.actor),
+      details: String(r.details),
+      metadata: safeJsonParse<Record<string, unknown> | null>(r.metadata_json as string | null, null),
+      createdAt: String(r.created_at),
     }));
   }
 }

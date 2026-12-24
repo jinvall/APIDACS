@@ -49,6 +49,12 @@ import {
   PrimaryClassification,
   ProcessingLogInput,
 } from './src/apidacs/types.js';
+import {
+  EntitlementCapability,
+  EntitlementManager,
+} from './src/apidacs/entitlements.js';
+import { FixEngine } from './src/apidacs/fix-engine/index.js';
+import { buildDetailedInvestigation } from './src/apidacs/investigation-details.js';
 import { SecurityTierManager } from './src/apidacs/security-tiers.js';
 import {
   deleteWorkspaceById,
@@ -64,6 +70,26 @@ import {
 const PORT = 3000;
 const WORKSPACE_ROOT = process.cwd();
 const securityManager = new SecurityTierManager(WORKSPACE_ROOT);
+const entitlementManager = new EntitlementManager();
+
+function requireCapability(capability: EntitlementCapability): express.RequestHandler {
+  return (_req, res, next) => {
+    if (!entitlementManager.hasCapability(capability)) {
+      const status = entitlementManager.getStatus();
+      const requiredTier = entitlementManager.getRequiredTier(capability);
+      res.status(403).json({
+        error: `This action requires ${requiredTier.replace(/_/g, ' ')}. Current server tier: ${status.currentTier}.`,
+        code: 'ENTITLEMENT_REQUIRED',
+        capability,
+        requiredTier,
+        currentTier: status.currentTier,
+        billingConfigured: status.billingConfigured,
+      });
+      return;
+    }
+    next();
+  };
+}
 
 function requireLevel3(
   actionName: string,
@@ -76,7 +102,11 @@ function requireLevel3(
         ? req.params.id
         : typeof req.params?.planId === 'string'
           ? req.params.planId
-          : null;
+          : typeof req.params?.proposalId === 'string'
+            ? req.params.proposalId
+            : typeof req.params?.executionId === 'string'
+              ? req.params.executionId
+              : null;
 
     if (!verified) {
       securityManager.recordAudit(
@@ -205,6 +235,10 @@ async function startServer(): Promise<void> {
       ok: true,
       status: securityManager.getStatus(undefined),
     });
+  });
+
+  app.get('/api/entitlements', (_req, res) => {
+    res.json(entitlementManager.getStatus());
   });
 
   app.get('/api/overview', (_req, res) => {
@@ -592,11 +626,17 @@ async function startServer(): Promise<void> {
 
   app.get('/api/findings', (_req, res) => {
     try {
+      const entitlements = entitlementManager.getStatus();
       const findings = withRegistry((reg, engine, root) => {
         const proj = reg.ensureProject(root);
-        return engine.getFindingSummaries(proj.id);
+        return engine.getFindingSummaries(proj.id).map((f) => ({
+          ...f,
+          hasDeepInvestigation: true,
+          hasSuggestedFixes: true,
+          suggestedFixCount: reg.countFixProposalsForFinding(f.id),
+        }));
       });
-      res.json({ findings });
+      res.json({ findings, entitlements });
     } catch (err) {
       res.status(500).json({ error: (err as Error).message });
     }
@@ -605,19 +645,28 @@ async function startServer(): Promise<void> {
   app.get('/api/findings/:id', (req, res) => {
     try {
       const id = req.params.id;
+      const canInvestigate = entitlementManager.hasCapability('DETAILED_INVESTIGATION');
+      const canSuggestFixes = entitlementManager.hasCapability('SUGGESTED_FIX_GENERATION');
+      const entitlements = entitlementManager.getStatus();
+
       const detail = withRegistry((reg, engine, root) => {
         const proj = reg.ensureProject(root);
         const finding = engine.getFindingSummaries(proj.id).find((f) => f.id === id);
         if (!finding) return null;
-        const investigations = reg.db
-          .prepare('SELECT * FROM investigations WHERE finding_id = ? ORDER BY cycle_number DESC')
-          .all(id);
-        const evidence = reg.db
-          .prepare('SELECT * FROM investigation_evidence WHERE finding_id = ? ORDER BY timestamp DESC')
-          .all(id);
-        const impact = reg.db
-          .prepare('SELECT * FROM investigation_impact WHERE finding_id = ? ORDER BY recorded_at DESC')
-          .all(id);
+
+        const suggestedFixCount = reg.countFixProposalsForFinding(id);
+        const investigations = canInvestigate
+          ? reg.db.prepare('SELECT * FROM investigations WHERE finding_id = ? ORDER BY cycle_number DESC').all(id)
+          : [];
+        const evidence = canInvestigate
+          ? reg.db.prepare('SELECT * FROM investigation_evidence WHERE finding_id = ? ORDER BY timestamp DESC').all(id)
+          : [];
+        const impact = canInvestigate
+          ? reg.db.prepare('SELECT * FROM investigation_impact WHERE finding_id = ? ORDER BY recorded_at DESC').all(id)
+          : [];
+        const detailedInvestigation = canInvestigate
+          ? buildDetailedInvestigation(reg, root, finding)
+          : null;
         const plans = reg.db
           .prepare('SELECT * FROM remediation_plans WHERE finding_id = ? ORDER BY revision DESC')
           .all(id);
@@ -643,11 +692,27 @@ async function startServer(): Promise<void> {
         const history = reg.db
           .prepare('SELECT * FROM finding_history WHERE finding_id = ? ORDER BY created_at ASC')
           .all(id);
+        const fixes = canSuggestFixes
+          ? {
+              proposals: reg.listFixProposalsForFinding(id),
+              executions: reg.listFixExecutionsForFinding(id),
+              history: reg.listFixHistoryForFinding(id),
+            }
+          : null;
+
         return {
-          finding,
+          finding: {
+            ...finding,
+            hasDeepInvestigation: true,
+            hasSuggestedFixes: true,
+            suggestedFixCount,
+          },
+          entitlements,
           investigations,
           evidence,
           impact,
+          detailedInvestigation,
+          fixes,
           plans,
           approvals,
           verifications,
@@ -667,14 +732,157 @@ async function startServer(): Promise<void> {
     }
   });
 
-  app.post('/api/findings/:id/investigate', (req, res) => {
+  app.get('/api/findings/:id/investigation', requireCapability('DETAILED_INVESTIGATION'), (req, res) => {
     try {
-      const out = withRegistry((_reg, engine) => engine.investigateFinding(req.params.id, 'HEAD', 'web-investigator'));
+      const id = req.params.id;
+      const payload = withRegistry((reg, engine, root) => {
+        const proj = reg.ensureProject(root);
+        const finding = engine.getFindingSummaries(proj.id).find((f) => f.id === id);
+        if (!finding) return null;
+        return buildDetailedInvestigation(reg, root, finding);
+      });
+      if (!payload) {
+        res.status(404).json({ error: 'Finding not found' });
+        return;
+      }
+      res.json({ investigation: payload });
+    } catch (err) {
+      res.status(500).json({ error: (err as Error).message });
+    }
+  });
+
+  app.post('/api/findings/:id/investigate', requireCapability('DETAILED_INVESTIGATION'), (req, res) => {
+    try {
+      const out = withRegistry((reg, engine, root) => {
+        const run = engine.investigateFinding(req.params.id, 'HEAD', 'web-investigator');
+        const proj = reg.ensureProject(root);
+        const finding = engine.getFindingSummaries(proj.id).find((f) => f.id === req.params.id);
+        const detailed = finding ? buildDetailedInvestigation(reg, root, finding) : null;
+        return { ...run, detailedInvestigation: detailed };
+      });
       res.json(out);
     } catch (err) {
       res.status(400).json({ error: (err as Error).message });
     }
   });
+
+  // Suggested Fixes & Controlled Remediation Endpoints (Paid Tier 2 + Level 3 Gate)
+  app.get('/api/findings/:id/fixes', requireCapability('SUGGESTED_FIX_GENERATION'), (req, res) => {
+    try {
+      const bundle = withRegistry((reg, engine) => {
+        const fixEngine = new FixEngine(reg, engine);
+        return fixEngine.getBundleForFinding(req.params.id);
+      });
+      res.json(bundle);
+    } catch (err) {
+      res.status(500).json({ error: (err as Error).message });
+    }
+  });
+
+  app.post('/api/findings/:id/fixes/generate', requireCapability('SUGGESTED_FIX_GENERATION'), (req, res) => {
+    try {
+      const bundle = withRegistry((reg, engine, root) => {
+        const fixEngine = new FixEngine(reg, engine);
+        return fixEngine.generateProposalsForFinding(root, req.params.id, 'web-fix-engine');
+      });
+      res.json(bundle);
+    } catch (err) {
+      res.status(400).json({ error: (err as Error).message });
+    }
+  });
+
+  app.post('/api/fixes/:proposalId/reject', requireCapability('SUGGESTED_FIX_GENERATION'), (req, res) => {
+    try {
+      const reason = typeof req.body?.reason === 'string' && req.body.reason.trim()
+        ? req.body.reason.trim()
+        : 'Rejected during developer review';
+      const proposal = withRegistry((reg, engine) => {
+        const fixEngine = new FixEngine(reg, engine);
+        return fixEngine.rejectProposal(req.params.proposalId, 'web-reviewer', reason);
+      });
+      res.json({ proposal });
+    } catch (err) {
+      res.status(400).json({ error: (err as Error).message });
+    }
+  });
+
+  app.post(
+    '/api/fixes/:proposalId/approve',
+    requireCapability('REMEDIATION_EXECUTION'),
+    requireLevel3('APPROVE_FIX_PROPOSAL', { requireConfirmation: true }),
+    (req, res) => {
+      try {
+        const actor = (req as express.Request & { level3Actor?: string }).level3Actor || 'workspace-operator';
+        const proposal = withRegistry((reg, engine, root) => {
+          const fixEngine = new FixEngine(reg, engine);
+          return fixEngine.approveProposal(root, req.params.proposalId, actor);
+        });
+        res.json({ proposal });
+      } catch (err) {
+        res.status(400).json({ error: (err as Error).message });
+      }
+    },
+  );
+
+  app.post(
+    '/api/fixes/:proposalId/apply',
+    requireCapability('REMEDIATION_EXECUTION'),
+    requireLevel3('APPLY_FIX_PROPOSAL', { requireConfirmation: true }),
+    (req, res) => {
+      try {
+        const actor = (req as express.Request & { level3Actor?: string }).level3Actor || 'workspace-operator';
+        const authRef = `level3:${actor}:${new Date().toISOString()}`;
+        const execution = withRegistry((reg, engine, root) => {
+          const fixEngine = new FixEngine(reg, engine);
+          return fixEngine.applyProposal(root, req.params.proposalId, actor, authRef);
+        });
+        res.json({ execution });
+      } catch (err) {
+        res.status(400).json({ error: (err as Error).message });
+      }
+    },
+  );
+
+  app.post(
+    '/api/fixes/executions/:executionId/rollback',
+    requireCapability('REMEDIATION_EXECUTION'),
+    requireLevel3('ROLLBACK_FIX_EXECUTION', { requireConfirmation: true }),
+    (req, res) => {
+      try {
+        const actor = (req as express.Request & { level3Actor?: string }).level3Actor || 'workspace-operator';
+        const reason = typeof req.body?.reason === 'string' ? req.body.reason : undefined;
+        const forceOverwriteUserEdits = req.body?.forceOverwriteUserEdits === true;
+        const execution = withRegistry((reg, engine, root) => {
+          const fixEngine = new FixEngine(reg, engine);
+          return fixEngine.rollbackExecution(root, req.params.executionId, actor, {
+            reason,
+            forceOverwriteUserEdits,
+          });
+        });
+        res.json({ execution });
+      } catch (err) {
+        res.status(400).json({ error: (err as Error).message });
+      }
+    },
+  );
+
+  app.post(
+    '/api/fixes/executions/:executionId/verify',
+    requireCapability('POST_REMEDIATION_VERIFICATION'),
+    requireLevel3('VERIFY_FIX_EXECUTION'),
+    (req, res) => {
+      try {
+        const actor = (req as express.Request & { level3Actor?: string }).level3Actor || 'workspace-verifier';
+        const out = withRegistry((reg, engine, root) => {
+          const fixEngine = new FixEngine(reg, engine);
+          return fixEngine.verifyExecution(root, req.params.executionId, actor);
+        });
+        res.json(out);
+      } catch (err) {
+        res.status(400).json({ error: (err as Error).message });
+      }
+    },
+  );
 
   app.post('/api/findings/:id/disposition', (req, res) => {
     try {
@@ -827,7 +1035,7 @@ async function startServer(): Promise<void> {
     }
   });
 
-  app.post('/api/impact', (req, res) => {
+  app.post('/api/impact', requireCapability('DEPENDENCY_IMPACT_ANALYSIS'), (req, res) => {
     const target = String(req.body?.target || '').trim();
     if (!target) {
       res.status(400).json({ error: 'Target symbol or file path is required' });

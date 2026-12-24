@@ -210,13 +210,253 @@ export interface FindingItem {
   notObservedInLatestScan: boolean;
   reopenCount: number;
   inBaseline: boolean;
+  hasDeepInvestigation?: boolean;
+  hasSuggestedFixes?: boolean;
+  suggestedFixCount?: number;
+}
+
+export type ProductTier = 'FREE' | 'PAID_TIER_1' | 'PAID_TIER_2';
+
+export type EntitlementCapability =
+  | 'FREE_AUDIT'
+  | 'DETAILED_INVESTIGATION'
+  | 'DEPENDENCY_IMPACT_ANALYSIS'
+  | 'SUGGESTED_FIX_GENERATION'
+  | 'REMEDIATION_EXECUTION'
+  | 'POST_REMEDIATION_VERIFICATION';
+
+export interface EntitlementStatusPayload {
+  currentTier: ProductTier;
+  tierName: string;
+  source: 'env' | 'override' | 'default';
+  capabilities: Record<EntitlementCapability, boolean>;
+  requiredTierForCapability: Record<EntitlementCapability, ProductTier>;
+  tiers: Array<{
+    id: ProductTier;
+    name: string;
+    tagline: string;
+    capabilities: EntitlementCapability[];
+    features: string[];
+  }>;
+  billingConfigured: boolean;
+  billingNotice: string;
+}
+
+export interface FixDiffLine {
+  type: 'context' | 'add' | 'remove';
+  oldLineNumber: number | null;
+  newLineNumber: number | null;
+  content: string;
+}
+
+export interface FixDiffHunk {
+  oldStart: number;
+  oldLines: number;
+  newStart: number;
+  newLines: number;
+  lines: FixDiffLine[];
+}
+
+export interface FixFileChange {
+  filePath: string;
+  originalSha256: string;
+  proposedSha256: string;
+  originalContext: string;
+  proposedContent: string;
+  startLine: number;
+  endLine: number;
+  hunks: FixDiffHunk[];
+  unifiedDiff: string;
+  additions: number;
+  deletions: number;
+}
+
+export interface FixValidationResult {
+  status: 'PENDING' | 'VALID' | 'INVALID' | 'STALE' | 'MANUAL_REQUIRED' | 'APPLIED' | 'ROLLED_BACK';
+  valid: boolean;
+  checkedAt: string;
+  checks: Array<{ name: string; passed: boolean; details: string }>;
+  blockingErrors: string[];
+  warnings: string[];
+}
+
+export interface FixProposalItem {
+  id: string;
+  projectId: string;
+  findingId: string;
+  providerId: string;
+  title: string;
+  category: string;
+  affectedFiles: string[];
+  changes: FixFileChange[];
+  originalContext: string;
+  proposedReplacement: string;
+  unifiedDiff: string;
+  explanation: string;
+  expectedOutcome: string;
+  potentialSideEffects: string[];
+  dependentComponents: string[];
+  riskLevel: 'LOW' | 'MEDIUM' | 'HIGH';
+  confidenceScore: number;
+  validationStatus: FixValidationResult['status'];
+  validationResult: FixValidationResult | null;
+  manualInterventionRequired: boolean;
+  manualGuidance: string | null;
+  status: 'PROPOSED' | 'APPROVED' | 'REJECTED' | 'APPLIED' | 'ROLLED_BACK' | 'FAILED';
+  approvedBy: string | null;
+  approvedAt: string | null;
+  rejectedBy: string | null;
+  rejectedAt: string | null;
+  rejectionReason: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface FixVerificationReportItem {
+  verifiedAt: string;
+  scanId: string;
+  originalFindingId: string;
+  originalFindingResolved: boolean;
+  remainingFindingsCount: number;
+  newlyIntroducedIssues: Array<{
+    id: string;
+    ruleId: string;
+    severity: string;
+    filePath: string;
+    line: number;
+    message: string;
+  }>;
+  overallStatus: 'VERIFIED_RESOLVED' | 'STILL_PRESENT' | 'REGRESSION_DETECTED';
+  summary: string;
+}
+
+export interface FixExecutionItem {
+  id: string;
+  projectId: string;
+  findingId: string;
+  proposalId: string;
+  actor: string;
+  authorizationRef: string;
+  status: 'APPLIED' | 'ROLLED_BACK' | 'FAILED';
+  affectedFiles: string[];
+  appliedAt: string;
+  rolledBackAt: string | null;
+  rolledBackBy: string | null;
+  rollbackReason: string | null;
+  verificationRunId: string | null;
+  verificationReport: FixVerificationReportItem | null;
+  errorMessage: string | null;
+}
+
+export interface FixHistoryEventItem {
+  id: string;
+  findingId: string;
+  proposalId: string | null;
+  executionId: string | null;
+  action: string;
+  actor: string;
+  details: string;
+  createdAt: string;
+}
+
+export interface FixBundlePayload {
+  proposals: FixProposalItem[];
+  executions: FixExecutionItem[];
+  history: FixHistoryEventItem[];
+}
+
+export interface DetailedInvestigationPayload {
+  findingId: string;
+  generatedAt: string;
+  fullTechnicalDescription: string;
+  rootCauseInvestigation: string;
+  location: {
+    filePath: string;
+    line: number;
+    column: number;
+    symbol: string | null;
+  };
+  sourceContext: {
+    filePath: string;
+    startLine: number;
+    endLine: number;
+    targetLine: number;
+    fileSha256: string;
+    lines: Array<{
+      lineNumber: number;
+      content: string;
+      isTarget: boolean;
+    }>;
+  } | null;
+  sourceContextNote: string | null;
+  upstreamDependencies: Array<{
+    direction: 'upstream' | 'downstream';
+    sourceLabel: string;
+    targetLabel: string;
+    edgeType: string;
+    filePath: string;
+    line: number;
+    confidence: string;
+    discoveryMethod: string;
+  }>;
+  downstreamDependencies: Array<{
+    direction: 'upstream' | 'downstream';
+    sourceLabel: string;
+    targetLabel: string;
+    edgeType: string;
+    filePath: string;
+    line: number;
+    confidence: string;
+    discoveryMethod: string;
+  }>;
+  relatedFindings: Array<{
+    id: string;
+    ruleId: string;
+    severity: string;
+    filePath: string;
+    line: number;
+    symbol: string | null;
+    relationship: string;
+  }>;
+  possibleCommonCauses: string[];
+  severityAssessment: {
+    severity: string;
+    blocking: boolean;
+    rationale: string;
+  };
+  confidenceAssessment: {
+    level: string;
+    rationale: string;
+  };
+  whyItMatters: string;
+  supportingEvidence: Array<{
+    id: string;
+    evidenceType: string;
+    collectionMethod: string;
+    locationOrSymbol: string;
+    observation: string;
+    stance: string;
+    confidence: string;
+    limitations: string | null;
+  }>;
+  explanatoryRemediation: {
+    isExecutableFix: false;
+    summary: string;
+    recommendedSteps: string[];
+    caution: string;
+  };
+  impactRecords: Array<Record<string, unknown>>;
+  investigationRuns: Array<Record<string, unknown>>;
 }
 
 export interface FindingDetailPayload {
   finding: FindingItem;
+  entitlements?: EntitlementStatusPayload;
   investigations: Array<Record<string, unknown>>;
   evidence: Array<Record<string, unknown>>;
   impact: Array<Record<string, unknown>>;
+  detailedInvestigation?: DetailedInvestigationPayload | null;
+  fixes?: FixBundlePayload | null;
   plans: Array<Record<string, unknown>>;
   approvals: Array<Record<string, unknown>>;
   verifications: Array<Record<string, unknown>>;
