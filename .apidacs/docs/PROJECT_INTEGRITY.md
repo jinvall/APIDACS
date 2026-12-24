@@ -1,22 +1,22 @@
 # Project Integrity Overview
 
-- **Project:** `applet`
+- **Project:** `APIDACS`
 - **Enforcement Mode:** `MONITOR`
-- **Last Scan ID:** `scan_c5e3dad5be4a1413`
-- **Last Scan Revision:** `working-tree` (untracked)
-- **Scan Timestamp:** `2026-11-25T23:42:46.518Z`
+- **Last Scan ID:** `scan_56cd0b6a0d9d1779`
+- **Last Scan Revision:** `de586d1` (main)
+- **Scan Timestamp:** `2026-12-09T22:37:56.870Z`
 
 ## Registry Totals
 
 | Metric | Count |
 |---|---:|
-| Source Files | 41 |
-| Tracked Variables | 986 |
-| Tracked Functions | 171 |
-| Tracked Types | 96 |
-| Feature Bindings | 109 |
-| Dependency Edges | 2612 |
-| Open Findings | 38 |
+| Source Files | 44 |
+| Tracked Variables | 1044 |
+| Tracked Functions | 193 |
+| Tracked Types | 108 |
+| Feature Bindings | 125 |
+| Dependency Edges | 2847 |
+| Open Findings | 47 |
 | Closed Findings | 0 |
 
 ## Governing Principle

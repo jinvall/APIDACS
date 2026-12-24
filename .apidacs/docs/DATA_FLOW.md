@@ -86,19 +86,25 @@
 | `injectCmd` (`scripts/build-sea.mjs`) | `CONSUMED` | spawnSync | spawnSync@scripts/build-sea.mjs:68 | unassigned | spawnSync |
 | `injectArgs` (`scripts/build-sea.mjs`) | `CONSUMED` | spawnSync | spawnSync@scripts/build-sea.mjs:68 | unassigned | spawnSync |
 | `injectRes` (`scripts/build-sea.mjs`) | `READ` | none | none | unassigned | none |
-| `PORT` (`server.ts`) | `CONSUMED` | app.listen | app.listen@server.ts:1080 | runtime-pipeline (server.ts) | app.listen |
-| `WORKSPACE_ROOT` (`server.ts`) | `TRANSFORMED` | getActiveWorkspace, loadWorkspaceCatalog, getCrossPlatformArtifactsInfo, loadWorkspaceCatalog, switchActiveWorkspace, importHostPathAsWorkspace, importUploadedFilesAsWorkspace, importGitRepoAsWorkspace, deleteWorkspaceById, listDrivesAndMounts, loadReleaseConfig, loadReleaseConfig, getCrossPlatformArtifactsInfo, buildCliBundleSync, getCrossPlatformArtifactsInfo, createDistributionZipBuffer, buildInstallersSync, getCrossPlatformArtifactsInfo, path.join, buildInstallersSync, getCrossPlatformArtifactsInfo, path.join, buildReleasePackagesSync, getCrossPlatformArtifactsInfo, path.join, loadReleaseConfig, saveReleaseConfig, getCrossPlatformArtifactsInfo, path.join | getActiveWorkspace@server.ts:67, loadWorkspaceCatalog@server.ts:105, getCrossPlatformArtifactsInfo@server.ts:113 | unassigned | getActiveWorkspace |
-| `reg` (`server.ts`) | `CONSUMED` | fn, generateAllMarkdownDocs, generateAllMarkdownDocs, generateAllMarkdownDocs, generateAllMarkdownDocs, generateAllMarkdownDocs, generateAllMarkdownDocs, generateAllMarkdownDocs, validateDocumentationConsistency, generateAllMarkdownDocs, generateAllMarkdownDocs, validateDocumentationConsistency | fn@server.ts:79, generateAllMarkdownDocs@server.ts:94, generateAllMarkdownDocs@server.ts:174 | unassigned | fn |
-| `engine` (`server.ts`) | `CONSUMED` | fn | fn@server.ts:79 | unassigned | fn |
+| `PORT` (`server.ts`) | `CONSUMED` | app.listen | app.listen@server.ts:1189 | runtime-pipeline (server.ts) | app.listen |
+| `WORKSPACE_ROOT` (`server.ts`) | `TRANSFORMED` | getActiveWorkspace, loadWorkspaceCatalog, getCrossPlatformArtifactsInfo, loadWorkspaceCatalog, switchActiveWorkspace, importHostPathAsWorkspace, importUploadedFilesAsWorkspace, importGitRepoAsWorkspace, deleteWorkspaceById, listDrivesAndMounts, loadReleaseConfig, loadReleaseConfig, getCrossPlatformArtifactsInfo, buildCliBundleSync, getCrossPlatformArtifactsInfo, createDistributionZipBuffer, buildInstallersSync, getCrossPlatformArtifactsInfo, path.join, buildInstallersSync, getCrossPlatformArtifactsInfo, path.join, buildReleasePackagesSync, getCrossPlatformArtifactsInfo, path.join, loadReleaseConfig, saveReleaseConfig, getCrossPlatformArtifactsInfo, path.join | getActiveWorkspace@server.ts:130, loadWorkspaceCatalog@server.ts:214, getCrossPlatformArtifactsInfo@server.ts:222 | unassigned | getActiveWorkspace |
+| `securityManager` (`server.ts`) | `READ` | none | none | unassigned | none |
+| `verified` (`server.ts`) | `READ` | none | none | unassigned | none |
+| `targetId` (`server.ts`) | `CONSUMED` | securityManager.recordAudit, securityManager.recordAudit, securityManager.recordAudit | securityManager.recordAudit@server.ts:86, securityManager.recordAudit@server.ts:104, securityManager.recordAudit@server.ts:121 | unassigned | securityManager.recordAudit |
+| `reg` (`server.ts`) | `CONSUMED` | fn, generateAllMarkdownDocs, generateAllMarkdownDocs, generateAllMarkdownDocs, generateAllMarkdownDocs, generateAllMarkdownDocs, generateAllMarkdownDocs, generateAllMarkdownDocs, validateDocumentationConsistency, generateAllMarkdownDocs, generateAllMarkdownDocs, validateDocumentationConsistency | fn@server.ts:142, generateAllMarkdownDocs@server.ts:157, generateAllMarkdownDocs@server.ts:283 | unassigned | fn |
+| `engine` (`server.ts`) | `CONSUMED` | fn | fn@server.ts:142 | unassigned | fn |
 | `app` (`server.ts`) | `READ` | none | none | unassigned | none |
-| `payload` (`server.ts`) | `CONSUMED` | res.json | res.json@server.ts:138 | ui-or-service-consumer (server.ts) | res.json |
+| `passcode` (`server.ts`) | `CONSUMED` | securityManager.claimInitialPasscode, securityManager.unlockWithPasscode | securityManager.claimInitialPasscode@server.ts:176, securityManager.unlockWithPasscode@server.ts:191 | unassigned | securityManager.claimInitialPasscode |
+| `actor` (`server.ts`) | `CONSUMED` | securityManager.claimInitialPasscode, securityManager.unlockWithPasscode | securityManager.claimInitialPasscode@server.ts:176, securityManager.unlockWithPasscode@server.ts:191 | unassigned | securityManager.claimInitialPasscode |
+| `issued` (`server.ts`) | `READ` | none | none | unassigned | none |
+| `payload` (`server.ts`) | `CONSUMED` | res.json | res.json@server.ts:247 | ui-or-service-consumer (server.ts) | res.json |
 | `git` (`server.ts`) | `READ` | none | none | unassigned | none |
 | `stateCounts` (`server.ts`) | `READ` | none | none | ui-or-service-consumer (server.ts) | none |
 | `classificationCounts` (`server.ts`) | `READ` | none | none | unassigned | none |
 | `f` (`server.ts`) | `READ` | none | none | unassigned | none |
 | `cls` (`server.ts`) | `READ` | none | none | unassigned | none |
-| `catalog` (`server.ts`) | `CONSUMED` | res.json | res.json@server.ts:147 | unassigned | res.json |
-| `requestedId` (`server.ts`) | `CONSUMED` | switchActiveWorkspace | switchActiveWorkspace@server.ts:161 | unassigned | switchActiveWorkspace |
+| `catalog` (`server.ts`) | `CONSUMED` | res.json | res.json@server.ts:256 | unassigned | res.json |
+| `requestedId` (`server.ts`) | `CONSUMED` | switchActiveWorkspace | switchActiveWorkspace@server.ts:270 | unassigned | switchActiveWorkspace |
 | `switched` (`server.ts`) | `READ` | none | none | unassigned | none |
 | `scanRes` (`server.ts`) | `READ` | none | none | unassigned | none |
 | `repoUrl` (`server.ts`) | `READ` | none | none | unassigned | none |
@@ -106,26 +112,26 @@
 | `workspace` (`server.ts`) | `READ` | none | none | unassigned | none |
 | `scanSummary` (`server.ts`) | `READ` | none | none | unassigned | none |
 | `drives` (`server.ts`) | `READ` | none | none | unassigned | none |
-| `targetPath` (`server.ts`) | `CONSUMED` | browseDirectory | browseDirectory@server.ts:300 | unassigned | browseDirectory |
-| `tree` (`server.ts`) | `CONSUMED` | res.json | res.json@server.ts:310 | unassigned | res.json |
+| `targetPath` (`server.ts`) | `CONSUMED` | browseDirectory | browseDirectory@server.ts:409 | unassigned | browseDirectory |
+| `tree` (`server.ts`) | `CONSUMED` | res.json | res.json@server.ts:419 | unassigned | res.json |
 | `scanId` (`server.ts`) | `READ` | none | none | unassigned | none |
 | `level` (`server.ts`) | `READ` | none | none | unassigned | none |
 | `phase` (`server.ts`) | `READ` | none | none | unassigned | none |
 | `search` (`server.ts`) | `READ` | none | none | unassigned | none |
 | `limit` (`server.ts`) | `READ` | none | none | unassigned | none |
-| `data` (`server.ts`) | `CONSUMED` | res.json | res.json@server.ts:357 | ui-or-service-consumer (server.ts) | res.json |
+| `data` (`server.ts`) | `CONSUMED` | res.json | res.json@server.ts:466 | ui-or-service-consumer (server.ts) | res.json |
 | `ws` (`server.ts`) | `READ` | none | none | unassigned | none |
 | `scans` (`server.ts`) | `READ` | none | none | unassigned | none |
 | `logs` (`server.ts`) | `READ` | none | none | unassigned | none |
 | `scanMode` (`server.ts`) | `READ` | none | none | runtime-pipeline (server.ts) | none |
 | `runCompilerCheck` (`server.ts`) | `READ` | none | none | unassigned | none |
-| `root` (`server.ts`) | `CONSUMED` | fn, reg.ensureProject, engine.runFullScanAndLifecycle, generateAllMarkdownDocs, reg.ensureProject, engine.evaluateCompliance, getGitStatus, loadScanConfig, reg.ensureProject, loadScanConfig, engine.runFullScanAndLifecycle, generateAllMarkdownDocs, reg.ensureProject, loadScanConfig, engine.runFullScanAndLifecycle, generateAllMarkdownDocs, reg.ensureProject, loadScanConfig, engine.runFullScanAndLifecycle, generateAllMarkdownDocs, reg.ensureProject, loadScanConfig, engine.runFullScanAndLifecycle, generateAllMarkdownDocs, loadScanConfig, saveScanConfig, reg.ensureProject, loadScanConfig, loadScanConfig, reg.ensureProject, reg.ensureProject, reg.ensureProject, engine.verifyFinding, reg.ensureProject, reg.ensureProject, reg.ensureProject, reg.ensureProject, reg.ensureProject, reg.ensureProject, reg.ensureProject, getDocsDir, validateDocumentationConsistency, getDocsDir, generateAllMarkdownDocs, generateAllMarkdownDocs, validateDocumentationConsistency, reg.ensureProject, engine.evaluateCompliance, loadScanConfig | fn@server.ts:79, reg.ensureProject@server.ts:88, engine.runFullScanAndLifecycle@server.ts:93 | unassigned | fn |
-| `savedConfig` (`server.ts`) | `TRANSFORMED` | mergeScanConfig, mergeScanConfig | mergeScanConfig@server.ts:368, mergeScanConfig@server.ts:417 | runtime-pipeline (server.ts) | mergeScanConfig |
+| `root` (`server.ts`) | `CONSUMED` | fn, reg.ensureProject, engine.runFullScanAndLifecycle, generateAllMarkdownDocs, reg.ensureProject, engine.evaluateCompliance, getGitStatus, loadScanConfig, reg.ensureProject, loadScanConfig, engine.runFullScanAndLifecycle, generateAllMarkdownDocs, reg.ensureProject, loadScanConfig, engine.runFullScanAndLifecycle, generateAllMarkdownDocs, reg.ensureProject, loadScanConfig, engine.runFullScanAndLifecycle, generateAllMarkdownDocs, reg.ensureProject, loadScanConfig, engine.runFullScanAndLifecycle, generateAllMarkdownDocs, loadScanConfig, saveScanConfig, reg.ensureProject, loadScanConfig, loadScanConfig, reg.ensureProject, reg.ensureProject, reg.ensureProject, engine.verifyFinding, reg.ensureProject, reg.ensureProject, reg.ensureProject, reg.ensureProject, reg.ensureProject, reg.ensureProject, reg.ensureProject, getDocsDir, validateDocumentationConsistency, getDocsDir, generateAllMarkdownDocs, generateAllMarkdownDocs, validateDocumentationConsistency, reg.ensureProject, engine.evaluateCompliance, loadScanConfig | fn@server.ts:142, reg.ensureProject@server.ts:151, engine.runFullScanAndLifecycle@server.ts:156 | unassigned | fn |
+| `savedConfig` (`server.ts`) | `TRANSFORMED` | mergeScanConfig, mergeScanConfig | mergeScanConfig@server.ts:477, mergeScanConfig@server.ts:526 | runtime-pipeline (server.ts) | mergeScanConfig |
 | `effectiveConfig` (`server.ts`) | `READ` | none | none | runtime-pipeline (server.ts) | none |
 | `docStart` (`server.ts`) | `READ` | none | none | unassigned | none |
 | `docEntry` (`server.ts`) | `READ` | none | none | unassigned | none |
-| `mode` (`server.ts`) | `CONSUMED` | includes, reg.setEnforcementMode | includes@server.ts:468, reg.setEnforcementMode@server.ts:476 | runtime-pipeline (server.ts) | includes |
-| `detail` (`server.ts`) | `CONSUMED` | res.json | res.json@server.ts:555 | unassigned | res.json |
+| `mode` (`server.ts`) | `CONSUMED` | includes, reg.setEnforcementMode | includes@server.ts:577, reg.setEnforcementMode@server.ts:585 | runtime-pipeline (server.ts) | includes |
+| `detail` (`server.ts`) | `CONSUMED` | res.json | res.json@server.ts:664 | unassigned | res.json |
 | `finding` (`server.ts`) | `READ` | none | none | unassigned | none |
 | `investigations` (`server.ts`) | `READ` | none | none | unassigned | none |
 | `evidence` (`server.ts`) | `READ` | none | none | unassigned | none |
@@ -135,46 +141,46 @@
 | `verificationResults` (`server.ts`) | `READ` | none | none | ui-or-service-consumer (server.ts) | none |
 | `regressions` (`server.ts`) | `READ` | none | none | unassigned | none |
 | `closures` (`server.ts`) | `READ` | none | none | unassigned | none |
-| `classification` (`server.ts`) | `CONSUMED` | includes, engine.setDisposition | includes@server.ts:576, engine.setDisposition@server.ts:581 | unassigned | includes |
-| `disposition` (`server.ts`) | `CONSUMED` | includes, engine.setDisposition | includes@server.ts:576, engine.setDisposition@server.ts:581 | unassigned | includes |
-| `confidence` (`server.ts`) | `CONSUMED` | engine.setDisposition | engine.setDisposition@server.ts:581 | unassigned | engine.setDisposition |
-| `proposedChanges` (`server.ts`) | `CONSUMED` | engine.createRemediationPlan | engine.createRemediationPlan@server.ts:593 | unassigned | engine.createRemediationPlan |
+| `classification` (`server.ts`) | `CONSUMED` | includes, engine.setDisposition | includes@server.ts:685, engine.setDisposition@server.ts:690 | unassigned | includes |
+| `disposition` (`server.ts`) | `CONSUMED` | includes, engine.setDisposition | includes@server.ts:685, engine.setDisposition@server.ts:690 | unassigned | includes |
+| `confidence` (`server.ts`) | `CONSUMED` | engine.setDisposition | engine.setDisposition@server.ts:690 | unassigned | engine.setDisposition |
+| `proposedChanges` (`server.ts`) | `CONSUMED` | engine.createRemediationPlan | engine.createRemediationPlan@server.ts:702 | unassigned | engine.createRemediationPlan |
 | `plan` (`server.ts`) | `READ` | none | none | unassigned | none |
 | `cfg` (`server.ts`) | `READ` | none | none | unassigned | none |
-| `approver` (`server.ts`) | `CONSUMED` | engine.approveRemediationPlan, String | engine.approveRemediationPlan@server.ts:609, String@server.ts:778 | unassigned | engine.approveRemediationPlan |
+| `approver` (`server.ts`) | `CONSUMED` | engine.approveRemediationPlan, String | engine.approveRemediationPlan@server.ts:718, String@server.ts:887 | unassigned | engine.approveRemediationPlan |
 | `approvalId` (`server.ts`) | `READ` | none | none | unassigned | none |
-| `rationale` (`server.ts`) | `CONSUMED` | engine.setDisposition, engine.closeFinding | engine.setDisposition@server.ts:581, engine.closeFinding@server.ts:630 | unassigned | engine.setDisposition |
-| `reason` (`server.ts`) | `CONSUMED` | engine.reopenFinding, String | engine.reopenFinding@server.ts:641, String@server.ts:774 | unassigned | engine.reopenFinding |
+| `rationale` (`server.ts`) | `CONSUMED` | engine.setDisposition, engine.closeFinding | engine.setDisposition@server.ts:690, engine.closeFinding@server.ts:739 | unassigned | engine.setDisposition |
+| `reason` (`server.ts`) | `CONSUMED` | engine.reopenFinding, String | engine.reopenFinding@server.ts:750, String@server.ts:883 | unassigned | engine.reopenFinding |
 | `variables` (`server.ts`) | `READ` | none | none | unassigned | none |
 | `functions` (`server.ts`) | `READ` | none | none | unassigned | none |
 | `rows` (`server.ts`) | `READ` | none | none | unassigned | none |
 | `features` (`server.ts`) | `READ` | none | none | unassigned | none |
-| `graph` (`server.ts`) | `CONSUMED` | res.json | res.json@server.ts:715 | unassigned | res.json |
+| `graph` (`server.ts`) | `CONSUMED` | res.json | res.json@server.ts:824 | unassigned | res.json |
 | `edges` (`server.ts`) | `READ` | none | none | unassigned | none |
 | `impact` (`server.ts`) | `READ` | none | none | unassigned | none |
 | `exceptions` (`server.ts`) | `READ` | none | none | unassigned | none |
-| `id` (`server.ts`) | `TRANSFORMED` | all, all, all, all, all, all, all, all, all, all | all@server.ts:505, all@server.ts:508, all@server.ts:511 | unassigned | all |
+| `id` (`server.ts`) | `TRANSFORMED` | all, all, all, all, all, all, all, all, all, all | all@server.ts:614, all@server.ts:617, all@server.ts:620 | unassigned | all |
 | `proj` (`server.ts`) | `READ` | none | none | unassigned | none |
-| `now` (`server.ts`) | `CONSUMED` | stableId, run | stableId@server.ts:761, run@server.ts:779 | unassigned | stableId |
-| `exId` (`server.ts`) | `CONSUMED` | run | run@server.ts:769, return@server.ts:783 | unassigned | run |
-| `result` (`server.ts`) | `CONSUMED` | res.json, res.json | res.json@server.ts:301, res.json@server.ts:807 | ui-or-service-consumer (server.ts) | res.json |
+| `now` (`server.ts`) | `CONSUMED` | stableId, run | stableId@server.ts:870, run@server.ts:888 | unassigned | stableId |
+| `exId` (`server.ts`) | `CONSUMED` | run | run@server.ts:878, return@server.ts:892 | unassigned | run |
+| `result` (`server.ts`) | `CONSUMED` | res.json, res.json | res.json@server.ts:410, res.json@server.ts:916 | ui-or-service-consumer (server.ts) | res.json |
 | `files` (`server.ts`) | `READ` | none | none | unassigned | none |
-| `p` (`server.ts`) | `CONSUMED` | fs.existsSync, fs.statSync | fs.existsSync@server.ts:798, fs.statSync@server.ts:802 | unassigned | fs.existsSync |
+| `p` (`server.ts`) | `CONSUMED` | fs.existsSync, fs.statSync | fs.existsSync@server.ts:907, fs.statSync@server.ts:911 | unassigned | fs.existsSync |
 | `exists` (`server.ts`) | `READ` | none | none | unassigned | none |
-| `name` (`server.ts`) | `CONSUMED` | path.join, MANDATORY_DOC_FILES.includes, resolveContainedPath | path.join@server.ts:797, MANDATORY_DOC_FILES.includes@server.ts:815, resolveContainedPath@server.ts:822 | unassigned | path.join |
+| `name` (`server.ts`) | `CONSUMED` | path.join, MANDATORY_DOC_FILES.includes, resolveContainedPath | path.join@server.ts:906, MANDATORY_DOC_FILES.includes@server.ts:924, resolveContainedPath@server.ts:931 | unassigned | path.join |
 | `content` (`server.ts`) | `READ` | none | none | unassigned | none |
-| `docsDir` (`server.ts`) | `CONSUMED` | path.join, resolveContainedPath | path.join@server.ts:797, resolveContainedPath@server.ts:822 | unassigned | path.join |
-| `docs` (`server.ts`) | `CONSUMED` | Object.keys | Object.keys@server.ts:839 | unassigned | Object.keys |
+| `docsDir` (`server.ts`) | `CONSUMED` | path.join, resolveContainedPath | path.join@server.ts:906, resolveContainedPath@server.ts:931 | unassigned | path.join |
+| `docs` (`server.ts`) | `CONSUMED` | Object.keys | Object.keys@server.ts:948 | unassigned | Object.keys |
 | `validation` (`server.ts`) | `READ` | none | none | unassigned | none |
-| `suite` (`server.ts`) | `CONSUMED` | res.json | res.json@server.ts:850 | unassigned | res.json |
-| `buffer` (`server.ts`) | `CONSUMED` | res.send | res.send@server.ts:874 | unassigned | res.send |
+| `suite` (`server.ts`) | `CONSUMED` | res.json | res.json@server.ts:959 | unassigned | res.json |
+| `buffer` (`server.ts`) | `CONSUMED` | res.send | res.send@server.ts:983 | unassigned | res.send |
 | `built` (`server.ts`) | `READ` | none | none | unassigned | none |
 | `info` (`server.ts`) | `READ` | none | none | unassigned | none |
-| `installerDir` (`server.ts`) | `CONSUMED` | resolveContainedPath, resolveContainedPath | resolveContainedPath@server.ts:891, resolveContainedPath@server.ts:911 | unassigned | resolveContainedPath |
-| `out` (`server.ts`) | `CONSUMED` | res.json, res.json, res.json, res.json, res.json | res.json@server.ts:402, res.json@server.ts:564, res.json@server.ts:620 | unassigned | res.json |
-| `filename` (`server.ts`) | `CONSUMED` | resolveContainedPath | resolveContainedPath@server.ts:934 | unassigned | resolveContainedPath |
-| `releaseDir` (`server.ts`) | `CONSUMED` | resolveContainedPath | resolveContainedPath@server.ts:934 | unassigned | resolveContainedPath |
-| `target` (`server.ts`) | `CONSUMED` | engine.analyzeChangeImpact, fs.existsSync, fs.readFileSync, fs.existsSync, res.sendFile, res.sendFile, fs.existsSync, fs.statSync, res.sendFile | engine.analyzeChangeImpact@server.ts:730, fs.existsSync@server.ts:823, fs.readFileSync@server.ts:826 | unassigned | engine.analyzeChangeImpact |
+| `installerDir` (`server.ts`) | `CONSUMED` | resolveContainedPath, resolveContainedPath | resolveContainedPath@server.ts:1000, resolveContainedPath@server.ts:1020 | unassigned | resolveContainedPath |
+| `out` (`server.ts`) | `CONSUMED` | res.json, res.json, res.json, res.json, res.json | res.json@server.ts:511, res.json@server.ts:673, res.json@server.ts:729 | unassigned | res.json |
+| `filename` (`server.ts`) | `CONSUMED` | resolveContainedPath | resolveContainedPath@server.ts:1043 | unassigned | resolveContainedPath |
+| `releaseDir` (`server.ts`) | `CONSUMED` | resolveContainedPath | resolveContainedPath@server.ts:1043 | unassigned | resolveContainedPath |
+| `target` (`server.ts`) | `CONSUMED` | engine.analyzeChangeImpact, fs.existsSync, fs.readFileSync, fs.existsSync, res.sendFile, res.sendFile, fs.existsSync, fs.statSync, res.sendFile | engine.analyzeChangeImpact@server.ts:839, fs.existsSync@server.ts:932, fs.readFileSync@server.ts:935 | unassigned | engine.analyzeChangeImpact |
 | `config` (`server.ts`) | `READ` | none | none | runtime-pipeline (server.ts) | none |
 | `geminiApiKeyConfigured` (`server.ts`) | `READ` | none | none | runtime-pipeline (server.ts) | none |
 | `signingHintMap` (`server.ts`) | `READ` | none | none | unassigned | none |
@@ -196,12 +202,15 @@
 | `delta` (`server.ts`) | `READ` | none | none | unassigned | none |
 | `formatted` (`server.ts`) | `READ` | none | none | unassigned | none |
 | `vite` (`server.ts`) | `READ` | none | none | unassigned | none |
-| `distDir` (`server.ts`) | `CONSUMED` | express.static, path.join | express.static@server.ts:1074, path.join@server.ts:1076 | unassigned | express.static |
+| `distDir` (`server.ts`) | `CONSUMED` | express.static, path.join | express.static@server.ts:1183, path.join@server.ts:1185 | unassigned | express.static |
 | `NAV_ITEMS` (`src/App.tsx`) | `READ` | none | none | ui-or-service-consumer (src/App.tsx) | none |
-| `saved` (`src/App.tsx`) | `TRANSFORMED` | none | return@src/App.tsx:66, return@src/App.tsx:79 | unassigned | return@src/App.tsx:66 |
+| `saved` (`src/App.tsx`) | `TRANSFORMED` | none | return@src/App.tsx:70, return@src/App.tsx:90 | unassigned | return@src/App.tsx:70 |
 | `root` (`src/App.tsx`) | `READ` | none | none | unassigned | none |
-| `loadData` (`src/App.tsx`) | `CONSUMED` | loadData, loadData, loadData, loadData | loadData@src/App.tsx:125, loadData@src/App.tsx:180, loadData@src/App.tsx:194 | ui-or-service-consumer (src/App.tsx) | loadData |
-| `ov` (`src/App.tsx`) | `CONSUMED` | setOverview | setOverview@src/App.tsx:115 | unassigned | setOverview |
+| `loadSecurityStatus` (`src/App.tsx`) | `CONSUMED` | loadSecurityStatus, loadSecurityStatus, loadSecurityStatus | loadSecurityStatus@src/App.tsx:155, loadSecurityStatus@src/App.tsx:161, loadSecurityStatus@src/App.tsx:243 | unassigned | loadSecurityStatus |
+| `activeToken` (`src/App.tsx`) | `READ` | none | none | unassigned | none |
+| `data` (`src/App.tsx`) | `CONSUMED` | setSecurityStatus | setSecurityStatus@src/App.tsx:127 | ui-or-service-consumer (src/App.tsx) | setSecurityStatus |
+| `loadData` (`src/App.tsx`) | `CONSUMED` | loadData, loadData, loadData, loadData | loadData@src/App.tsx:154, loadData@src/App.tsx:216, loadData@src/App.tsx:242 | ui-or-service-consumer (src/App.tsx) | loadData |
+| `ov` (`src/App.tsx`) | `CONSUMED` | setOverview | setOverview@src/App.tsx:144 | unassigned | setOverview |
 | `fnd` (`src/App.tsx`) | `READ` | none | none | unassigned | none |
 | `response` (`src/App.tsx`) | `READ` | none | none | unassigned | none |
 | `errPayload` (`src/App.tsx`) | `READ` | none | none | ui-or-service-consumer (src/App.tsx) | none |
@@ -211,10 +220,14 @@
 | `events` (`src/App.tsx`) | `READ` | none | none | unassigned | none |
 | `evt` (`src/App.tsx`) | `READ` | none | none | unassigned | none |
 | `line` (`src/App.tsx`) | `READ` | none | none | unassigned | none |
-| `payloadStr` (`src/App.tsx`) | `CONSUMED` | JSON.parse | JSON.parse@src/App.tsx:166 | ui-or-service-consumer (src/App.tsx) | JSON.parse |
+| `payloadStr` (`src/App.tsx`) | `CONSUMED` | JSON.parse | JSON.parse@src/App.tsx:202 | ui-or-service-consumer (src/App.tsx) | JSON.parse |
 | `parsed` (`src/App.tsx`) | `READ` | none | none | unassigned | none |
 | `entry` (`src/App.tsx`) | `READ` | none | none | unassigned | none |
-| `currentNavLabel` (`src/App.tsx`) | `PROPAGATED` | none | jsx@src/App.tsx:315 | unassigned | jsx@src/App.tsx:315 |
+| `res` (`src/App.tsx`) | `READ` | none | none | unassigned | none |
+| `errData` (`src/App.tsx`) | `READ` | none | none | ui-or-service-consumer (src/App.tsx) | none |
+| `level3Unlocked` (`src/App.tsx`) | `TRANSFORMED` | none | jsx@src/App.tsx:444, jsx@src/App.tsx:454, jsx@src/App.tsx:483 | unassigned | jsx@src/App.tsx:444 |
+| `needsInitialClaim` (`src/App.tsx`) | `READ` | none | none | unassigned | none |
+| `currentNavLabel` (`src/App.tsx`) | `PROPAGATED` | none | jsx@src/App.tsx:391 | unassigned | jsx@src/App.tsx:391 |
 | `Icon` (`src/App.tsx`) | `UNRESOLVED` | none | none | unassigned | none |
 | `active` (`src/App.tsx`) | `READ` | none | none | unassigned | none |
 | `DEFAULT_IGNORE_DIRS` (`src/apidacs/analyzer.ts`) | `UNRESOLVED` | none | none | unassigned | none |
@@ -411,51 +424,52 @@
 | `eqIdx` (`src/apidacs/cli.ts`) | `TRANSFORMED` | arg.slice | arg.slice@src/apidacs/cli.ts:41 | unassigned | arg.slice |
 | `key` (`src/apidacs/cli.ts`) | `READ` | none | none | unassigned | none |
 | `next` (`src/apidacs/cli.ts`) | `READ` | none | none | unassigned | none |
-| `asJson` (`src/apidacs/cli.ts`) | `CONSUMED` | printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText | printJsonOrText@src/apidacs/cli.ts:141, printJsonOrText@src/apidacs/cli.ts:149, printJsonOrText@src/apidacs/cli.ts:163 | unassigned | printJsonOrText |
-| `projectRoot` (`src/apidacs/cli.ts`) | `CONSUMED` | installGitHooks, startStandaloneServe, registry.ensureProject, engine.runFullScanAndLifecycle, generateAllMarkdownDocs, engine.runFullScanAndLifecycle, generateAllMarkdownDocs, engine.evaluateCompliance, engine.runFullScanAndLifecycle, generateAllMarkdownDocs, engine.runFullScanAndLifecycle, engine.verifyFinding, getGitStatus, engine.evaluateCompliance, validateDocumentationConsistency, generateAllMarkdownDocs, reg.ensureProject, engine.evaluateCompliance | installGitHooks@src/apidacs/cli.ts:162, startStandaloneServe@src/apidacs/cli.ts:173, registry.ensureProject@src/apidacs/cli.ts:178 | unassigned | installGitHooks |
+| `asJson` (`src/apidacs/cli.ts`) | `CONSUMED` | printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText | printJsonOrText@src/apidacs/cli.ts:136, printJsonOrText@src/apidacs/cli.ts:149, printJsonOrText@src/apidacs/cli.ts:163 | unassigned | printJsonOrText |
+| `projectRoot` (`src/apidacs/cli.ts`) | `CONSUMED` | installGitHooks, startStandaloneServe, registry.ensureProject, engine.runFullScanAndLifecycle, generateAllMarkdownDocs, engine.runFullScanAndLifecycle, generateAllMarkdownDocs, engine.evaluateCompliance, engine.evaluateCompliance, engine.runFullScanAndLifecycle, generateAllMarkdownDocs, engine.runFullScanAndLifecycle, engine.verifyFinding, getGitStatus, engine.evaluateCompliance, validateDocumentationConsistency, generateAllMarkdownDocs, reg.ensureProject, engine.evaluateCompliance, engine.evaluateCompliance | installGitHooks@src/apidacs/cli.ts:162, startStandaloneServe@src/apidacs/cli.ts:173, registry.ensureProject@src/apidacs/cli.ts:178 | unassigned | installGitHooks |
 | `cmd` (`src/apidacs/cli.ts`) | `READ` | none | none | unassigned | none |
 | `sub` (`src/apidacs/cli.ts`) | `READ` | none | none | unassigned | none |
-| `arg2` (`src/apidacs/cli.ts`) | `TRANSFORMED` | all, all, all, all, engine.setDisposition, engine.closeFinding, engine.reopenFinding, engine.investigateFinding, all, engine.createRemediationPlan, engine.approveRemediationPlan, get, engine.verifyFinding, includes, includes, engine.analyzeChangeImpact | all@src/apidacs/cli.ts:291, all@src/apidacs/cli.ts:292, all@src/apidacs/cli.ts:295 | unassigned | all |
+| `arg2` (`src/apidacs/cli.ts`) | `TRANSFORMED` | all, all, all, all, engine.setDisposition, engine.closeFinding, engine.reopenFinding, engine.investigateFinding, all, engine.createRemediationPlan, engine.approveRemediationPlan, get, engine.verifyFinding, includes, includes, engine.analyzeChangeImpact | all@src/apidacs/cli.ts:302, all@src/apidacs/cli.ts:303, all@src/apidacs/cli.ts:306 | unassigned | all |
 | `plat` (`src/apidacs/cli.ts`) | `READ` | none | none | unassigned | none |
 | `lines` (`src/apidacs/cli.ts`) | `READ` | none | none | unassigned | none |
-| `port` (`src/apidacs/cli.ts`) | `CONSUMED` | startStandaloneServe, server.listen | startStandaloneServe@src/apidacs/cli.ts:173, server.listen@src/apidacs/cli.ts:563 | runtime-pipeline (src/apidacs/cli.ts) | startStandaloneServe |
-| `registry` (`src/apidacs/cli.ts`) | `CONSUMED` | generateAllMarkdownDocs, generateAllMarkdownDocs, generateAllMarkdownDocs, validateDocumentationConsistency, generateAllMarkdownDocs | generateAllMarkdownDocs@src/apidacs/cli.ts:188, generateAllMarkdownDocs@src/apidacs/cli.ts:214, generateAllMarkdownDocs@src/apidacs/cli.ts:247 | unassigned | generateAllMarkdownDocs |
+| `port` (`src/apidacs/cli.ts`) | `CONSUMED` | startStandaloneServe, server.listen | startStandaloneServe@src/apidacs/cli.ts:173, server.listen@src/apidacs/cli.ts:607 | runtime-pipeline (src/apidacs/cli.ts) | startStandaloneServe |
+| `registry` (`src/apidacs/cli.ts`) | `CONSUMED` | generateAllMarkdownDocs, generateAllMarkdownDocs, generateAllMarkdownDocs, validateDocumentationConsistency, generateAllMarkdownDocs | generateAllMarkdownDocs@src/apidacs/cli.ts:188, generateAllMarkdownDocs@src/apidacs/cli.ts:214, generateAllMarkdownDocs@src/apidacs/cli.ts:258 | unassigned | generateAllMarkdownDocs |
 | `project` (`src/apidacs/cli.ts`) | `READ` | none | none | unassigned | none |
 | `scanRes` (`src/apidacs/cli.ts`) | `READ` | none | none | unassigned | none |
 | `dest` (`src/apidacs/cli.ts`) | `READ` | none | none | unassigned | none |
-| `byState` (`src/apidacs/cli.ts`) | `CONSUMED` | Object.entries | Object.entries@src/apidacs/cli.ts:264 | ui-or-service-consumer (src/apidacs/cli.ts) | Object.entries |
-| `summary` (`src/apidacs/cli.ts`) | `CONSUMED` | printJsonOrText | printJsonOrText@src/apidacs/cli.ts:262 | unassigned | printJsonOrText |
+| `byState` (`src/apidacs/cli.ts`) | `CONSUMED` | Object.entries | Object.entries@src/apidacs/cli.ts:275 | ui-or-service-consumer (src/apidacs/cli.ts) | Object.entries |
+| `summary` (`src/apidacs/cli.ts`) | `CONSUMED` | printJsonOrText | printJsonOrText@src/apidacs/cli.ts:273 | unassigned | printJsonOrText |
 | `inv` (`src/apidacs/cli.ts`) | `READ` | none | none | unassigned | none |
-| `hist` (`src/apidacs/cli.ts`) | `CONSUMED` | printJsonOrText | printJsonOrText@src/apidacs/cli.ts:305 | unassigned | printJsonOrText |
-| `cls` (`src/apidacs/cli.ts`) | `CONSUMED` | engine.setDisposition | engine.setDisposition@src/apidacs/cli.ts:315 | unassigned | engine.setDisposition |
-| `disp` (`src/apidacs/cli.ts`) | `CONSUMED` | engine.setDisposition | engine.setDisposition@src/apidacs/cli.ts:315 | unassigned | engine.setDisposition |
-| `conf` (`src/apidacs/cli.ts`) | `CONSUMED` | engine.setDisposition | engine.setDisposition@src/apidacs/cli.ts:315 | unassigned | engine.setDisposition |
-| `rat` (`src/apidacs/cli.ts`) | `CONSUMED` | engine.setDisposition | engine.setDisposition@src/apidacs/cli.ts:315 | unassigned | engine.setDisposition |
-| `f` (`src/apidacs/cli.ts`) | `CONSUMED` | engine.analyzeChangeImpact | engine.analyzeChangeImpact@src/apidacs/cli.ts:482 | unassigned | engine.analyzeChangeImpact |
-| `reason` (`src/apidacs/cli.ts`) | `CONSUMED` | engine.reopenFinding | engine.reopenFinding@src/apidacs/cli.ts:337 | unassigned | engine.reopenFinding |
+| `hist` (`src/apidacs/cli.ts`) | `CONSUMED` | printJsonOrText | printJsonOrText@src/apidacs/cli.ts:316 | unassigned | printJsonOrText |
+| `cls` (`src/apidacs/cli.ts`) | `CONSUMED` | engine.setDisposition | engine.setDisposition@src/apidacs/cli.ts:326 | unassigned | engine.setDisposition |
+| `disp` (`src/apidacs/cli.ts`) | `CONSUMED` | engine.setDisposition | engine.setDisposition@src/apidacs/cli.ts:326 | unassigned | engine.setDisposition |
+| `conf` (`src/apidacs/cli.ts`) | `CONSUMED` | engine.setDisposition | engine.setDisposition@src/apidacs/cli.ts:326 | unassigned | engine.setDisposition |
+| `rat` (`src/apidacs/cli.ts`) | `CONSUMED` | engine.setDisposition | engine.setDisposition@src/apidacs/cli.ts:326 | unassigned | engine.setDisposition |
+| `f` (`src/apidacs/cli.ts`) | `CONSUMED` | engine.analyzeChangeImpact | engine.analyzeChangeImpact@src/apidacs/cli.ts:493 | unassigned | engine.analyzeChangeImpact |
+| `reason` (`src/apidacs/cli.ts`) | `CONSUMED` | engine.reopenFinding | engine.reopenFinding@src/apidacs/cli.ts:348 | unassigned | engine.reopenFinding |
 | `r` (`src/apidacs/cli.ts`) | `READ` | none | none | unassigned | none |
-| `ev` (`src/apidacs/cli.ts`) | `CONSUMED` | printJsonOrText, JSON.stringify | printJsonOrText@src/apidacs/cli.ts:373, JSON.stringify@src/apidacs/cli.ts:373 | unassigned | printJsonOrText |
+| `ev` (`src/apidacs/cli.ts`) | `CONSUMED` | printJsonOrText, JSON.stringify | printJsonOrText@src/apidacs/cli.ts:384, JSON.stringify@src/apidacs/cli.ts:384 | unassigned | printJsonOrText |
 | `apprId` (`src/apidacs/cli.ts`) | `READ` | none | none | unassigned | none |
-| `plans` (`src/apidacs/cli.ts`) | `CONSUMED` | printJsonOrText, JSON.stringify | printJsonOrText@src/apidacs/cli.ts:402, JSON.stringify@src/apidacs/cli.ts:402 | unassigned | printJsonOrText |
-| `plan` (`src/apidacs/cli.ts`) | `TRANSFORMED` | printJsonOrText, printJsonOrText, JSON.stringify | printJsonOrText@src/apidacs/cli.ts:385, printJsonOrText@src/apidacs/cli.ts:407, JSON.stringify@src/apidacs/cli.ts:407 | unassigned | printJsonOrText |
-| `res` (`src/apidacs/cli.ts`) | `CONSUMED` | printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText | printJsonOrText@src/apidacs/cli.ts:149, printJsonOrText@src/apidacs/cli.ts:163, printJsonOrText@src/apidacs/cli.ts:332 | unassigned | printJsonOrText |
-| `rows` (`src/apidacs/cli.ts`) | `TRANSFORMED` | printJsonOrText | printJsonOrText@src/apidacs/cli.ts:449 | unassigned | printJsonOrText |
+| `plans` (`src/apidacs/cli.ts`) | `CONSUMED` | printJsonOrText, JSON.stringify | printJsonOrText@src/apidacs/cli.ts:413, JSON.stringify@src/apidacs/cli.ts:413 | unassigned | printJsonOrText |
+| `plan` (`src/apidacs/cli.ts`) | `TRANSFORMED` | printJsonOrText, printJsonOrText, JSON.stringify | printJsonOrText@src/apidacs/cli.ts:396, printJsonOrText@src/apidacs/cli.ts:418, JSON.stringify@src/apidacs/cli.ts:418 | unassigned | printJsonOrText |
+| `res` (`src/apidacs/cli.ts`) | `CONSUMED` | printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText | printJsonOrText@src/apidacs/cli.ts:149, printJsonOrText@src/apidacs/cli.ts:163, printJsonOrText@src/apidacs/cli.ts:343 | unassigned | printJsonOrText |
 | `edges` (`src/apidacs/cli.ts`) | `READ` | none | none | unassigned | none |
-| `cycles` (`src/apidacs/cli.ts`) | `CONSUMED` | printJsonOrText, JSON.stringify | printJsonOrText@src/apidacs/cli.ts:461, JSON.stringify@src/apidacs/cli.ts:462 | unassigned | printJsonOrText |
-| `filtered` (`src/apidacs/cli.ts`) | `CONSUMED` | printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText | printJsonOrText@src/apidacs/cli.ts:366, printJsonOrText@src/apidacs/cli.ts:423, printJsonOrText@src/apidacs/cli.ts:432 | unassigned | printJsonOrText |
-| `imp` (`src/apidacs/cli.ts`) | `CONSUMED` | printJsonOrText, JSON.stringify, printJsonOrText, JSON.stringify | printJsonOrText@src/apidacs/cli.ts:323, JSON.stringify@src/apidacs/cli.ts:323, printJsonOrText@src/apidacs/cli.ts:478 | unassigned | printJsonOrText |
+| `cycles` (`src/apidacs/cli.ts`) | `CONSUMED` | printJsonOrText, JSON.stringify | printJsonOrText@src/apidacs/cli.ts:472, JSON.stringify@src/apidacs/cli.ts:473 | unassigned | printJsonOrText |
+| `filtered` (`src/apidacs/cli.ts`) | `CONSUMED` | printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText, printJsonOrText | printJsonOrText@src/apidacs/cli.ts:377, printJsonOrText@src/apidacs/cli.ts:434, printJsonOrText@src/apidacs/cli.ts:443 | unassigned | printJsonOrText |
+| `imp` (`src/apidacs/cli.ts`) | `CONSUMED` | printJsonOrText, JSON.stringify, printJsonOrText, JSON.stringify | printJsonOrText@src/apidacs/cli.ts:334, JSON.stringify@src/apidacs/cli.ts:334, printJsonOrText@src/apidacs/cli.ts:489 | unassigned | printJsonOrText |
 | `git` (`src/apidacs/cli.ts`) | `READ` | none | none | unassigned | none |
-| `impacts` (`src/apidacs/cli.ts`) | `CONSUMED` | printJsonOrText, JSON.stringify | printJsonOrText@src/apidacs/cli.ts:483, JSON.stringify@src/apidacs/cli.ts:484 | unassigned | printJsonOrText |
-| `tests` (`src/apidacs/cli.ts`) | `CONSUMED` | printJsonOrText, JSON.stringify | printJsonOrText@src/apidacs/cli.ts:491, JSON.stringify@src/apidacs/cli.ts:491 | unassigned | printJsonOrText |
-| `list` (`src/apidacs/cli.ts`) | `TRANSFORMED` | printJsonOrText, printJsonOrText | printJsonOrText@src/apidacs/cli.ts:271, printJsonOrText@src/apidacs/cli.ts:497 | ui-or-service-consumer (src/apidacs/cli.ts) | printJsonOrText |
-| `val` (`src/apidacs/cli.ts`) | `CONSUMED` | printJsonOrText, printJsonOrText | printJsonOrText@src/apidacs/cli.ts:235, printJsonOrText@src/apidacs/cli.ts:515 | unassigned | printJsonOrText |
-| `docs` (`src/apidacs/cli.ts`) | `CONSUMED` | Object.keys, Object.keys | Object.keys@src/apidacs/cli.ts:523, Object.keys@src/apidacs/cli.ts:524 | unassigned | Object.keys |
+| `impacts` (`src/apidacs/cli.ts`) | `CONSUMED` | printJsonOrText, JSON.stringify | printJsonOrText@src/apidacs/cli.ts:494, JSON.stringify@src/apidacs/cli.ts:495 | unassigned | printJsonOrText |
+| `tests` (`src/apidacs/cli.ts`) | `CONSUMED` | printJsonOrText, JSON.stringify | printJsonOrText@src/apidacs/cli.ts:502, JSON.stringify@src/apidacs/cli.ts:502 | unassigned | printJsonOrText |
+| `list` (`src/apidacs/cli.ts`) | `TRANSFORMED` | printJsonOrText, printJsonOrText | printJsonOrText@src/apidacs/cli.ts:282, printJsonOrText@src/apidacs/cli.ts:508 | ui-or-service-consumer (src/apidacs/cli.ts) | printJsonOrText |
+| `val` (`src/apidacs/cli.ts`) | `CONSUMED` | printJsonOrText, printJsonOrText | printJsonOrText@src/apidacs/cli.ts:246, printJsonOrText@src/apidacs/cli.ts:526 | unassigned | printJsonOrText |
+| `docs` (`src/apidacs/cli.ts`) | `CONSUMED` | Object.keys, Object.keys | Object.keys@src/apidacs/cli.ts:534, Object.keys@src/apidacs/cli.ts:535 | unassigned | Object.keys |
 | `server` (`src/apidacs/cli.ts`) | `READ` | none | none | unassigned | none |
 | `reg` (`src/apidacs/cli.ts`) | `READ` | none | none | unassigned | none |
 | `engine` (`src/apidacs/cli.ts`) | `READ` | none | none | unassigned | none |
 | `proj` (`src/apidacs/cli.ts`) | `READ` | none | none | unassigned | none |
-| `comp` (`src/apidacs/cli.ts`) | `CONSUMED` | printJsonOrText, JSON.stringify | printJsonOrText@src/apidacs/cli.ts:508, JSON.stringify@src/apidacs/cli.ts:551 | unassigned | printJsonOrText |
+| `urlPath` (`src/apidacs/cli.ts`) | `READ` | none | none | unassigned | none |
 | `findings` (`src/apidacs/cli.ts`) | `READ` | none | none | unassigned | none |
+| `comp` (`src/apidacs/cli.ts`) | `CONSUMED` | printJsonOrText, JSON.stringify | printJsonOrText@src/apidacs/cli.ts:519, JSON.stringify@src/apidacs/cli.ts:572 | unassigned | printJsonOrText |
+| `rows` (`src/apidacs/cli.ts`) | `TRANSFORMED` | printJsonOrText | printJsonOrText@src/apidacs/cli.ts:460 | unassigned | printJsonOrText |
 | `MANDATORY_DOC_FILES` (`src/apidacs/docs.ts`) | `PROPAGATED` | none | none | unassigned | module-export |
 | `project` (`src/apidacs/docs.ts`) | `READ` | none | none | unassigned | none |
 | `lastScan` (`src/apidacs/docs.ts`) | `READ` | none | none | unassigned | none |
@@ -812,6 +826,44 @@
 | `current` (`src/apidacs/scan-config.ts`) | `CONSUMED` | mergeScanConfig | mergeScanConfig@src/apidacs/scan-config.ts:242 | unassigned | mergeScanConfig |
 | `next` (`src/apidacs/scan-config.ts`) | `CONSUMED` | JSON.stringify | JSON.stringify@src/apidacs/scan-config.ts:245, return@src/apidacs/scan-config.ts:246 | unassigned | JSON.stringify |
 | `filePath` (`src/apidacs/scan-config.ts`) | `CONSUMED` | fs.existsSync, fs.readFileSync, path.dirname, fs.writeFileSync | fs.existsSync@src/apidacs/scan-config.ts:185, fs.readFileSync@src/apidacs/scan-config.ts:189, path.dirname@src/apidacs/scan-config.ts:244 | unassigned | fs.existsSync |
+| `SECURITY_TIERS` (`src/apidacs/security-tiers.ts`) | `PROPAGATED` | none | none | unassigned | module-export |
+| `IN_MEMORY_SESSION_SECRET` (`src/apidacs/security-tiers.ts`) | `PROPAGATED` | none | return@src/apidacs/security-tiers.ts:99 | unassigned | return@src/apidacs/security-tiers.ts:99 |
+| `PLACEHOLDER_PASSCODE` (`src/apidacs/security-tiers.ts`) | `READ` | none | none | unassigned | none |
+| `SESSION_TTL_MS` (`src/apidacs/security-tiers.ts`) | `READ` | none | none | unassigned | none |
+| `MAX_FAILED_ATTEMPTS` (`src/apidacs/security-tiers.ts`) | `READ` | none | none | unassigned | none |
+| `LOCKOUT_MS` (`src/apidacs/security-tiers.ts`) | `READ` | none | none | unassigned | none |
+| `configured` (`src/apidacs/security-tiers.ts`) | `TRANSFORMED` | update | update@src/apidacs/security-tiers.ts:97 | runtime-pipeline (src/apidacs/security-tiers.ts) | update |
+| `val` (`src/apidacs/security-tiers.ts`) | `TRANSFORMED` | none | return@src/apidacs/security-tiers.ts:105 | unassigned | return@src/apidacs/security-tiers.ts:105 |
+| `apidacsDir` (`src/apidacs/security-tiers.ts`) | `CONSUMED` | ensureDir, path.join | ensureDir@src/apidacs/security-tiers.ts:125, path.join@src/apidacs/security-tiers.ts:126 | unassigned | ensureDir |
+| `recentRows` (`src/apidacs/security-tiers.ts`) | `READ` | none | none | unassigned | none |
+| `trimmed` (`src/apidacs/security-tiers.ts`) | `CONSUMED` | crypto.scryptSync | crypto.scryptSync@src/apidacs/security-tiers.ts:203 | unassigned | crypto.scryptSync |
+| `salt` (`src/apidacs/security-tiers.ts`) | `CONSUMED` | crypto.scryptSync, run | crypto.scryptSync@src/apidacs/security-tiers.ts:203, run@src/apidacs/security-tiers.ts:216 | unassigned | crypto.scryptSync |
+| `derived` (`src/apidacs/security-tiers.ts`) | `CONSUMED` | run | run@src/apidacs/security-tiers.ts:216 | unassigned | run |
+| `existing` (`src/apidacs/security-tiers.ts`) | `READ` | none | none | unassigned | none |
+| `nowMs` (`src/apidacs/security-tiers.ts`) | `READ` | none | none | unassigned | none |
+| `waitSec` (`src/apidacs/security-tiers.ts`) | `READ` | none | none | unassigned | none |
+| `source` (`src/apidacs/security-tiers.ts`) | `READ` | none | none | unassigned | none |
+| `valid` (`src/apidacs/security-tiers.ts`) | `READ` | none | none | unassigned | none |
+| `candidate` (`src/apidacs/security-tiers.ts`) | `CONSUMED` | update, crypto.scryptSync | update@src/apidacs/security-tiers.ts:252, crypto.scryptSync@src/apidacs/security-tiers.ts:261 | unassigned | update |
+| `envPass` (`src/apidacs/security-tiers.ts`) | `CONSUMED` | update | update@src/apidacs/security-tiers.ts:253 | unassigned | update |
+| `a` (`src/apidacs/security-tiers.ts`) | `CONSUMED` | crypto.timingSafeEqual | crypto.timingSafeEqual@src/apidacs/security-tiers.ts:254 | unassigned | crypto.timingSafeEqual |
+| `b` (`src/apidacs/security-tiers.ts`) | `CONSUMED` | crypto.timingSafeEqual | crypto.timingSafeEqual@src/apidacs/security-tiers.ts:254 | unassigned | crypto.timingSafeEqual |
+| `row` (`src/apidacs/security-tiers.ts`) | `READ` | none | none | unassigned | none |
+| `expected` (`src/apidacs/security-tiers.ts`) | `CONSUMED` | crypto.timingSafeEqual | crypto.timingSafeEqual@src/apidacs/security-tiers.ts:263 | unassigned | crypto.timingSafeEqual |
+| `actual` (`src/apidacs/security-tiers.ts`) | `CONSUMED` | crypto.timingSafeEqual | crypto.timingSafeEqual@src/apidacs/security-tiers.ts:263 | unassigned | crypto.timingSafeEqual |
+| `verified` (`src/apidacs/security-tiers.ts`) | `TRANSFORMED` | Boolean | Boolean@src/apidacs/security-tiers.ts:173 | unassigned | Boolean |
+| `token` (`src/apidacs/security-tiers.ts`) | `READ` | none | none | unassigned | none |
+| `parts` (`src/apidacs/security-tiers.ts`) | `READ` | none | none | unassigned | none |
+| `expectedSig` (`src/apidacs/security-tiers.ts`) | `CONSUMED` | crypto.timingSafeEqual | crypto.timingSafeEqual@src/apidacs/security-tiers.ts:315 | unassigned | crypto.timingSafeEqual |
+| `providedSig` (`src/apidacs/security-tiers.ts`) | `CONSUMED` | crypto.timingSafeEqual | crypto.timingSafeEqual@src/apidacs/security-tiers.ts:315 | unassigned | crypto.timingSafeEqual |
+| `parsed` (`src/apidacs/security-tiers.ts`) | `PROPAGATED` | none | return@src/apidacs/security-tiers.ts:325 | unassigned | return@src/apidacs/security-tiers.ts:325 |
+| `now` (`src/apidacs/security-tiers.ts`) | `CONSUMED` | run, stableId, run | run@src/apidacs/security-tiers.ts:216, stableId@src/apidacs/security-tiers.ts:340, run@src/apidacs/security-tiers.ts:346 | unassigned | run |
+| `id` (`src/apidacs/security-tiers.ts`) | `CONSUMED` | run | run@src/apidacs/security-tiers.ts:346 | unassigned | run |
+| `iat` (`src/apidacs/security-tiers.ts`) | `READ` | none | none | unassigned | none |
+| `exp` (`src/apidacs/security-tiers.ts`) | `READ` | none | none | unassigned | none |
+| `payload` (`src/apidacs/security-tiers.ts`) | `CONSUMED` | JSON.stringify | JSON.stringify@src/apidacs/security-tiers.ts:359 | ui-or-service-consumer (src/apidacs/security-tiers.ts) | JSON.stringify |
+| `encodedPayload` (`src/apidacs/security-tiers.ts`) | `CONSUMED` | update, base64UrlDecode, update | update@src/apidacs/security-tiers.ts:305, base64UrlDecode@src/apidacs/security-tiers.ts:318, update@src/apidacs/security-tiers.ts:360 | ui-or-service-consumer (src/apidacs/security-tiers.ts) | update |
+| `sig` (`src/apidacs/security-tiers.ts`) | `READ` | none | none | unassigned | none |
 | `dir` (`src/apidacs/selftest.ts`) | `CONSUMED` | path.join, fn, fs.rmSync, engine.runFullScanAndLifecycle, reg.ensureProject, path.join, engine.runFullScanAndLifecycle, reg.ensureProject, engine.runFullScanAndLifecycle, reg.ensureProject, engine.runFullScanAndLifecycle, reg.ensureProject, engine.runFullScanAndLifecycle, engine.runFullScanAndLifecycle, engine.runFullScanAndLifecycle, reg.ensureProject, engine.runFullScanAndLifecycle, reg.ensureProject, engine.runFullScanAndLifecycle, reg.ensureProject, engine.runFullScanAndLifecycle, path.join, engine.runFullScanAndLifecycle, engine.runFullScanAndLifecycle, path.join, engine.verifyFinding, path.join, engine.runFullScanAndLifecycle, engine.runFullScanAndLifecycle, path.join, engine.runFullScanAndLifecycle, path.join, engine.runFullScanAndLifecycle, engine.runFullScanAndLifecycle, generateAllMarkdownDocs, validateDocumentationConsistency, getDocsDir, validateDocumentationConsistency, engine.runFullScanAndLifecycle, path.join, engine.runFullScanAndLifecycle, engine.evaluateCompliance, engine.evaluateCompliance, engine.runFullScanAndLifecycle | path.join@src/apidacs/selftest.ts:32, fn@src/apidacs/selftest.ts:36, fs.rmSync@src/apidacs/selftest.ts:38 | unassigned | path.join |
 | `target` (`src/apidacs/selftest.ts`) | `CONSUMED` | path.dirname, fs.writeFileSync | path.dirname@src/apidacs/selftest.ts:33, fs.writeFileSync@src/apidacs/selftest.ts:34 | unassigned | path.dirname |
 | `results` (`src/apidacs/selftest.ts`) | `READ` | none | none | ui-or-service-consumer (src/apidacs/selftest.ts) | none |
@@ -927,13 +979,14 @@
 | `res` (`src/components/ExecutablesView.tsx`) | `READ` | none | none | unassigned | none |
 | `data` (`src/components/ExecutablesView.tsx`) | `READ` | none | none | ui-or-service-consumer (src/components/ExecutablesView.tsx) | none |
 | `filtered` (`src/components/FindingsView.tsx`) | `READ` | none | none | unassigned | none |
-| `q` (`src/components/FindingsView.tsx`) | `CONSUMED` | includes, includes, includes, includes | includes@src/components/FindingsView.tsx:43, includes@src/components/FindingsView.tsx:44, includes@src/components/FindingsView.tsx:45 | unassigned | includes |
+| `q` (`src/components/FindingsView.tsx`) | `CONSUMED` | includes, includes, includes, includes | includes@src/components/FindingsView.tsx:67, includes@src/components/FindingsView.tsx:68, includes@src/components/FindingsView.tsx:69 | unassigned | includes |
+| `headers` (`src/components/FindingsView.tsx`) | `READ` | none | none | unassigned | none |
 | `res` (`src/components/FindingsView.tsx`) | `READ` | none | none | unassigned | none |
-| `data` (`src/components/FindingsView.tsx`) | `CONSUMED` | setDetail | setDetail@src/components/FindingsView.tsx:65 | ui-or-service-consumer (src/components/FindingsView.tsx) | setDetail |
+| `data` (`src/components/FindingsView.tsx`) | `CONSUMED` | setDetail | setDetail@src/components/FindingsView.tsx:91 | ui-or-service-consumer (src/components/FindingsView.tsx) | setDetail |
 | `isSelected` (`src/components/FindingsView.tsx`) | `READ` | none | none | unassigned | none |
 | `tone` (`src/components/OverviewView.tsx`) | `READ` | none | none | unassigned | none |
 | `metrics` (`src/components/OverviewView.tsx`) | `READ` | none | none | unassigned | none |
-| `enabledAnalyzersCount` (`src/components/OverviewView.tsx`) | `PROPAGATED` | none | jsx@src/components/OverviewView.tsx:133, jsx@src/components/OverviewView.tsx:291 | unassigned | jsx@src/components/OverviewView.tsx:133 |
+| `enabledAnalyzersCount` (`src/components/OverviewView.tsx`) | `PROPAGATED` | none | jsx@src/components/OverviewView.tsx:135, jsx@src/components/OverviewView.tsx:295 | unassigned | jsx@src/components/OverviewView.tsx:135 |
 | `PHASES` (`src/components/ProcessingLogsView.tsx`) | `READ` | none | none | unassigned | none |
 | `LEVELS` (`src/components/ProcessingLogsView.tsx`) | `READ` | none | none | unassigned | none |
 | `loadLogs` (`src/components/ProcessingLogsView.tsx`) | `CONSUMED` | loadLogs, loadLogs | loadLogs@src/components/ProcessingLogsView.tsx:87, loadLogs@src/components/ProcessingLogsView.tsx:148 | unassigned | loadLogs |
@@ -969,19 +1022,24 @@
 | `next` (`src/components/ScanConfigView.tsx`) | `CONSUMED` | setConfig, saveConfig, setExpandedDirs | setConfig@src/components/ScanConfigView.tsx:123, saveConfig@src/components/ScanConfigView.tsx:143, setExpandedDirs@src/components/ScanConfigView.tsx:200 | unassigned | setConfig |
 | `cliPreview` (`src/components/ScanConfigView.tsx`) | `PROPAGATED` | none | jsx@src/components/ScanConfigView.tsx:624 | unassigned | jsx@src/components/ScanConfigView.tsx:624 |
 | `active` (`src/components/ScanConfigView.tsx`) | `READ` | none | none | unassigned | none |
+| `needsClaim` (`src/components/SecurityGateModal.tsx`) | `READ` | none | none | unassigned | none |
+| `unlocked` (`src/components/SecurityGateModal.tsx`) | `READ` | none | none | unassigned | none |
+| `res` (`src/components/SecurityGateModal.tsx`) | `READ` | none | none | unassigned | none |
+| `data` (`src/components/SecurityGateModal.tsx`) | `READ` | none | none | ui-or-service-consumer (src/components/SecurityGateModal.tsx) | none |
+| `isTier3` (`src/components/SecurityGateModal.tsx`) | `READ` | none | none | unassigned | none |
 | `SKIP_UPLOAD_SEGMENTS` (`src/components/WorkspacesView.tsx`) | `READ` | none | none | unassigned | none |
 | `ALLOWED_UPLOAD_EXTS` (`src/components/WorkspacesView.tsx`) | `READ` | none | none | unassigned | none |
-| `folderInputRef` (`src/components/WorkspacesView.tsx`) | `PROPAGATED` | none | jsx@src/components/WorkspacesView.tsx:492 | unassigned | jsx@src/components/WorkspacesView.tsx:492 |
-| `fileInputRef` (`src/components/WorkspacesView.tsx`) | `PROPAGATED` | none | jsx@src/components/WorkspacesView.tsx:500 | unassigned | jsx@src/components/WorkspacesView.tsx:500 |
-| `loadDrives` (`src/components/WorkspacesView.tsx`) | `CONSUMED` | loadDrives | loadDrives@src/components/WorkspacesView.tsx:109 | unassigned | loadDrives |
+| `folderInputRef` (`src/components/WorkspacesView.tsx`) | `PROPAGATED` | none | jsx@src/components/WorkspacesView.tsx:539 | unassigned | jsx@src/components/WorkspacesView.tsx:539 |
+| `fileInputRef` (`src/components/WorkspacesView.tsx`) | `PROPAGATED` | none | jsx@src/components/WorkspacesView.tsx:547 | unassigned | jsx@src/components/WorkspacesView.tsx:547 |
+| `loadDrives` (`src/components/WorkspacesView.tsx`) | `CONSUMED` | loadDrives | loadDrives@src/components/WorkspacesView.tsx:116 | unassigned | loadDrives |
 | `arr` (`src/components/WorkspacesView.tsx`) | `READ` | none | none | unassigned | none |
-| `collected` (`src/components/WorkspacesView.tsx`) | `CONSUMED` | setPendingFiles | setPendingFiles@src/components/WorkspacesView.tsx:144 | unassigned | setPendingFiles |
-| `inferredRootName` (`src/components/WorkspacesView.tsx`) | `TRANSFORMED` | setUploadName | setUploadName@src/components/WorkspacesView.tsx:146 | unassigned | setUploadName |
+| `collected` (`src/components/WorkspacesView.tsx`) | `CONSUMED` | setPendingFiles | setPendingFiles@src/components/WorkspacesView.tsx:151 | unassigned | setPendingFiles |
+| `inferredRootName` (`src/components/WorkspacesView.tsx`) | `TRANSFORMED` | setUploadName | setUploadName@src/components/WorkspacesView.tsx:153 | unassigned | setUploadName |
 | `file` (`src/components/WorkspacesView.tsx`) | `READ` | none | none | unassigned | none |
 | `rel` (`src/components/WorkspacesView.tsx`) | `READ` | none | none | unassigned | none |
 | `parts` (`src/components/WorkspacesView.tsx`) | `READ` | none | none | unassigned | none |
-| `dotIdx` (`src/components/WorkspacesView.tsx`) | `TRANSFORMED` | file.name.slice | file.name.slice@src/components/WorkspacesView.tsx:125 | unassigned | file.name.slice |
-| `ext` (`src/components/WorkspacesView.tsx`) | `CONSUMED` | ALLOWED_UPLOAD_EXTS.has | ALLOWED_UPLOAD_EXTS.has@src/components/WorkspacesView.tsx:126 | unassigned | ALLOWED_UPLOAD_EXTS.has |
+| `dotIdx` (`src/components/WorkspacesView.tsx`) | `TRANSFORMED` | file.name.slice | file.name.slice@src/components/WorkspacesView.tsx:132 | unassigned | file.name.slice |
+| `ext` (`src/components/WorkspacesView.tsx`) | `CONSUMED` | ALLOWED_UPLOAD_EXTS.has | ALLOWED_UPLOAD_EXTS.has@src/components/WorkspacesView.tsx:133 | unassigned | ALLOWED_UPLOAD_EXTS.has |
 | `content` (`src/components/WorkspacesView.tsx`) | `READ` | none | none | unassigned | none |
 | `normalizedRel` (`src/components/WorkspacesView.tsx`) | `READ` | none | none | unassigned | none |
 | `res` (`src/components/WorkspacesView.tsx`) | `READ` | none | none | unassigned | none |

@@ -1,0 +1,35 @@
+{
+  "activeWorkspaceId": "workspace",
+  "workspaces": [
+    {
+      "id": "workspace",
+      "name": "APIDACS",
+      "rootPath": "/home/jason/APIDACS",
+      "sourceType": "builtin",
+      "sourceLabel": "Host Repository",
+      "isBuiltin": true,
+      "isCopiedManaged": false,
+      "createdAt": "2026-12-10T02:16:25.285Z"
+    },
+    {
+      "id": "demo",
+      "name": "Synthetic Audio Fixture",
+      "rootPath": "/home/jason/APIDACS/.apidacs/demo-workspace",
+      "sourceType": "builtin",
+      "sourceLabel": "Controlled Synthetic Fixture",
+      "isBuiltin": true,
+      "isCopiedManaged": false,
+      "createdAt": "2026-12-10T02:16:25.285Z"
+    },
+    {
+      "id": "ws_up_d992b649c3575313",
+      "name": "what-",
+      "rootPath": "/home/jason/APIDACS/.apidacs/imported-workspaces/ws_up_d992b649c3575313",
+      "sourceType": "uploaded-folder",
+      "sourceLabel": "Imported 81 file(s) from browser",
+      "isBuiltin": false,
+      "isCopiedManaged": true,
+      "createdAt": "2026-12-09T22:42:54.263Z"
+    }
+  ]
+}

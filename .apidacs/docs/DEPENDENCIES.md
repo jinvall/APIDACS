@@ -1,6 +1,6 @@
 # Module, File, and Element Dependencies
 
-Total edges: 2612
+Total edges: 2847
 
 | Type | Source | Target | Location | Confidence |
 |---|---|---|---|---|
@@ -76,90 +76,97 @@ Total edges: 2612
 | `DATA_FLOW` | `localPostject (scripts/build-sea.mjs)` | `fs.existsSync` | `scripts/build-sea.mjs:58` | `CONFIRMED` |
 | `DATA_FLOW` | `injectCmd (scripts/build-sea.mjs)` | `spawnSync` | `scripts/build-sea.mjs:65` | `CONFIRMED` |
 | `DATA_FLOW` | `injectArgs (scripts/build-sea.mjs)` | `spawnSync` | `scripts/build-sea.mjs:66` | `CONFIRMED` |
-| `DATA_FLOW` | `PORT (server.ts)` | `app.listen` | `server.ts:63` | `CONFIRMED` |
-| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `getActiveWorkspace` | `server.ts:64` | `CONFIRMED` |
-| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `loadWorkspaceCatalog` | `server.ts:64` | `CONFIRMED` |
-| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `getCrossPlatformArtifactsInfo` | `server.ts:64` | `CONFIRMED` |
-| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `switchActiveWorkspace` | `server.ts:64` | `CONFIRMED` |
-| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `importHostPathAsWorkspace` | `server.ts:64` | `CONFIRMED` |
-| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `importUploadedFilesAsWorkspace` | `server.ts:64` | `CONFIRMED` |
-| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `importGitRepoAsWorkspace` | `server.ts:64` | `CONFIRMED` |
-| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `deleteWorkspaceById` | `server.ts:64` | `CONFIRMED` |
-| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `listDrivesAndMounts` | `server.ts:64` | `CONFIRMED` |
-| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `loadReleaseConfig` | `server.ts:64` | `CONFIRMED` |
-| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `buildCliBundleSync` | `server.ts:64` | `CONFIRMED` |
-| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `createDistributionZipBuffer` | `server.ts:64` | `CONFIRMED` |
-| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `buildInstallersSync` | `server.ts:64` | `CONFIRMED` |
-| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `path.join` | `server.ts:64` | `CONFIRMED` |
-| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `buildReleasePackagesSync` | `server.ts:64` | `CONFIRMED` |
-| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `saveReleaseConfig` | `server.ts:64` | `CONFIRMED` |
-| `DATA_FLOW` | `reg (server.ts)` | `fn` | `server.ts:76` | `CONFIRMED` |
-| `DATA_FLOW` | `reg (server.ts)` | `generateAllMarkdownDocs` | `server.ts:76` | `CONFIRMED` |
-| `DATA_FLOW` | `reg (server.ts)` | `validateDocumentationConsistency` | `server.ts:76` | `CONFIRMED` |
-| `DATA_FLOW` | `engine (server.ts)` | `fn` | `server.ts:77` | `CONFIRMED` |
-| `DATA_FLOW` | `payload (server.ts)` | `res.json` | `server.ts:103` | `CONFIRMED` |
-| `DATA_FLOW` | `catalog (server.ts)` | `res.json` | `server.ts:146` | `CONFIRMED` |
-| `DATA_FLOW` | `requestedId (server.ts)` | `switchActiveWorkspace` | `server.ts:154` | `CONFIRMED` |
-| `DATA_FLOW` | `targetPath (server.ts)` | `browseDirectory` | `server.ts:299` | `CONFIRMED` |
-| `DATA_FLOW` | `tree (server.ts)` | `res.json` | `server.ts:309` | `CONFIRMED` |
-| `DATA_FLOW` | `data (server.ts)` | `res.json` | `server.ts:348` | `CONFIRMED` |
-| `DATA_FLOW` | `root (server.ts)` | `fn` | `server.ts:414` | `CONFIRMED` |
-| `DATA_FLOW` | `root (server.ts)` | `reg.ensureProject` | `server.ts:414` | `CONFIRMED` |
-| `DATA_FLOW` | `root (server.ts)` | `engine.runFullScanAndLifecycle` | `server.ts:414` | `CONFIRMED` |
-| `DATA_FLOW` | `root (server.ts)` | `generateAllMarkdownDocs` | `server.ts:414` | `CONFIRMED` |
-| `DATA_FLOW` | `root (server.ts)` | `engine.evaluateCompliance` | `server.ts:414` | `CONFIRMED` |
-| `DATA_FLOW` | `root (server.ts)` | `getGitStatus` | `server.ts:414` | `CONFIRMED` |
-| `DATA_FLOW` | `root (server.ts)` | `loadScanConfig` | `server.ts:414` | `CONFIRMED` |
-| `DATA_FLOW` | `root (server.ts)` | `saveScanConfig` | `server.ts:414` | `CONFIRMED` |
-| `DATA_FLOW` | `root (server.ts)` | `engine.verifyFinding` | `server.ts:414` | `CONFIRMED` |
-| `DATA_FLOW` | `root (server.ts)` | `getDocsDir` | `server.ts:414` | `CONFIRMED` |
-| `DATA_FLOW` | `root (server.ts)` | `validateDocumentationConsistency` | `server.ts:414` | `CONFIRMED` |
-| `DATA_FLOW` | `savedConfig (server.ts)` | `mergeScanConfig` | `server.ts:415` | `CONFIRMED` |
-| `DATA_FLOW` | `mode (server.ts)` | `includes` | `server.ts:467` | `CONFIRMED` |
-| `DATA_FLOW` | `mode (server.ts)` | `reg.setEnforcementMode` | `server.ts:467` | `CONFIRMED` |
-| `DATA_FLOW` | `detail (server.ts)` | `res.json` | `server.ts:499` | `CONFIRMED` |
-| `DATA_FLOW` | `classification (server.ts)` | `includes` | `server.ts:572` | `CONFIRMED` |
-| `DATA_FLOW` | `classification (server.ts)` | `engine.setDisposition` | `server.ts:572` | `CONFIRMED` |
-| `DATA_FLOW` | `disposition (server.ts)` | `includes` | `server.ts:573` | `CONFIRMED` |
-| `DATA_FLOW` | `disposition (server.ts)` | `engine.setDisposition` | `server.ts:573` | `CONFIRMED` |
-| `DATA_FLOW` | `confidence (server.ts)` | `engine.setDisposition` | `server.ts:574` | `CONFIRMED` |
-| `DATA_FLOW` | `proposedChanges (server.ts)` | `engine.createRemediationPlan` | `server.ts:591` | `CONFIRMED` |
-| `DATA_FLOW` | `approver (server.ts)` | `engine.approveRemediationPlan` | `server.ts:604` | `CONFIRMED` |
-| `DATA_FLOW` | `approver (server.ts)` | `String` | `server.ts:604` | `CONFIRMED` |
-| `DATA_FLOW` | `rationale (server.ts)` | `engine.setDisposition` | `server.ts:628` | `CONFIRMED` |
-| `DATA_FLOW` | `rationale (server.ts)` | `engine.closeFinding` | `server.ts:628` | `CONFIRMED` |
-| `DATA_FLOW` | `reason (server.ts)` | `engine.reopenFinding` | `server.ts:640` | `CONFIRMED` |
-| `DATA_FLOW` | `reason (server.ts)` | `String` | `server.ts:640` | `CONFIRMED` |
-| `DATA_FLOW` | `graph (server.ts)` | `res.json` | `server.ts:705` | `CONFIRMED` |
-| `DATA_FLOW` | `id (server.ts)` | `all` | `server.ts:758` | `CONFIRMED` |
-| `DATA_FLOW` | `now (server.ts)` | `stableId` | `server.ts:760` | `CONFIRMED` |
-| `DATA_FLOW` | `now (server.ts)` | `run` | `server.ts:760` | `CONFIRMED` |
-| `DATA_FLOW` | `exId (server.ts)` | `run` | `server.ts:761` | `CONFIRMED` |
-| `DATA_FLOW` | `result (server.ts)` | `res.json` | `server.ts:793` | `CONFIRMED` |
-| `DATA_FLOW` | `p (server.ts)` | `fs.existsSync` | `server.ts:797` | `CONFIRMED` |
-| `DATA_FLOW` | `p (server.ts)` | `fs.statSync` | `server.ts:797` | `CONFIRMED` |
-| `DATA_FLOW` | `name (server.ts)` | `path.join` | `server.ts:814` | `CONFIRMED` |
-| `DATA_FLOW` | `name (server.ts)` | `MANDATORY_DOC_FILES.includes` | `server.ts:814` | `CONFIRMED` |
-| `DATA_FLOW` | `name (server.ts)` | `resolveContainedPath` | `server.ts:814` | `CONFIRMED` |
-| `DATA_FLOW` | `docsDir (server.ts)` | `path.join` | `server.ts:821` | `CONFIRMED` |
-| `DATA_FLOW` | `docsDir (server.ts)` | `resolveContainedPath` | `server.ts:821` | `CONFIRMED` |
-| `DATA_FLOW` | `docs (server.ts)` | `Object.keys` | `server.ts:837` | `CONFIRMED` |
-| `DATA_FLOW` | `suite (server.ts)` | `res.json` | `server.ts:849` | `CONFIRMED` |
-| `DATA_FLOW` | `buffer (server.ts)` | `res.send` | `server.ts:871` | `CONFIRMED` |
-| `DATA_FLOW` | `installerDir (server.ts)` | `resolveContainedPath` | `server.ts:910` | `CONFIRMED` |
-| `DATA_FLOW` | `out (server.ts)` | `res.json` | `server.ts:918` | `CONFIRMED` |
-| `DATA_FLOW` | `filename (server.ts)` | `resolveContainedPath` | `server.ts:927` | `CONFIRMED` |
-| `DATA_FLOW` | `releaseDir (server.ts)` | `resolveContainedPath` | `server.ts:932` | `CONFIRMED` |
-| `DATA_FLOW` | `target (server.ts)` | `engine.analyzeChangeImpact` | `server.ts:934` | `CONFIRMED` |
-| `DATA_FLOW` | `target (server.ts)` | `fs.existsSync` | `server.ts:934` | `CONFIRMED` |
-| `DATA_FLOW` | `target (server.ts)` | `fs.readFileSync` | `server.ts:934` | `CONFIRMED` |
-| `DATA_FLOW` | `target (server.ts)` | `res.sendFile` | `server.ts:934` | `CONFIRMED` |
-| `DATA_FLOW` | `target (server.ts)` | `fs.statSync` | `server.ts:934` | `CONFIRMED` |
-| `DATA_FLOW` | `distDir (server.ts)` | `express.static` | `server.ts:1073` | `CONFIRMED` |
-| `DATA_FLOW` | `distDir (server.ts)` | `path.join` | `server.ts:1073` | `CONFIRMED` |
-| `DATA_FLOW` | `loadData (src/App.tsx)` | `loadData` | `src/App.tsx:108` | `CONFIRMED` |
-| `DATA_FLOW` | `ov (src/App.tsx)` | `setOverview` | `src/App.tsx:113` | `CONFIRMED` |
-| `DATA_FLOW` | `payloadStr (src/App.tsx)` | `JSON.parse` | `src/App.tsx:164` | `CONFIRMED` |
+| `DATA_FLOW` | `PORT (server.ts)` | `app.listen` | `server.ts:64` | `CONFIRMED` |
+| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `getActiveWorkspace` | `server.ts:65` | `CONFIRMED` |
+| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `loadWorkspaceCatalog` | `server.ts:65` | `CONFIRMED` |
+| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `getCrossPlatformArtifactsInfo` | `server.ts:65` | `CONFIRMED` |
+| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `switchActiveWorkspace` | `server.ts:65` | `CONFIRMED` |
+| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `importHostPathAsWorkspace` | `server.ts:65` | `CONFIRMED` |
+| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `importUploadedFilesAsWorkspace` | `server.ts:65` | `CONFIRMED` |
+| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `importGitRepoAsWorkspace` | `server.ts:65` | `CONFIRMED` |
+| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `deleteWorkspaceById` | `server.ts:65` | `CONFIRMED` |
+| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `listDrivesAndMounts` | `server.ts:65` | `CONFIRMED` |
+| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `loadReleaseConfig` | `server.ts:65` | `CONFIRMED` |
+| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `buildCliBundleSync` | `server.ts:65` | `CONFIRMED` |
+| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `createDistributionZipBuffer` | `server.ts:65` | `CONFIRMED` |
+| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `buildInstallersSync` | `server.ts:65` | `CONFIRMED` |
+| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `path.join` | `server.ts:65` | `CONFIRMED` |
+| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `buildReleasePackagesSync` | `server.ts:65` | `CONFIRMED` |
+| `DATA_FLOW` | `WORKSPACE_ROOT (server.ts)` | `saveReleaseConfig` | `server.ts:65` | `CONFIRMED` |
+| `DATA_FLOW` | `targetId (server.ts)` | `securityManager.recordAudit` | `server.ts:74` | `CONFIRMED` |
+| `DATA_FLOW` | `reg (server.ts)` | `fn` | `server.ts:139` | `CONFIRMED` |
+| `DATA_FLOW` | `reg (server.ts)` | `generateAllMarkdownDocs` | `server.ts:139` | `CONFIRMED` |
+| `DATA_FLOW` | `reg (server.ts)` | `validateDocumentationConsistency` | `server.ts:139` | `CONFIRMED` |
+| `DATA_FLOW` | `engine (server.ts)` | `fn` | `server.ts:140` | `CONFIRMED` |
+| `DATA_FLOW` | `passcode (server.ts)` | `securityManager.claimInitialPasscode` | `server.ts:189` | `CONFIRMED` |
+| `DATA_FLOW` | `passcode (server.ts)` | `securityManager.unlockWithPasscode` | `server.ts:189` | `CONFIRMED` |
+| `DATA_FLOW` | `actor (server.ts)` | `securityManager.claimInitialPasscode` | `server.ts:190` | `CONFIRMED` |
+| `DATA_FLOW` | `actor (server.ts)` | `securityManager.unlockWithPasscode` | `server.ts:190` | `CONFIRMED` |
+| `DATA_FLOW` | `payload (server.ts)` | `res.json` | `server.ts:212` | `CONFIRMED` |
+| `DATA_FLOW` | `catalog (server.ts)` | `res.json` | `server.ts:255` | `CONFIRMED` |
+| `DATA_FLOW` | `requestedId (server.ts)` | `switchActiveWorkspace` | `server.ts:263` | `CONFIRMED` |
+| `DATA_FLOW` | `targetPath (server.ts)` | `browseDirectory` | `server.ts:408` | `CONFIRMED` |
+| `DATA_FLOW` | `tree (server.ts)` | `res.json` | `server.ts:418` | `CONFIRMED` |
+| `DATA_FLOW` | `data (server.ts)` | `res.json` | `server.ts:457` | `CONFIRMED` |
+| `DATA_FLOW` | `root (server.ts)` | `fn` | `server.ts:523` | `CONFIRMED` |
+| `DATA_FLOW` | `root (server.ts)` | `reg.ensureProject` | `server.ts:523` | `CONFIRMED` |
+| `DATA_FLOW` | `root (server.ts)` | `engine.runFullScanAndLifecycle` | `server.ts:523` | `CONFIRMED` |
+| `DATA_FLOW` | `root (server.ts)` | `generateAllMarkdownDocs` | `server.ts:523` | `CONFIRMED` |
+| `DATA_FLOW` | `root (server.ts)` | `engine.evaluateCompliance` | `server.ts:523` | `CONFIRMED` |
+| `DATA_FLOW` | `root (server.ts)` | `getGitStatus` | `server.ts:523` | `CONFIRMED` |
+| `DATA_FLOW` | `root (server.ts)` | `loadScanConfig` | `server.ts:523` | `CONFIRMED` |
+| `DATA_FLOW` | `root (server.ts)` | `saveScanConfig` | `server.ts:523` | `CONFIRMED` |
+| `DATA_FLOW` | `root (server.ts)` | `engine.verifyFinding` | `server.ts:523` | `CONFIRMED` |
+| `DATA_FLOW` | `root (server.ts)` | `getDocsDir` | `server.ts:523` | `CONFIRMED` |
+| `DATA_FLOW` | `root (server.ts)` | `validateDocumentationConsistency` | `server.ts:523` | `CONFIRMED` |
+| `DATA_FLOW` | `savedConfig (server.ts)` | `mergeScanConfig` | `server.ts:524` | `CONFIRMED` |
+| `DATA_FLOW` | `mode (server.ts)` | `includes` | `server.ts:576` | `CONFIRMED` |
+| `DATA_FLOW` | `mode (server.ts)` | `reg.setEnforcementMode` | `server.ts:576` | `CONFIRMED` |
+| `DATA_FLOW` | `detail (server.ts)` | `res.json` | `server.ts:608` | `CONFIRMED` |
+| `DATA_FLOW` | `classification (server.ts)` | `includes` | `server.ts:681` | `CONFIRMED` |
+| `DATA_FLOW` | `classification (server.ts)` | `engine.setDisposition` | `server.ts:681` | `CONFIRMED` |
+| `DATA_FLOW` | `disposition (server.ts)` | `includes` | `server.ts:682` | `CONFIRMED` |
+| `DATA_FLOW` | `disposition (server.ts)` | `engine.setDisposition` | `server.ts:682` | `CONFIRMED` |
+| `DATA_FLOW` | `confidence (server.ts)` | `engine.setDisposition` | `server.ts:683` | `CONFIRMED` |
+| `DATA_FLOW` | `proposedChanges (server.ts)` | `engine.createRemediationPlan` | `server.ts:700` | `CONFIRMED` |
+| `DATA_FLOW` | `approver (server.ts)` | `engine.approveRemediationPlan` | `server.ts:713` | `CONFIRMED` |
+| `DATA_FLOW` | `approver (server.ts)` | `String` | `server.ts:713` | `CONFIRMED` |
+| `DATA_FLOW` | `rationale (server.ts)` | `engine.setDisposition` | `server.ts:737` | `CONFIRMED` |
+| `DATA_FLOW` | `rationale (server.ts)` | `engine.closeFinding` | `server.ts:737` | `CONFIRMED` |
+| `DATA_FLOW` | `reason (server.ts)` | `engine.reopenFinding` | `server.ts:749` | `CONFIRMED` |
+| `DATA_FLOW` | `reason (server.ts)` | `String` | `server.ts:749` | `CONFIRMED` |
+| `DATA_FLOW` | `graph (server.ts)` | `res.json` | `server.ts:814` | `CONFIRMED` |
+| `DATA_FLOW` | `id (server.ts)` | `all` | `server.ts:867` | `CONFIRMED` |
+| `DATA_FLOW` | `now (server.ts)` | `stableId` | `server.ts:869` | `CONFIRMED` |
+| `DATA_FLOW` | `now (server.ts)` | `run` | `server.ts:869` | `CONFIRMED` |
+| `DATA_FLOW` | `exId (server.ts)` | `run` | `server.ts:870` | `CONFIRMED` |
+| `DATA_FLOW` | `result (server.ts)` | `res.json` | `server.ts:902` | `CONFIRMED` |
+| `DATA_FLOW` | `p (server.ts)` | `fs.existsSync` | `server.ts:906` | `CONFIRMED` |
+| `DATA_FLOW` | `p (server.ts)` | `fs.statSync` | `server.ts:906` | `CONFIRMED` |
+| `DATA_FLOW` | `name (server.ts)` | `path.join` | `server.ts:923` | `CONFIRMED` |
+| `DATA_FLOW` | `name (server.ts)` | `MANDATORY_DOC_FILES.includes` | `server.ts:923` | `CONFIRMED` |
+| `DATA_FLOW` | `name (server.ts)` | `resolveContainedPath` | `server.ts:923` | `CONFIRMED` |
+| `DATA_FLOW` | `docsDir (server.ts)` | `path.join` | `server.ts:930` | `CONFIRMED` |
+| `DATA_FLOW` | `docsDir (server.ts)` | `resolveContainedPath` | `server.ts:930` | `CONFIRMED` |
+| `DATA_FLOW` | `docs (server.ts)` | `Object.keys` | `server.ts:946` | `CONFIRMED` |
+| `DATA_FLOW` | `suite (server.ts)` | `res.json` | `server.ts:958` | `CONFIRMED` |
+| `DATA_FLOW` | `buffer (server.ts)` | `res.send` | `server.ts:980` | `CONFIRMED` |
+| `DATA_FLOW` | `installerDir (server.ts)` | `resolveContainedPath` | `server.ts:1019` | `CONFIRMED` |
+| `DATA_FLOW` | `out (server.ts)` | `res.json` | `server.ts:1027` | `CONFIRMED` |
+| `DATA_FLOW` | `filename (server.ts)` | `resolveContainedPath` | `server.ts:1036` | `CONFIRMED` |
+| `DATA_FLOW` | `releaseDir (server.ts)` | `resolveContainedPath` | `server.ts:1041` | `CONFIRMED` |
+| `DATA_FLOW` | `target (server.ts)` | `engine.analyzeChangeImpact` | `server.ts:1043` | `CONFIRMED` |
+| `DATA_FLOW` | `target (server.ts)` | `fs.existsSync` | `server.ts:1043` | `CONFIRMED` |
+| `DATA_FLOW` | `target (server.ts)` | `fs.readFileSync` | `server.ts:1043` | `CONFIRMED` |
+| `DATA_FLOW` | `target (server.ts)` | `res.sendFile` | `server.ts:1043` | `CONFIRMED` |
+| `DATA_FLOW` | `target (server.ts)` | `fs.statSync` | `server.ts:1043` | `CONFIRMED` |
+| `DATA_FLOW` | `distDir (server.ts)` | `express.static` | `server.ts:1182` | `CONFIRMED` |
+| `DATA_FLOW` | `distDir (server.ts)` | `path.join` | `server.ts:1182` | `CONFIRMED` |
+| `DATA_FLOW` | `loadSecurityStatus (src/App.tsx)` | `loadSecurityStatus` | `src/App.tsx:119` | `CONFIRMED` |
+| `DATA_FLOW` | `data (src/App.tsx)` | `setSecurityStatus` | `src/App.tsx:126` | `CONFIRMED` |
+| `DATA_FLOW` | `loadData (src/App.tsx)` | `loadData` | `src/App.tsx:137` | `CONFIRMED` |
+| `DATA_FLOW` | `ov (src/App.tsx)` | `setOverview` | `src/App.tsx:142` | `CONFIRMED` |
+| `DATA_FLOW` | `payloadStr (src/App.tsx)` | `JSON.parse` | `src/App.tsx:200` | `CONFIRMED` |
 | `DATA_FLOW` | `CODE_EXTENSIONS (src/apidacs/analyzer.ts)` | `Array.from` | `src/apidacs/analyzer.ts:43` | `CONFIRMED` |
 | `DATA_FLOW` | `item (src/apidacs/analyzer.ts)` | `walkAst` | `src/apidacs/analyzer.ts:91` | `CONFIRMED` |
 | `DATA_FLOW` | `astNode (src/apidacs/analyzer.ts)` | `visitor` | `src/apidacs/analyzer.ts:96` | `CONFIRMED` |
@@ -317,52 +324,52 @@ Total edges: 2612
 | `DATA_FLOW` | `projectRoot (src/apidacs/cli.ts)` | `getGitStatus` | `src/apidacs/cli.ts:126` | `CONFIRMED` |
 | `DATA_FLOW` | `projectRoot (src/apidacs/cli.ts)` | `validateDocumentationConsistency` | `src/apidacs/cli.ts:126` | `CONFIRMED` |
 | `DATA_FLOW` | `projectRoot (src/apidacs/cli.ts)` | `reg.ensureProject` | `src/apidacs/cli.ts:126` | `CONFIRMED` |
-| `DATA_FLOW` | `arg2 (src/apidacs/cli.ts)` | `all` | `src/apidacs/cli.ts:135` | `CONFIRMED` |
-| `DATA_FLOW` | `arg2 (src/apidacs/cli.ts)` | `engine.setDisposition` | `src/apidacs/cli.ts:135` | `CONFIRMED` |
-| `DATA_FLOW` | `arg2 (src/apidacs/cli.ts)` | `engine.closeFinding` | `src/apidacs/cli.ts:135` | `CONFIRMED` |
-| `DATA_FLOW` | `arg2 (src/apidacs/cli.ts)` | `engine.reopenFinding` | `src/apidacs/cli.ts:135` | `CONFIRMED` |
-| `DATA_FLOW` | `arg2 (src/apidacs/cli.ts)` | `engine.investigateFinding` | `src/apidacs/cli.ts:135` | `CONFIRMED` |
-| `DATA_FLOW` | `arg2 (src/apidacs/cli.ts)` | `engine.createRemediationPlan` | `src/apidacs/cli.ts:135` | `CONFIRMED` |
-| `DATA_FLOW` | `arg2 (src/apidacs/cli.ts)` | `engine.approveRemediationPlan` | `src/apidacs/cli.ts:135` | `CONFIRMED` |
-| `DATA_FLOW` | `arg2 (src/apidacs/cli.ts)` | `get` | `src/apidacs/cli.ts:135` | `CONFIRMED` |
-| `DATA_FLOW` | `arg2 (src/apidacs/cli.ts)` | `engine.verifyFinding` | `src/apidacs/cli.ts:135` | `CONFIRMED` |
-| `DATA_FLOW` | `arg2 (src/apidacs/cli.ts)` | `includes` | `src/apidacs/cli.ts:135` | `CONFIRMED` |
-| `DATA_FLOW` | `arg2 (src/apidacs/cli.ts)` | `engine.analyzeChangeImpact` | `src/apidacs/cli.ts:135` | `CONFIRMED` |
+| `DATA_FLOW` | `arg2 (src/apidacs/cli.ts)` | `all` | `src/apidacs/cli.ts:130` | `CONFIRMED` |
+| `DATA_FLOW` | `arg2 (src/apidacs/cli.ts)` | `engine.setDisposition` | `src/apidacs/cli.ts:130` | `CONFIRMED` |
+| `DATA_FLOW` | `arg2 (src/apidacs/cli.ts)` | `engine.closeFinding` | `src/apidacs/cli.ts:130` | `CONFIRMED` |
+| `DATA_FLOW` | `arg2 (src/apidacs/cli.ts)` | `engine.reopenFinding` | `src/apidacs/cli.ts:130` | `CONFIRMED` |
+| `DATA_FLOW` | `arg2 (src/apidacs/cli.ts)` | `engine.investigateFinding` | `src/apidacs/cli.ts:130` | `CONFIRMED` |
+| `DATA_FLOW` | `arg2 (src/apidacs/cli.ts)` | `engine.createRemediationPlan` | `src/apidacs/cli.ts:130` | `CONFIRMED` |
+| `DATA_FLOW` | `arg2 (src/apidacs/cli.ts)` | `engine.approveRemediationPlan` | `src/apidacs/cli.ts:130` | `CONFIRMED` |
+| `DATA_FLOW` | `arg2 (src/apidacs/cli.ts)` | `get` | `src/apidacs/cli.ts:130` | `CONFIRMED` |
+| `DATA_FLOW` | `arg2 (src/apidacs/cli.ts)` | `engine.verifyFinding` | `src/apidacs/cli.ts:130` | `CONFIRMED` |
+| `DATA_FLOW` | `arg2 (src/apidacs/cli.ts)` | `includes` | `src/apidacs/cli.ts:130` | `CONFIRMED` |
+| `DATA_FLOW` | `arg2 (src/apidacs/cli.ts)` | `engine.analyzeChangeImpact` | `src/apidacs/cli.ts:130` | `CONFIRMED` |
 | `DATA_FLOW` | `port (src/apidacs/cli.ts)` | `startStandaloneServe` | `src/apidacs/cli.ts:172` | `CONFIRMED` |
 | `DATA_FLOW` | `port (src/apidacs/cli.ts)` | `server.listen` | `src/apidacs/cli.ts:172` | `CONFIRMED` |
 | `DATA_FLOW` | `registry (src/apidacs/cli.ts)` | `generateAllMarkdownDocs` | `src/apidacs/cli.ts:176` | `CONFIRMED` |
 | `DATA_FLOW` | `registry (src/apidacs/cli.ts)` | `validateDocumentationConsistency` | `src/apidacs/cli.ts:176` | `CONFIRMED` |
-| `DATA_FLOW` | `byState (src/apidacs/cli.ts)` | `Object.entries` | `src/apidacs/cli.ts:259` | `CONFIRMED` |
-| `DATA_FLOW` | `summary (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:261` | `CONFIRMED` |
-| `DATA_FLOW` | `hist (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:302` | `CONFIRMED` |
-| `DATA_FLOW` | `cls (src/apidacs/cli.ts)` | `engine.setDisposition` | `src/apidacs/cli.ts:311` | `CONFIRMED` |
-| `DATA_FLOW` | `disp (src/apidacs/cli.ts)` | `engine.setDisposition` | `src/apidacs/cli.ts:312` | `CONFIRMED` |
-| `DATA_FLOW` | `conf (src/apidacs/cli.ts)` | `engine.setDisposition` | `src/apidacs/cli.ts:313` | `CONFIRMED` |
-| `DATA_FLOW` | `rat (src/apidacs/cli.ts)` | `engine.setDisposition` | `src/apidacs/cli.ts:314` | `CONFIRMED` |
-| `DATA_FLOW` | `f (src/apidacs/cli.ts)` | `engine.analyzeChangeImpact` | `src/apidacs/cli.ts:320` | `CONFIRMED` |
-| `DATA_FLOW` | `reason (src/apidacs/cli.ts)` | `engine.reopenFinding` | `src/apidacs/cli.ts:336` | `CONFIRMED` |
-| `DATA_FLOW` | `ev (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:372` | `CONFIRMED` |
-| `DATA_FLOW` | `ev (src/apidacs/cli.ts)` | `JSON.stringify` | `src/apidacs/cli.ts:372` | `CONFIRMED` |
-| `DATA_FLOW` | `plans (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:397` | `CONFIRMED` |
-| `DATA_FLOW` | `plans (src/apidacs/cli.ts)` | `JSON.stringify` | `src/apidacs/cli.ts:397` | `CONFIRMED` |
-| `DATA_FLOW` | `plan (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:406` | `CONFIRMED` |
-| `DATA_FLOW` | `plan (src/apidacs/cli.ts)` | `JSON.stringify` | `src/apidacs/cli.ts:406` | `CONFIRMED` |
-| `DATA_FLOW` | `res (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:414` | `CONFIRMED` |
-| `DATA_FLOW` | `rows (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:448` | `CONFIRMED` |
-| `DATA_FLOW` | `cycles (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:458` | `CONFIRMED` |
-| `DATA_FLOW` | `cycles (src/apidacs/cli.ts)` | `JSON.stringify` | `src/apidacs/cli.ts:458` | `CONFIRMED` |
-| `DATA_FLOW` | `filtered (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:466` | `CONFIRMED` |
-| `DATA_FLOW` | `imp (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:477` | `CONFIRMED` |
-| `DATA_FLOW` | `imp (src/apidacs/cli.ts)` | `JSON.stringify` | `src/apidacs/cli.ts:477` | `CONFIRMED` |
-| `DATA_FLOW` | `impacts (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:482` | `CONFIRMED` |
-| `DATA_FLOW` | `impacts (src/apidacs/cli.ts)` | `JSON.stringify` | `src/apidacs/cli.ts:482` | `CONFIRMED` |
-| `DATA_FLOW` | `tests (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:490` | `CONFIRMED` |
-| `DATA_FLOW` | `tests (src/apidacs/cli.ts)` | `JSON.stringify` | `src/apidacs/cli.ts:490` | `CONFIRMED` |
-| `DATA_FLOW` | `list (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:496` | `CONFIRMED` |
-| `DATA_FLOW` | `val (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:514` | `CONFIRMED` |
-| `DATA_FLOW` | `docs (src/apidacs/cli.ts)` | `Object.keys` | `src/apidacs/cli.ts:522` | `CONFIRMED` |
-| `DATA_FLOW` | `comp (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:549` | `CONFIRMED` |
-| `DATA_FLOW` | `comp (src/apidacs/cli.ts)` | `JSON.stringify` | `src/apidacs/cli.ts:549` | `CONFIRMED` |
+| `DATA_FLOW` | `byState (src/apidacs/cli.ts)` | `Object.entries` | `src/apidacs/cli.ts:270` | `CONFIRMED` |
+| `DATA_FLOW` | `summary (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:272` | `CONFIRMED` |
+| `DATA_FLOW` | `hist (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:313` | `CONFIRMED` |
+| `DATA_FLOW` | `cls (src/apidacs/cli.ts)` | `engine.setDisposition` | `src/apidacs/cli.ts:322` | `CONFIRMED` |
+| `DATA_FLOW` | `disp (src/apidacs/cli.ts)` | `engine.setDisposition` | `src/apidacs/cli.ts:323` | `CONFIRMED` |
+| `DATA_FLOW` | `conf (src/apidacs/cli.ts)` | `engine.setDisposition` | `src/apidacs/cli.ts:324` | `CONFIRMED` |
+| `DATA_FLOW` | `rat (src/apidacs/cli.ts)` | `engine.setDisposition` | `src/apidacs/cli.ts:325` | `CONFIRMED` |
+| `DATA_FLOW` | `f (src/apidacs/cli.ts)` | `engine.analyzeChangeImpact` | `src/apidacs/cli.ts:331` | `CONFIRMED` |
+| `DATA_FLOW` | `reason (src/apidacs/cli.ts)` | `engine.reopenFinding` | `src/apidacs/cli.ts:347` | `CONFIRMED` |
+| `DATA_FLOW` | `ev (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:383` | `CONFIRMED` |
+| `DATA_FLOW` | `ev (src/apidacs/cli.ts)` | `JSON.stringify` | `src/apidacs/cli.ts:383` | `CONFIRMED` |
+| `DATA_FLOW` | `plans (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:408` | `CONFIRMED` |
+| `DATA_FLOW` | `plans (src/apidacs/cli.ts)` | `JSON.stringify` | `src/apidacs/cli.ts:408` | `CONFIRMED` |
+| `DATA_FLOW` | `plan (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:417` | `CONFIRMED` |
+| `DATA_FLOW` | `plan (src/apidacs/cli.ts)` | `JSON.stringify` | `src/apidacs/cli.ts:417` | `CONFIRMED` |
+| `DATA_FLOW` | `res (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:425` | `CONFIRMED` |
+| `DATA_FLOW` | `cycles (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:469` | `CONFIRMED` |
+| `DATA_FLOW` | `cycles (src/apidacs/cli.ts)` | `JSON.stringify` | `src/apidacs/cli.ts:469` | `CONFIRMED` |
+| `DATA_FLOW` | `filtered (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:477` | `CONFIRMED` |
+| `DATA_FLOW` | `imp (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:488` | `CONFIRMED` |
+| `DATA_FLOW` | `imp (src/apidacs/cli.ts)` | `JSON.stringify` | `src/apidacs/cli.ts:488` | `CONFIRMED` |
+| `DATA_FLOW` | `impacts (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:493` | `CONFIRMED` |
+| `DATA_FLOW` | `impacts (src/apidacs/cli.ts)` | `JSON.stringify` | `src/apidacs/cli.ts:493` | `CONFIRMED` |
+| `DATA_FLOW` | `tests (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:501` | `CONFIRMED` |
+| `DATA_FLOW` | `tests (src/apidacs/cli.ts)` | `JSON.stringify` | `src/apidacs/cli.ts:501` | `CONFIRMED` |
+| `DATA_FLOW` | `list (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:507` | `CONFIRMED` |
+| `DATA_FLOW` | `val (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:525` | `CONFIRMED` |
+| `DATA_FLOW` | `docs (src/apidacs/cli.ts)` | `Object.keys` | `src/apidacs/cli.ts:533` | `CONFIRMED` |
+| `DATA_FLOW` | `comp (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:577` | `CONFIRMED` |
+| `DATA_FLOW` | `comp (src/apidacs/cli.ts)` | `JSON.stringify` | `src/apidacs/cli.ts:577` | `CONFIRMED` |
+| `DATA_FLOW` | `rows (src/apidacs/cli.ts)` | `printJsonOrText` | `src/apidacs/cli.ts:578` | `CONFIRMED` |
 | `DATA_FLOW` | `filePath (src/apidacs/docs.ts)` | `fs.existsSync` | `src/apidacs/docs.ts:312` | `CONFIRMED` |
 | `DATA_FLOW` | `filePath (src/apidacs/docs.ts)` | `fs.readFileSync` | `src/apidacs/docs.ts:312` | `CONFIRMED` |
 | `DATA_FLOW` | `actual (src/apidacs/docs.ts)` | `hashNormalizedContent` | `src/apidacs/docs.ts:317` | `CONFIRMED` |
@@ -569,6 +576,29 @@ Total edges: 2612
 | `DATA_FLOW` | `filePath (src/apidacs/scan-config.ts)` | `fs.readFileSync` | `src/apidacs/scan-config.ts:243` | `CONFIRMED` |
 | `DATA_FLOW` | `filePath (src/apidacs/scan-config.ts)` | `path.dirname` | `src/apidacs/scan-config.ts:243` | `CONFIRMED` |
 | `DATA_FLOW` | `filePath (src/apidacs/scan-config.ts)` | `fs.writeFileSync` | `src/apidacs/scan-config.ts:243` | `CONFIRMED` |
+| `DATA_FLOW` | `configured (src/apidacs/security-tiers.ts)` | `update` | `src/apidacs/security-tiers.ts:95` | `CONFIRMED` |
+| `DATA_FLOW` | `apidacsDir (src/apidacs/security-tiers.ts)` | `ensureDir` | `src/apidacs/security-tiers.ts:124` | `CONFIRMED` |
+| `DATA_FLOW` | `apidacsDir (src/apidacs/security-tiers.ts)` | `path.join` | `src/apidacs/security-tiers.ts:124` | `CONFIRMED` |
+| `DATA_FLOW` | `trimmed (src/apidacs/security-tiers.ts)` | `crypto.scryptSync` | `src/apidacs/security-tiers.ts:197` | `CONFIRMED` |
+| `DATA_FLOW` | `salt (src/apidacs/security-tiers.ts)` | `crypto.scryptSync` | `src/apidacs/security-tiers.ts:202` | `CONFIRMED` |
+| `DATA_FLOW` | `salt (src/apidacs/security-tiers.ts)` | `run` | `src/apidacs/security-tiers.ts:202` | `CONFIRMED` |
+| `DATA_FLOW` | `derived (src/apidacs/security-tiers.ts)` | `run` | `src/apidacs/security-tiers.ts:203` | `CONFIRMED` |
+| `DATA_FLOW` | `candidate (src/apidacs/security-tiers.ts)` | `update` | `src/apidacs/security-tiers.ts:248` | `CONFIRMED` |
+| `DATA_FLOW` | `candidate (src/apidacs/security-tiers.ts)` | `crypto.scryptSync` | `src/apidacs/security-tiers.ts:248` | `CONFIRMED` |
+| `DATA_FLOW` | `envPass (src/apidacs/security-tiers.ts)` | `update` | `src/apidacs/security-tiers.ts:249` | `CONFIRMED` |
+| `DATA_FLOW` | `a (src/apidacs/security-tiers.ts)` | `crypto.timingSafeEqual` | `src/apidacs/security-tiers.ts:252` | `CONFIRMED` |
+| `DATA_FLOW` | `b (src/apidacs/security-tiers.ts)` | `crypto.timingSafeEqual` | `src/apidacs/security-tiers.ts:253` | `CONFIRMED` |
+| `DATA_FLOW` | `expected (src/apidacs/security-tiers.ts)` | `crypto.timingSafeEqual` | `src/apidacs/security-tiers.ts:260` | `CONFIRMED` |
+| `DATA_FLOW` | `actual (src/apidacs/security-tiers.ts)` | `crypto.timingSafeEqual` | `src/apidacs/security-tiers.ts:261` | `CONFIRMED` |
+| `DATA_FLOW` | `verified (src/apidacs/security-tiers.ts)` | `Boolean` | `src/apidacs/security-tiers.ts:285` | `CONFIRMED` |
+| `DATA_FLOW` | `expectedSig (src/apidacs/security-tiers.ts)` | `crypto.timingSafeEqual` | `src/apidacs/security-tiers.ts:303` | `CONFIRMED` |
+| `DATA_FLOW` | `providedSig (src/apidacs/security-tiers.ts)` | `crypto.timingSafeEqual` | `src/apidacs/security-tiers.ts:307` | `CONFIRMED` |
+| `DATA_FLOW` | `now (src/apidacs/security-tiers.ts)` | `run` | `src/apidacs/security-tiers.ts:339` | `CONFIRMED` |
+| `DATA_FLOW` | `now (src/apidacs/security-tiers.ts)` | `stableId` | `src/apidacs/security-tiers.ts:339` | `CONFIRMED` |
+| `DATA_FLOW` | `id (src/apidacs/security-tiers.ts)` | `run` | `src/apidacs/security-tiers.ts:340` | `CONFIRMED` |
+| `DATA_FLOW` | `payload (src/apidacs/security-tiers.ts)` | `JSON.stringify` | `src/apidacs/security-tiers.ts:352` | `CONFIRMED` |
+| `DATA_FLOW` | `encodedPayload (src/apidacs/security-tiers.ts)` | `update` | `src/apidacs/security-tiers.ts:359` | `CONFIRMED` |
+| `DATA_FLOW` | `encodedPayload (src/apidacs/security-tiers.ts)` | `base64UrlDecode` | `src/apidacs/security-tiers.ts:359` | `CONFIRMED` |
 | `DATA_FLOW` | `dir (src/apidacs/selftest.ts)` | `path.join` | `src/apidacs/selftest.ts:29` | `CONFIRMED` |
 | `DATA_FLOW` | `dir (src/apidacs/selftest.ts)` | `fn` | `src/apidacs/selftest.ts:29` | `CONFIRMED` |
 | `DATA_FLOW` | `dir (src/apidacs/selftest.ts)` | `fs.rmSync` | `src/apidacs/selftest.ts:29` | `CONFIRMED` |
@@ -633,8 +663,8 @@ Total edges: 2612
 | `DATA_FLOW` | `payloadStr (src/components/ChatView.tsx)` | `JSON.parse` | `src/components/ChatView.tsx:128` | `CONFIRMED` |
 | `DATA_FLOW` | `msg (src/components/ChatView.tsx)` | `setErrorMsg` | `src/components/ChatView.tsx:142` | `CONFIRMED` |
 | `DATA_FLOW` | `nextRole (src/components/ChatView.tsx)` | `setSelectedRoleId` | `src/components/ChatView.tsx:204` | `CONFIRMED` |
-| `DATA_FLOW` | `q (src/components/FindingsView.tsx)` | `includes` | `src/components/FindingsView.tsx:41` | `CONFIRMED` |
-| `DATA_FLOW` | `data (src/components/FindingsView.tsx)` | `setDetail` | `src/components/FindingsView.tsx:95` | `CONFIRMED` |
+| `DATA_FLOW` | `q (src/components/FindingsView.tsx)` | `includes` | `src/components/FindingsView.tsx:65` | `CONFIRMED` |
+| `DATA_FLOW` | `data (src/components/FindingsView.tsx)` | `setDetail` | `src/components/FindingsView.tsx:136` | `CONFIRMED` |
 | `DATA_FLOW` | `loadLogs (src/components/ProcessingLogsView.tsx)` | `loadLogs` | `src/components/ProcessingLogsView.tsx:64` | `CONFIRMED` |
 | `DATA_FLOW` | `displayedLogs (src/components/ProcessingLogsView.tsx)` | `JSON.stringify` | `src/components/ProcessingLogsView.tsx:93` | `CONFIRMED` |
 | `DATA_FLOW` | `q (src/components/ProcessingLogsView.tsx)` | `includes` | `src/components/ProcessingLogsView.tsx:97` | `CONFIRMED` |
@@ -650,11 +680,11 @@ Total edges: 2612
 | `DATA_FLOW` | `next (src/components/ScanConfigView.tsx)` | `setConfig` | `src/components/ScanConfigView.tsx:197` | `CONFIRMED` |
 | `DATA_FLOW` | `next (src/components/ScanConfigView.tsx)` | `saveConfig` | `src/components/ScanConfigView.tsx:197` | `CONFIRMED` |
 | `DATA_FLOW` | `next (src/components/ScanConfigView.tsx)` | `setExpandedDirs` | `src/components/ScanConfigView.tsx:197` | `CONFIRMED` |
-| `DATA_FLOW` | `loadDrives (src/components/WorkspacesView.tsx)` | `loadDrives` | `src/components/WorkspacesView.tsx:77` | `CONFIRMED` |
-| `DATA_FLOW` | `collected (src/components/WorkspacesView.tsx)` | `setPendingFiles` | `src/components/WorkspacesView.tsx:114` | `CONFIRMED` |
-| `DATA_FLOW` | `inferredRootName (src/components/WorkspacesView.tsx)` | `setUploadName` | `src/components/WorkspacesView.tsx:115` | `CONFIRMED` |
-| `DATA_FLOW` | `dotIdx (src/components/WorkspacesView.tsx)` | `file.name.slice` | `src/components/WorkspacesView.tsx:124` | `CONFIRMED` |
-| `DATA_FLOW` | `ext (src/components/WorkspacesView.tsx)` | `ALLOWED_UPLOAD_EXTS.has` | `src/components/WorkspacesView.tsx:125` | `CONFIRMED` |
+| `DATA_FLOW` | `loadDrives (src/components/WorkspacesView.tsx)` | `loadDrives` | `src/components/WorkspacesView.tsx:84` | `CONFIRMED` |
+| `DATA_FLOW` | `collected (src/components/WorkspacesView.tsx)` | `setPendingFiles` | `src/components/WorkspacesView.tsx:121` | `CONFIRMED` |
+| `DATA_FLOW` | `inferredRootName (src/components/WorkspacesView.tsx)` | `setUploadName` | `src/components/WorkspacesView.tsx:122` | `CONFIRMED` |
+| `DATA_FLOW` | `dotIdx (src/components/WorkspacesView.tsx)` | `file.name.slice` | `src/components/WorkspacesView.tsx:131` | `CONFIRMED` |
+| `DATA_FLOW` | `ext (src/components/WorkspacesView.tsx)` | `ALLOWED_UPLOAD_EXTS.has` | `src/components/WorkspacesView.tsx:132` | `CONFIRMED` |
 | `DATA_FLOW` | `distDir (vite.config.ts)` | `path.resolve` | `vite.config.ts:22` | `CONFIRMED` |
 | `DATA_FLOW` | `distDir (vite.config.ts)` | `fs.existsSync` | `vite.config.ts:22` | `CONFIRMED` |
 | `DATA_FLOW` | `srcAssets (vite.config.ts)` | `fs.existsSync` | `vite.config.ts:23` | `CONFIRMED` |
@@ -695,20 +725,22 @@ Total edges: 2612
 | `FILE_IMPORT` | `server.ts` | `src/apidacs/scan-config.ts` | `server.ts:37` | `CONFIRMED` |
 | `FILE_IMPORT` | `server.ts` | `src/apidacs/selftest.ts` | `server.ts:44` | `CONFIRMED` |
 | `FILE_IMPORT` | `server.ts` | `src/apidacs/types.ts` | `server.ts:45` | `CONFIRMED` |
-| `FILE_IMPORT` | `server.ts` | `src/apidacs/workspaces.ts` | `server.ts:52` | `CONFIRMED` |
+| `FILE_IMPORT` | `server.ts` | `src/apidacs/security-tiers.ts` | `server.ts:52` | `CONFIRMED` |
+| `FILE_IMPORT` | `server.ts` | `src/apidacs/workspaces.ts` | `server.ts:53` | `CONFIRMED` |
 | `FILE_IMPORT` | `src/App.tsx` | `lucide-react` | `src/App.tsx:1` | `CONFIRMED` |
-| `FILE_IMPORT` | `src/App.tsx` | `react` | `src/App.tsx:17` | `CONFIRMED` |
-| `FILE_IMPORT` | `src/App.tsx` | `src/components/AcceptanceView.tsx` | `src/App.tsx:18` | `CONFIRMED` |
-| `FILE_IMPORT` | `src/App.tsx` | `src/components/ArchitectureView.tsx` | `src/App.tsx:19` | `CONFIRMED` |
-| `FILE_IMPORT` | `src/App.tsx` | `src/components/ChatView.tsx` | `src/App.tsx:20` | `CONFIRMED` |
-| `FILE_IMPORT` | `src/App.tsx` | `src/components/DocsView.tsx` | `src/App.tsx:21` | `CONFIRMED` |
-| `FILE_IMPORT` | `src/App.tsx` | `src/components/ExecutablesView.tsx` | `src/App.tsx:22` | `CONFIRMED` |
-| `FILE_IMPORT` | `src/App.tsx` | `src/components/FindingsView.tsx` | `src/App.tsx:23` | `CONFIRMED` |
-| `FILE_IMPORT` | `src/App.tsx` | `src/components/OverviewView.tsx` | `src/App.tsx:24` | `CONFIRMED` |
-| `FILE_IMPORT` | `src/App.tsx` | `src/components/ProcessingLogsView.tsx` | `src/App.tsx:25` | `CONFIRMED` |
-| `FILE_IMPORT` | `src/App.tsx` | `src/components/ScanConfigView.tsx` | `src/App.tsx:26` | `CONFIRMED` |
-| `FILE_IMPORT` | `src/App.tsx` | `src/components/WorkspacesView.tsx` | `src/App.tsx:27` | `CONFIRMED` |
-| `FILE_IMPORT` | `src/App.tsx` | `src/types/apidacs.ts` | `src/App.tsx:28` | `CONFIRMED` |
+| `FILE_IMPORT` | `src/App.tsx` | `react` | `src/App.tsx:19` | `CONFIRMED` |
+| `FILE_IMPORT` | `src/App.tsx` | `src/components/AcceptanceView.tsx` | `src/App.tsx:20` | `CONFIRMED` |
+| `FILE_IMPORT` | `src/App.tsx` | `src/components/ArchitectureView.tsx` | `src/App.tsx:21` | `CONFIRMED` |
+| `FILE_IMPORT` | `src/App.tsx` | `src/components/ChatView.tsx` | `src/App.tsx:22` | `CONFIRMED` |
+| `FILE_IMPORT` | `src/App.tsx` | `src/components/DocsView.tsx` | `src/App.tsx:23` | `CONFIRMED` |
+| `FILE_IMPORT` | `src/App.tsx` | `src/components/ExecutablesView.tsx` | `src/App.tsx:24` | `CONFIRMED` |
+| `FILE_IMPORT` | `src/App.tsx` | `src/components/FindingsView.tsx` | `src/App.tsx:25` | `CONFIRMED` |
+| `FILE_IMPORT` | `src/App.tsx` | `src/components/OverviewView.tsx` | `src/App.tsx:26` | `CONFIRMED` |
+| `FILE_IMPORT` | `src/App.tsx` | `src/components/ProcessingLogsView.tsx` | `src/App.tsx:27` | `CONFIRMED` |
+| `FILE_IMPORT` | `src/App.tsx` | `src/components/ScanConfigView.tsx` | `src/App.tsx:28` | `CONFIRMED` |
+| `FILE_IMPORT` | `src/App.tsx` | `src/components/SecurityGateModal.tsx` | `src/App.tsx:29` | `CONFIRMED` |
+| `FILE_IMPORT` | `src/App.tsx` | `src/components/WorkspacesView.tsx` | `src/App.tsx:30` | `CONFIRMED` |
+| `FILE_IMPORT` | `src/App.tsx` | `src/types/apidacs.ts` | `src/App.tsx:31` | `CONFIRMED` |
 | `FILE_IMPORT` | `src/apidacs/analyzer.ts` | `node:fs` | `src/apidacs/analyzer.ts:1` | `CONFIRMED` |
 | `FILE_IMPORT` | `src/apidacs/analyzer.ts` | `node:path` | `src/apidacs/analyzer.ts:2` | `CONFIRMED` |
 | `FILE_IMPORT` | `src/apidacs/analyzer.ts` | `@babel/parser` | `src/apidacs/analyzer.ts:3` | `CONFIRMED` |
@@ -768,6 +800,11 @@ Total edges: 2612
 | `FILE_IMPORT` | `src/apidacs/scan-config.ts` | `node:fs` | `src/apidacs/scan-config.ts:1` | `CONFIRMED` |
 | `FILE_IMPORT` | `src/apidacs/scan-config.ts` | `node:path` | `src/apidacs/scan-config.ts:2` | `CONFIRMED` |
 | `FILE_IMPORT` | `src/apidacs/scan-config.ts` | `src/apidacs/platform.ts` | `src/apidacs/scan-config.ts:3` | `CONFIRMED` |
+| `FILE_IMPORT` | `src/apidacs/security-tiers.ts` | `node:crypto` | `src/apidacs/security-tiers.ts:1` | `CONFIRMED` |
+| `FILE_IMPORT` | `src/apidacs/security-tiers.ts` | `node:fs` | `src/apidacs/security-tiers.ts:2` | `CONFIRMED` |
+| `FILE_IMPORT` | `src/apidacs/security-tiers.ts` | `node:path` | `src/apidacs/security-tiers.ts:3` | `CONFIRMED` |
+| `FILE_IMPORT` | `src/apidacs/security-tiers.ts` | `node:sqlite` | `src/apidacs/security-tiers.ts:4` | `CONFIRMED` |
+| `FILE_IMPORT` | `src/apidacs/security-tiers.ts` | `src/apidacs/platform.ts` | `src/apidacs/security-tiers.ts:5` | `CONFIRMED` |
 | `FILE_IMPORT` | `src/apidacs/selftest.ts` | `node:fs` | `src/apidacs/selftest.ts:1` | `CONFIRMED` |
 | `FILE_IMPORT` | `src/apidacs/selftest.ts` | `node:os` | `src/apidacs/selftest.ts:2` | `CONFIRMED` |
 | `FILE_IMPORT` | `src/apidacs/selftest.ts` | `node:path` | `src/apidacs/selftest.ts:3` | `CONFIRMED` |
@@ -793,8 +830,8 @@ Total edges: 2612
 | `FILE_IMPORT` | `src/components/ExecutablesView.tsx` | `react` | `src/components/ExecutablesView.tsx:2` | `CONFIRMED` |
 | `FILE_IMPORT` | `src/components/ExecutablesView.tsx` | `src/types/apidacs.ts` | `src/components/ExecutablesView.tsx:3` | `CONFIRMED` |
 | `FILE_IMPORT` | `src/components/FindingsView.tsx` | `lucide-react` | `src/components/FindingsView.tsx:1` | `CONFIRMED` |
-| `FILE_IMPORT` | `src/components/FindingsView.tsx` | `react` | `src/components/FindingsView.tsx:2` | `CONFIRMED` |
-| `FILE_IMPORT` | `src/components/FindingsView.tsx` | `src/types/apidacs.ts` | `src/components/FindingsView.tsx:3` | `CONFIRMED` |
+| `FILE_IMPORT` | `src/components/FindingsView.tsx` | `react` | `src/components/FindingsView.tsx:11` | `CONFIRMED` |
+| `FILE_IMPORT` | `src/components/FindingsView.tsx` | `src/types/apidacs.ts` | `src/components/FindingsView.tsx:12` | `CONFIRMED` |
 | `FILE_IMPORT` | `src/components/OverviewView.tsx` | `lucide-react` | `src/components/OverviewView.tsx:1` | `CONFIRMED` |
 | `FILE_IMPORT` | `src/components/OverviewView.tsx` | `src/types/apidacs.ts` | `src/components/OverviewView.tsx:12` | `CONFIRMED` |
 | `FILE_IMPORT` | `src/components/ProcessingLogsView.tsx` | `lucide-react` | `src/components/ProcessingLogsView.tsx:1` | `CONFIRMED` |
@@ -803,6 +840,9 @@ Total edges: 2612
 | `FILE_IMPORT` | `src/components/ScanConfigView.tsx` | `lucide-react` | `src/components/ScanConfigView.tsx:1` | `CONFIRMED` |
 | `FILE_IMPORT` | `src/components/ScanConfigView.tsx` | `react` | `src/components/ScanConfigView.tsx:13` | `CONFIRMED` |
 | `FILE_IMPORT` | `src/components/ScanConfigView.tsx` | `src/types/apidacs.ts` | `src/components/ScanConfigView.tsx:14` | `CONFIRMED` |
+| `FILE_IMPORT` | `src/components/SecurityGateModal.tsx` | `lucide-react` | `src/components/SecurityGateModal.tsx:1` | `CONFIRMED` |
+| `FILE_IMPORT` | `src/components/SecurityGateModal.tsx` | `react` | `src/components/SecurityGateModal.tsx:2` | `CONFIRMED` |
+| `FILE_IMPORT` | `src/components/SecurityGateModal.tsx` | `src/types/apidacs.ts` | `src/components/SecurityGateModal.tsx:3` | `CONFIRMED` |
 | `FILE_IMPORT` | `src/components/WorkspacesView.tsx` | `lucide-react` | `src/components/WorkspacesView.tsx:1` | `CONFIRMED` |
 | `FILE_IMPORT` | `src/components/WorkspacesView.tsx` | `react` | `src/components/WorkspacesView.tsx:16` | `CONFIRMED` |
 | `FILE_IMPORT` | `src/components/WorkspacesView.tsx` | `src/types/apidacs.ts` | `src/components/WorkspacesView.tsx:17` | `CONFIRMED` |
@@ -835,183 +875,210 @@ Total edges: 2612
 | `FUNCTION_CALL` | `buildZipArchive()` | `fs.readFileSync()` | `scripts/build-release.mjs:107` | `CONFIRMED` |
 | `FUNCTION_CALL` | `buildZipArchive()` | `zip.generateAsync()` | `scripts/build-release.mjs:107` | `CONFIRMED` |
 | `FUNCTION_CALL` | `buildZipArchive()` | `writeAtomic()` | `scripts/build-release.mjs:107` | `CONFIRMED` |
-| `FUNCTION_CALL` | `getActiveWorkspaceInfo()` | `getActiveWorkspace()` | `server.ts:66` | `CONFIRMED` |
-| `FUNCTION_CALL` | `getActiveRoot()` | `getActiveWorkspaceInfo()` | `server.ts:70` | `CONFIRMED` |
-| `FUNCTION_CALL` | `withRegistry()` | `getActiveRoot()` | `server.ts:74` | `CONFIRMED` |
-| `FUNCTION_CALL` | `withRegistry()` | `fn()` | `server.ts:74` | `CONFIRMED` |
-| `FUNCTION_CALL` | `withRegistry()` | `reg.close()` | `server.ts:74` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `withRegistry()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `reg.ensureProject()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `get()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `reg.db.prepare()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `engine.runFullScanAndLifecycle()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `generateAllMarkdownDocs()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `express()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `app.use()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `express.json()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `app.get()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `getActiveWorkspaceInfo()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `loadWorkspaceCatalog()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `engine.evaluateCompliance()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `engine.getFindingSummaries()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `all()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `getGitStatus()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `getCrossPlatformArtifactsInfo()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `loadScanConfig()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `res.json()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `json()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `res.status()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `app.post()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `switchActiveWorkspace()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `importHostPathAsWorkspace()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `Array.isArray()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `importUploadedFilesAsWorkspace()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `importGitRepoAsWorkspace()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `app.delete()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `deleteWorkspaceById()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `listDrivesAndMounts()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `browseDirectory()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `buildWorkspaceTree()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `getActiveRoot()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `saveScanConfig()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `Number()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `reg.getScanLogs()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `mergeScanConfig()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `res.setHeader()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `res.write()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `JSON.stringify()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `Date.now()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `toISOString()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `res.end()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `includes()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `Object.values()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `loadReleaseConfig()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `reg.setEnforcementMode()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `find()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `engine.investigateFinding()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `String()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `engine.setDisposition()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `engine.createRemediationPlan()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `req.body.approver.trim()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `engine.approveRemediationPlan()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `engine.verifyFinding()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `engine.closeFinding()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `req.body.reason.trim()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `engine.reopenFinding()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `rows.map()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `safeJsonParse()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `trim()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `engine.analyzeChangeImpact()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `stableId()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `run()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `getDocsDir()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `validateDocumentationConsistency()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `MANDATORY_DOC_FILES.map()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `path.join()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `fs.existsSync()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `fs.statSync()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `MANDATORY_DOC_FILES.includes()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `resolveContainedPath()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `fs.readFileSync()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `Object.keys()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `runSelfTestSuite()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `buildCliBundleSync()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `createDistributionZipBuffer()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `res.send()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `buildInstallersSync()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `res.sendFile()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `buildReleasePackagesSync()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `filename.includes()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `filename.startsWith()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `isFile()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `filename.endsWith()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `Boolean()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `saveReleaseConfig()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `GEMINI_ROLE_PRESETS.map()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `req.body.message.trim()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `resolveChatModel()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `join()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `map()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `findings.slice()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `scanConfig.includedPaths.join()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `scanConfig.extensions.join()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `streamGeminiChat()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `formatGeminiError()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `createViteServer()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `express.static()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `app.listen()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startServer()` | `console.log()` | `server.ts:85` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `useState()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `localStorage.getItem()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `useEffect()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `root.classList.add()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `root.classList.remove()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `localStorage.setItem()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `useCallback()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `setError()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `Promise.all()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `fetch()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `ovRes.json()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `fndRes.json()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `setOverview()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `setFindings()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `setLoading()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `loadData()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `setIsStreaming()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `setLiveLogs()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `setSection()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `JSON.stringify()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `catch()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `response.json()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `response.body.getReader()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `reader.read()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `decoder.decode()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `buffer.split()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `events.pop()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `find()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `evt.split()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `l.startsWith()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `trim()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `line.slice()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `JSON.parse()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `setInteractionMode()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `NAV_ITEMS.find()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `map()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `handleSelectInteractionMode()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `NAV_ITEMS.map()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `handleSwitchWorkspace()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `overview.workspaces.map()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `setTheme()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `App()` | `handleRunLiveScan()` | `src/App.tsx:61` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleRunLiveScan()` | `setIsStreaming()` | `src/App.tsx:128` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleRunLiveScan()` | `setLiveLogs()` | `src/App.tsx:128` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleRunLiveScan()` | `setError()` | `src/App.tsx:128` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleRunLiveScan()` | `setSection()` | `src/App.tsx:128` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleRunLiveScan()` | `fetch()` | `src/App.tsx:128` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleRunLiveScan()` | `JSON.stringify()` | `src/App.tsx:128` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleRunLiveScan()` | `catch()` | `src/App.tsx:128` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleRunLiveScan()` | `response.json()` | `src/App.tsx:128` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleRunLiveScan()` | `response.body.getReader()` | `src/App.tsx:128` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleRunLiveScan()` | `reader.read()` | `src/App.tsx:128` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleRunLiveScan()` | `decoder.decode()` | `src/App.tsx:128` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleRunLiveScan()` | `buffer.split()` | `src/App.tsx:128` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleRunLiveScan()` | `events.pop()` | `src/App.tsx:128` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleRunLiveScan()` | `find()` | `src/App.tsx:128` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleRunLiveScan()` | `evt.split()` | `src/App.tsx:128` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleRunLiveScan()` | `l.startsWith()` | `src/App.tsx:128` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleRunLiveScan()` | `trim()` | `src/App.tsx:128` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleRunLiveScan()` | `line.slice()` | `src/App.tsx:128` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleRunLiveScan()` | `JSON.parse()` | `src/App.tsx:128` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleRunLiveScan()` | `loadData()` | `src/App.tsx:128` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleModeChange()` | `fetch()` | `src/App.tsx:188` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleModeChange()` | `JSON.stringify()` | `src/App.tsx:188` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleModeChange()` | `loadData()` | `src/App.tsx:188` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleSwitchWorkspace()` | `setLiveLogs()` | `src/App.tsx:197` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleSwitchWorkspace()` | `fetch()` | `src/App.tsx:197` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleSwitchWorkspace()` | `JSON.stringify()` | `src/App.tsx:197` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleSwitchWorkspace()` | `loadData()` | `src/App.tsx:197` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleSelectInteractionMode()` | `setInteractionMode()` | `src/App.tsx:207` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleSelectInteractionMode()` | `setSection()` | `src/App.tsx:207` | `CONFIRMED` |
+| `FUNCTION_CALL` | `requireLevel3()` | `securityManager.verifyBearerHeader()` | `server.ts:68` | `CONFIRMED` |
+| `FUNCTION_CALL` | `requireLevel3()` | `securityManager.recordAudit()` | `server.ts:68` | `CONFIRMED` |
+| `FUNCTION_CALL` | `requireLevel3()` | `json()` | `server.ts:68` | `CONFIRMED` |
+| `FUNCTION_CALL` | `requireLevel3()` | `res.status()` | `server.ts:68` | `CONFIRMED` |
+| `FUNCTION_CALL` | `requireLevel3()` | `securityManager.getPasscodeSource()` | `server.ts:68` | `CONFIRMED` |
+| `FUNCTION_CALL` | `requireLevel3()` | `next()` | `server.ts:68` | `CONFIRMED` |
+| `FUNCTION_CALL` | `getActiveWorkspaceInfo()` | `getActiveWorkspace()` | `server.ts:129` | `CONFIRMED` |
+| `FUNCTION_CALL` | `getActiveRoot()` | `getActiveWorkspaceInfo()` | `server.ts:133` | `CONFIRMED` |
+| `FUNCTION_CALL` | `withRegistry()` | `getActiveRoot()` | `server.ts:137` | `CONFIRMED` |
+| `FUNCTION_CALL` | `withRegistry()` | `fn()` | `server.ts:137` | `CONFIRMED` |
+| `FUNCTION_CALL` | `withRegistry()` | `reg.close()` | `server.ts:137` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `withRegistry()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `reg.ensureProject()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `get()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `reg.db.prepare()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `engine.runFullScanAndLifecycle()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `generateAllMarkdownDocs()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `express()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `app.use()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `express.json()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `app.get()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `res.json()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `securityManager.getStatus()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `json()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `res.status()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `app.post()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `req.body.actor.trim()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `securityManager.claimInitialPasscode()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `securityManager.unlockWithPasscode()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `securityManager.revokeBearerHeader()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `getActiveWorkspaceInfo()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `loadWorkspaceCatalog()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `engine.evaluateCompliance()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `engine.getFindingSummaries()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `all()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `getGitStatus()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `getCrossPlatformArtifactsInfo()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `loadScanConfig()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `switchActiveWorkspace()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `importHostPathAsWorkspace()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `Array.isArray()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `importUploadedFilesAsWorkspace()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `importGitRepoAsWorkspace()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `app.delete()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `requireLevel3()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `deleteWorkspaceById()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `listDrivesAndMounts()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `browseDirectory()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `buildWorkspaceTree()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `getActiveRoot()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `saveScanConfig()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `Number()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `reg.getScanLogs()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `mergeScanConfig()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `res.setHeader()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `res.write()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `JSON.stringify()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `Date.now()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `toISOString()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `res.end()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `includes()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `Object.values()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `loadReleaseConfig()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `reg.setEnforcementMode()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `find()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `engine.investigateFinding()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `String()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `engine.setDisposition()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `engine.createRemediationPlan()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `req.body.approver.trim()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `engine.approveRemediationPlan()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `engine.verifyFinding()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `engine.closeFinding()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `req.body.reason.trim()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `engine.reopenFinding()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `rows.map()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `safeJsonParse()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `trim()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `engine.analyzeChangeImpact()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `stableId()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `run()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `getDocsDir()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `validateDocumentationConsistency()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `MANDATORY_DOC_FILES.map()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `path.join()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `fs.existsSync()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `fs.statSync()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `MANDATORY_DOC_FILES.includes()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `resolveContainedPath()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `fs.readFileSync()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `Object.keys()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `runSelfTestSuite()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `buildCliBundleSync()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `createDistributionZipBuffer()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `res.send()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `buildInstallersSync()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `res.sendFile()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `buildReleasePackagesSync()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `filename.includes()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `filename.startsWith()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `isFile()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `filename.endsWith()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `Boolean()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `saveReleaseConfig()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `GEMINI_ROLE_PRESETS.map()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `req.body.message.trim()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `resolveChatModel()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `join()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `map()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `findings.slice()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `scanConfig.includedPaths.join()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `scanConfig.extensions.join()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `streamGeminiChat()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `formatGeminiError()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `createViteServer()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `express.static()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `app.listen()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startServer()` | `console.log()` | `server.ts:148` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `useState()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `localStorage.getItem()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `useEffect()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `root.classList.add()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `root.classList.remove()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `localStorage.setItem()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `useCallback()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `fetch()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `res.json()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `setSecurityStatus()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `setLevel3Token()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `setError()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `Promise.all()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `ovRes.json()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `fndRes.json()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `setOverview()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `setFindings()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `setLoading()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `loadData()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `loadSecurityStatus()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `setSecurityNotice()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `setSecurityModalOpen()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `setIsStreaming()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `setLiveLogs()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `setSection()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `JSON.stringify()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `catch()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `response.json()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `response.body.getReader()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `reader.read()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `decoder.decode()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `buffer.split()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `events.pop()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `find()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `evt.split()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `l.startsWith()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `trim()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `line.slice()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `JSON.parse()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `openSecurityGate()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `setInteractionMode()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `Boolean()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `NAV_ITEMS.find()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `map()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `handleSelectInteractionMode()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `NAV_ITEMS.map()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `handleSwitchWorkspace()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `overview.workspaces.map()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `setTheme()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `App()` | `handleRunLiveScan()` | `src/App.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `openSecurityGate()` | `setSecurityNotice()` | `src/App.tsx:158` | `CONFIRMED` |
+| `FUNCTION_CALL` | `openSecurityGate()` | `setSecurityModalOpen()` | `src/App.tsx:158` | `CONFIRMED` |
+| `FUNCTION_CALL` | `openSecurityGate()` | `loadSecurityStatus()` | `src/App.tsx:158` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleRunLiveScan()` | `setIsStreaming()` | `src/App.tsx:164` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleRunLiveScan()` | `setLiveLogs()` | `src/App.tsx:164` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleRunLiveScan()` | `setError()` | `src/App.tsx:164` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleRunLiveScan()` | `setSection()` | `src/App.tsx:164` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleRunLiveScan()` | `fetch()` | `src/App.tsx:164` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleRunLiveScan()` | `JSON.stringify()` | `src/App.tsx:164` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleRunLiveScan()` | `catch()` | `src/App.tsx:164` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleRunLiveScan()` | `response.json()` | `src/App.tsx:164` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleRunLiveScan()` | `response.body.getReader()` | `src/App.tsx:164` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleRunLiveScan()` | `reader.read()` | `src/App.tsx:164` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleRunLiveScan()` | `decoder.decode()` | `src/App.tsx:164` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleRunLiveScan()` | `buffer.split()` | `src/App.tsx:164` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleRunLiveScan()` | `events.pop()` | `src/App.tsx:164` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleRunLiveScan()` | `find()` | `src/App.tsx:164` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleRunLiveScan()` | `evt.split()` | `src/App.tsx:164` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleRunLiveScan()` | `l.startsWith()` | `src/App.tsx:164` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleRunLiveScan()` | `trim()` | `src/App.tsx:164` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleRunLiveScan()` | `line.slice()` | `src/App.tsx:164` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleRunLiveScan()` | `JSON.parse()` | `src/App.tsx:164` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleRunLiveScan()` | `loadData()` | `src/App.tsx:164` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleModeChange()` | `openSecurityGate()` | `src/App.tsx:224` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleModeChange()` | `fetch()` | `src/App.tsx:224` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleModeChange()` | `JSON.stringify()` | `src/App.tsx:224` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleModeChange()` | `catch()` | `src/App.tsx:224` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleModeChange()` | `res.json()` | `src/App.tsx:224` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleModeChange()` | `loadData()` | `src/App.tsx:224` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleModeChange()` | `loadSecurityStatus()` | `src/App.tsx:224` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleSwitchWorkspace()` | `setLiveLogs()` | `src/App.tsx:246` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleSwitchWorkspace()` | `fetch()` | `src/App.tsx:246` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleSwitchWorkspace()` | `JSON.stringify()` | `src/App.tsx:246` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleSwitchWorkspace()` | `loadData()` | `src/App.tsx:246` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleSelectInteractionMode()` | `setInteractionMode()` | `src/App.tsx:256` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleSelectInteractionMode()` | `setSection()` | `src/App.tsx:256` | `CONFIRMED` |
 | `FUNCTION_CALL` | `walkAst()` | `Array.isArray()` | `src/apidacs/analyzer.ts:88` | `CONFIRMED` |
 | `FUNCTION_CALL` | `walkAst()` | `walkAst()` | `src/apidacs/analyzer.ts:88` | `CONFIRMED` |
 | `FUNCTION_CALL` | `walkAst()` | `visitor()` | `src/apidacs/analyzer.ts:88` | `CONFIRMED` |
@@ -1289,9 +1356,9 @@ Total edges: 2612
 | `FUNCTION_CALL` | `runCli()` | `Boolean()` | `src/apidacs/cli.ts:123` | `CONFIRMED` |
 | `FUNCTION_CALL` | `runCli()` | `path.resolve()` | `src/apidacs/cli.ts:123` | `CONFIRMED` |
 | `FUNCTION_CALL` | `runCli()` | `process.cwd()` | `src/apidacs/cli.ts:123` | `CONFIRMED` |
-| `FUNCTION_CALL` | `runCli()` | `printHelp()` | `src/apidacs/cli.ts:123` | `CONFIRMED` |
 | `FUNCTION_CALL` | `runCli()` | `getPlatformContext()` | `src/apidacs/cli.ts:123` | `CONFIRMED` |
 | `FUNCTION_CALL` | `runCli()` | `printJsonOrText()` | `src/apidacs/cli.ts:123` | `CONFIRMED` |
+| `FUNCTION_CALL` | `runCli()` | `printHelp()` | `src/apidacs/cli.ts:123` | `CONFIRMED` |
 | `FUNCTION_CALL` | `runCli()` | `runSelfTestSuite()` | `src/apidacs/cli.ts:123` | `CONFIRMED` |
 | `FUNCTION_CALL` | `runCli()` | `res.results.map()` | `src/apidacs/cli.ts:123` | `CONFIRMED` |
 | `FUNCTION_CALL` | `runCli()` | `lines.join()` | `src/apidacs/cli.ts:123` | `CONFIRMED` |
@@ -1349,20 +1416,28 @@ Total edges: 2612
 | `FUNCTION_CALL` | `runCli()` | `Object.keys()` | `src/apidacs/cli.ts:123` | `CONFIRMED` |
 | `FUNCTION_CALL` | `runCli()` | `positional.join()` | `src/apidacs/cli.ts:123` | `CONFIRMED` |
 | `FUNCTION_CALL` | `runCli()` | `registry.close()` | `src/apidacs/cli.ts:123` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startStandaloneServe()` | `http.createServer()` | `src/apidacs/cli.ts:537` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startStandaloneServe()` | `reg.ensureProject()` | `src/apidacs/cli.ts:537` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startStandaloneServe()` | `res.writeHead()` | `src/apidacs/cli.ts:537` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startStandaloneServe()` | `res.end()` | `src/apidacs/cli.ts:537` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startStandaloneServe()` | `JSON.stringify()` | `src/apidacs/cli.ts:537` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startStandaloneServe()` | `getPlatformContext()` | `src/apidacs/cli.ts:537` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startStandaloneServe()` | `engine.evaluateCompliance()` | `src/apidacs/cli.ts:537` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startStandaloneServe()` | `engine.getFindingSummaries()` | `src/apidacs/cli.ts:537` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startStandaloneServe()` | `reg.close()` | `src/apidacs/cli.ts:537` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startStandaloneServe()` | `server.listen()` | `src/apidacs/cli.ts:537` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startStandaloneServe()` | `console.log()` | `src/apidacs/cli.ts:537` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startStandaloneServe()` | `resolve()` | `src/apidacs/cli.ts:537` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startStandaloneServe()` | `process.on()` | `src/apidacs/cli.ts:537` | `CONFIRMED` |
-| `FUNCTION_CALL` | `startStandaloneServe()` | `server.close()` | `src/apidacs/cli.ts:537` | `CONFIRMED` |
+| `FUNCTION_CALL` | `escapeHtml()` | `replace()` | `src/apidacs/cli.ts:548` | `CONFIRMED` |
+| `FUNCTION_CALL` | `escapeHtml()` | `value.replace()` | `src/apidacs/cli.ts:548` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startStandaloneServe()` | `http.createServer()` | `src/apidacs/cli.ts:557` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startStandaloneServe()` | `reg.ensureProject()` | `src/apidacs/cli.ts:557` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startStandaloneServe()` | `split()` | `src/apidacs/cli.ts:557` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startStandaloneServe()` | `res.writeHead()` | `src/apidacs/cli.ts:557` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startStandaloneServe()` | `res.end()` | `src/apidacs/cli.ts:557` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startStandaloneServe()` | `JSON.stringify()` | `src/apidacs/cli.ts:557` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startStandaloneServe()` | `getPlatformContext()` | `src/apidacs/cli.ts:557` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startStandaloneServe()` | `engine.evaluateCompliance()` | `src/apidacs/cli.ts:557` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startStandaloneServe()` | `engine.getFindingSummaries()` | `src/apidacs/cli.ts:557` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startStandaloneServe()` | `includes()` | `src/apidacs/cli.ts:557` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startStandaloneServe()` | `join()` | `src/apidacs/cli.ts:557` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startStandaloneServe()` | `map()` | `src/apidacs/cli.ts:557` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startStandaloneServe()` | `findings.slice()` | `src/apidacs/cli.ts:557` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startStandaloneServe()` | `escapeHtml()` | `src/apidacs/cli.ts:557` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startStandaloneServe()` | `reg.close()` | `src/apidacs/cli.ts:557` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startStandaloneServe()` | `server.listen()` | `src/apidacs/cli.ts:557` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startStandaloneServe()` | `console.log()` | `src/apidacs/cli.ts:557` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startStandaloneServe()` | `resolve()` | `src/apidacs/cli.ts:557` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startStandaloneServe()` | `process.on()` | `src/apidacs/cli.ts:557` | `CONFIRMED` |
+| `FUNCTION_CALL` | `startStandaloneServe()` | `server.close()` | `src/apidacs/cli.ts:557` | `CONFIRMED` |
 | `FUNCTION_CALL` | `getDocsDir()` | `path.join()` | `src/apidacs/docs.ts:25` | `CONFIRMED` |
 | `FUNCTION_CALL` | `getDocsDir()` | `path.resolve()` | `src/apidacs/docs.ts:25` | `CONFIRMED` |
 | `FUNCTION_CALL` | `generateAllMarkdownDocs()` | `registry.ensureProject()` | `src/apidacs/docs.ts:29` | `CONFIRMED` |
@@ -1860,6 +1935,94 @@ Total edges: 2612
 | `FUNCTION_CALL` | `saveScanConfig()` | `path.dirname()` | `src/apidacs/scan-config.ts:240` | `CONFIRMED` |
 | `FUNCTION_CALL` | `saveScanConfig()` | `fs.writeFileSync()` | `src/apidacs/scan-config.ts:240` | `CONFIRMED` |
 | `FUNCTION_CALL` | `saveScanConfig()` | `JSON.stringify()` | `src/apidacs/scan-config.ts:240` | `CONFIRMED` |
+| `FUNCTION_CALL` | `getSessionSecret()` | `digest()` | `src/apidacs/security-tiers.ts:94` | `CONFIRMED` |
+| `FUNCTION_CALL` | `getSessionSecret()` | `update()` | `src/apidacs/security-tiers.ts:94` | `CONFIRMED` |
+| `FUNCTION_CALL` | `getSessionSecret()` | `crypto.createHash()` | `src/apidacs/security-tiers.ts:94` | `CONFIRMED` |
+| `FUNCTION_CALL` | `base64UrlEncode()` | `toString()` | `src/apidacs/security-tiers.ts:108` | `CONFIRMED` |
+| `FUNCTION_CALL` | `base64UrlEncode()` | `Buffer.from()` | `src/apidacs/security-tiers.ts:108` | `CONFIRMED` |
+| `FUNCTION_CALL` | `base64UrlDecode()` | `toString()` | `src/apidacs/security-tiers.ts:112` | `CONFIRMED` |
+| `FUNCTION_CALL` | `base64UrlDecode()` | `Buffer.from()` | `src/apidacs/security-tiers.ts:112` | `CONFIRMED` |
+| `FUNCTION_CALL` | `constructor()` | `path.join()` | `src/apidacs/security-tiers.ts:123` | `CONFIRMED` |
+| `FUNCTION_CALL` | `constructor()` | `path.resolve()` | `src/apidacs/security-tiers.ts:123` | `CONFIRMED` |
+| `FUNCTION_CALL` | `constructor()` | `ensureDir()` | `src/apidacs/security-tiers.ts:123` | `CONFIRMED` |
+| `FUNCTION_CALL` | `constructor()` | `db.exec()` | `src/apidacs/security-tiers.ts:123` | `CONFIRMED` |
+| `FUNCTION_CALL` | `close()` | `db.close()` | `src/apidacs/security-tiers.ts:151` | `CONFIRMED` |
+| `FUNCTION_CALL` | `getPasscodeSource()` | `getEnvPasscode()` | `src/apidacs/security-tiers.ts:155` | `CONFIRMED` |
+| `FUNCTION_CALL` | `getPasscodeSource()` | `get()` | `src/apidacs/security-tiers.ts:155` | `CONFIRMED` |
+| `FUNCTION_CALL` | `getPasscodeSource()` | `db.prepare()` | `src/apidacs/security-tiers.ts:155` | `CONFIRMED` |
+| `FUNCTION_CALL` | `getStatus()` | `getPasscodeSource()` | `src/apidacs/security-tiers.ts:161` | `CONFIRMED` |
+| `FUNCTION_CALL` | `getStatus()` | `verifyBearerHeader()` | `src/apidacs/security-tiers.ts:161` | `CONFIRMED` |
+| `FUNCTION_CALL` | `getStatus()` | `all()` | `src/apidacs/security-tiers.ts:161` | `CONFIRMED` |
+| `FUNCTION_CALL` | `getStatus()` | `db.prepare()` | `src/apidacs/security-tiers.ts:161` | `CONFIRMED` |
+| `FUNCTION_CALL` | `getStatus()` | `Boolean()` | `src/apidacs/security-tiers.ts:161` | `CONFIRMED` |
+| `FUNCTION_CALL` | `getStatus()` | `toISOString()` | `src/apidacs/security-tiers.ts:161` | `CONFIRMED` |
+| `FUNCTION_CALL` | `getStatus()` | `recentRows.map()` | `src/apidacs/security-tiers.ts:161` | `CONFIRMED` |
+| `FUNCTION_CALL` | `getStatus()` | `String()` | `src/apidacs/security-tiers.ts:161` | `CONFIRMED` |
+| `FUNCTION_CALL` | `getStatus()` | `Number()` | `src/apidacs/security-tiers.ts:161` | `CONFIRMED` |
+| `FUNCTION_CALL` | `claimInitialPasscode()` | `getEnvPasscode()` | `src/apidacs/security-tiers.ts:190` | `CONFIRMED` |
+| `FUNCTION_CALL` | `claimInitialPasscode()` | `passcode.trim()` | `src/apidacs/security-tiers.ts:190` | `CONFIRMED` |
+| `FUNCTION_CALL` | `claimInitialPasscode()` | `toString()` | `src/apidacs/security-tiers.ts:190` | `CONFIRMED` |
+| `FUNCTION_CALL` | `claimInitialPasscode()` | `crypto.randomBytes()` | `src/apidacs/security-tiers.ts:190` | `CONFIRMED` |
+| `FUNCTION_CALL` | `claimInitialPasscode()` | `crypto.scryptSync()` | `src/apidacs/security-tiers.ts:190` | `CONFIRMED` |
+| `FUNCTION_CALL` | `claimInitialPasscode()` | `toISOString()` | `src/apidacs/security-tiers.ts:190` | `CONFIRMED` |
+| `FUNCTION_CALL` | `claimInitialPasscode()` | `db.exec()` | `src/apidacs/security-tiers.ts:190` | `CONFIRMED` |
+| `FUNCTION_CALL` | `claimInitialPasscode()` | `get()` | `src/apidacs/security-tiers.ts:190` | `CONFIRMED` |
+| `FUNCTION_CALL` | `claimInitialPasscode()` | `db.prepare()` | `src/apidacs/security-tiers.ts:190` | `CONFIRMED` |
+| `FUNCTION_CALL` | `claimInitialPasscode()` | `run()` | `src/apidacs/security-tiers.ts:190` | `CONFIRMED` |
+| `FUNCTION_CALL` | `claimInitialPasscode()` | `recordAudit()` | `src/apidacs/security-tiers.ts:190` | `CONFIRMED` |
+| `FUNCTION_CALL` | `claimInitialPasscode()` | `issueToken()` | `src/apidacs/security-tiers.ts:190` | `CONFIRMED` |
+| `FUNCTION_CALL` | `unlockWithPasscode()` | `Date.now()` | `src/apidacs/security-tiers.ts:231` | `CONFIRMED` |
+| `FUNCTION_CALL` | `unlockWithPasscode()` | `Math.ceil()` | `src/apidacs/security-tiers.ts:231` | `CONFIRMED` |
+| `FUNCTION_CALL` | `unlockWithPasscode()` | `recordAudit()` | `src/apidacs/security-tiers.ts:231` | `CONFIRMED` |
+| `FUNCTION_CALL` | `unlockWithPasscode()` | `getPasscodeSource()` | `src/apidacs/security-tiers.ts:231` | `CONFIRMED` |
+| `FUNCTION_CALL` | `unlockWithPasscode()` | `passcode.trim()` | `src/apidacs/security-tiers.ts:231` | `CONFIRMED` |
+| `FUNCTION_CALL` | `unlockWithPasscode()` | `getEnvPasscode()` | `src/apidacs/security-tiers.ts:231` | `CONFIRMED` |
+| `FUNCTION_CALL` | `unlockWithPasscode()` | `digest()` | `src/apidacs/security-tiers.ts:231` | `CONFIRMED` |
+| `FUNCTION_CALL` | `unlockWithPasscode()` | `update()` | `src/apidacs/security-tiers.ts:231` | `CONFIRMED` |
+| `FUNCTION_CALL` | `unlockWithPasscode()` | `crypto.createHash()` | `src/apidacs/security-tiers.ts:231` | `CONFIRMED` |
+| `FUNCTION_CALL` | `unlockWithPasscode()` | `crypto.timingSafeEqual()` | `src/apidacs/security-tiers.ts:231` | `CONFIRMED` |
+| `FUNCTION_CALL` | `unlockWithPasscode()` | `get()` | `src/apidacs/security-tiers.ts:231` | `CONFIRMED` |
+| `FUNCTION_CALL` | `unlockWithPasscode()` | `db.prepare()` | `src/apidacs/security-tiers.ts:231` | `CONFIRMED` |
+| `FUNCTION_CALL` | `unlockWithPasscode()` | `Buffer.from()` | `src/apidacs/security-tiers.ts:231` | `CONFIRMED` |
+| `FUNCTION_CALL` | `unlockWithPasscode()` | `crypto.scryptSync()` | `src/apidacs/security-tiers.ts:231` | `CONFIRMED` |
+| `FUNCTION_CALL` | `unlockWithPasscode()` | `issueToken()` | `src/apidacs/security-tiers.ts:231` | `CONFIRMED` |
+| `FUNCTION_CALL` | `revokeBearerHeader()` | `verifyBearerHeader()` | `src/apidacs/security-tiers.ts:284` | `CONFIRMED` |
+| `FUNCTION_CALL` | `revokeBearerHeader()` | `revokedTokens.add()` | `src/apidacs/security-tiers.ts:284` | `CONFIRMED` |
+| `FUNCTION_CALL` | `revokeBearerHeader()` | `recordAudit()` | `src/apidacs/security-tiers.ts:284` | `CONFIRMED` |
+| `FUNCTION_CALL` | `verifyBearerHeader()` | `authHeader.startsWith()` | `src/apidacs/security-tiers.ts:292` | `CONFIRMED` |
+| `FUNCTION_CALL` | `verifyBearerHeader()` | `trim()` | `src/apidacs/security-tiers.ts:292` | `CONFIRMED` |
+| `FUNCTION_CALL` | `verifyBearerHeader()` | `authHeader.slice()` | `src/apidacs/security-tiers.ts:292` | `CONFIRMED` |
+| `FUNCTION_CALL` | `verifyBearerHeader()` | `token.split()` | `src/apidacs/security-tiers.ts:292` | `CONFIRMED` |
+| `FUNCTION_CALL` | `verifyBearerHeader()` | `digest()` | `src/apidacs/security-tiers.ts:292` | `CONFIRMED` |
+| `FUNCTION_CALL` | `verifyBearerHeader()` | `update()` | `src/apidacs/security-tiers.ts:292` | `CONFIRMED` |
+| `FUNCTION_CALL` | `verifyBearerHeader()` | `crypto.createHmac()` | `src/apidacs/security-tiers.ts:292` | `CONFIRMED` |
+| `FUNCTION_CALL` | `verifyBearerHeader()` | `getSessionSecret()` | `src/apidacs/security-tiers.ts:292` | `CONFIRMED` |
+| `FUNCTION_CALL` | `verifyBearerHeader()` | `Buffer.from()` | `src/apidacs/security-tiers.ts:292` | `CONFIRMED` |
+| `FUNCTION_CALL` | `verifyBearerHeader()` | `crypto.timingSafeEqual()` | `src/apidacs/security-tiers.ts:292` | `CONFIRMED` |
+| `FUNCTION_CALL` | `verifyBearerHeader()` | `JSON.parse()` | `src/apidacs/security-tiers.ts:292` | `CONFIRMED` |
+| `FUNCTION_CALL` | `verifyBearerHeader()` | `base64UrlDecode()` | `src/apidacs/security-tiers.ts:292` | `CONFIRMED` |
+| `FUNCTION_CALL` | `verifyBearerHeader()` | `Date.now()` | `src/apidacs/security-tiers.ts:292` | `CONFIRMED` |
+| `FUNCTION_CALL` | `verifyBearerHeader()` | `revokedTokens.has()` | `src/apidacs/security-tiers.ts:292` | `CONFIRMED` |
+| `FUNCTION_CALL` | `recordAudit()` | `toISOString()` | `src/apidacs/security-tiers.ts:331` | `CONFIRMED` |
+| `FUNCTION_CALL` | `recordAudit()` | `stableId()` | `src/apidacs/security-tiers.ts:331` | `CONFIRMED` |
+| `FUNCTION_CALL` | `recordAudit()` | `String()` | `src/apidacs/security-tiers.ts:331` | `CONFIRMED` |
+| `FUNCTION_CALL` | `recordAudit()` | `toString()` | `src/apidacs/security-tiers.ts:331` | `CONFIRMED` |
+| `FUNCTION_CALL` | `recordAudit()` | `Math.random()` | `src/apidacs/security-tiers.ts:331` | `CONFIRMED` |
+| `FUNCTION_CALL` | `recordAudit()` | `run()` | `src/apidacs/security-tiers.ts:331` | `CONFIRMED` |
+| `FUNCTION_CALL` | `recordAudit()` | `db.prepare()` | `src/apidacs/security-tiers.ts:331` | `CONFIRMED` |
+| `FUNCTION_CALL` | `issueToken()` | `Date.now()` | `src/apidacs/security-tiers.ts:349` | `CONFIRMED` |
+| `FUNCTION_CALL` | `issueToken()` | `toString()` | `src/apidacs/security-tiers.ts:349` | `CONFIRMED` |
+| `FUNCTION_CALL` | `issueToken()` | `crypto.randomBytes()` | `src/apidacs/security-tiers.ts:349` | `CONFIRMED` |
+| `FUNCTION_CALL` | `issueToken()` | `base64UrlEncode()` | `src/apidacs/security-tiers.ts:349` | `CONFIRMED` |
+| `FUNCTION_CALL` | `issueToken()` | `JSON.stringify()` | `src/apidacs/security-tiers.ts:349` | `CONFIRMED` |
+| `FUNCTION_CALL` | `issueToken()` | `digest()` | `src/apidacs/security-tiers.ts:349` | `CONFIRMED` |
+| `FUNCTION_CALL` | `issueToken()` | `update()` | `src/apidacs/security-tiers.ts:349` | `CONFIRMED` |
+| `FUNCTION_CALL` | `issueToken()` | `crypto.createHmac()` | `src/apidacs/security-tiers.ts:349` | `CONFIRMED` |
+| `FUNCTION_CALL` | `issueToken()` | `getSessionSecret()` | `src/apidacs/security-tiers.ts:349` | `CONFIRMED` |
+| `FUNCTION_CALL` | `issueToken()` | `toISOString()` | `src/apidacs/security-tiers.ts:349` | `CONFIRMED` |
+| `FUNCTION_CALL` | `getSecurityDbExists()` | `fs.existsSync()` | `src/apidacs/security-tiers.ts:368` | `CONFIRMED` |
+| `FUNCTION_CALL` | `getSecurityDbExists()` | `path.join()` | `src/apidacs/security-tiers.ts:368` | `CONFIRMED` |
+| `FUNCTION_CALL` | `getSecurityDbExists()` | `path.resolve()` | `src/apidacs/security-tiers.ts:368` | `CONFIRMED` |
 | `FUNCTION_CALL` | `withTempWorkspace()` | `fs.mkdtempSync()` | `src/apidacs/selftest.ts:28` | `CONFIRMED` |
 | `FUNCTION_CALL` | `withTempWorkspace()` | `path.join()` | `src/apidacs/selftest.ts:28` | `CONFIRMED` |
 | `FUNCTION_CALL` | `withTempWorkspace()` | `os.tmpdir()` | `src/apidacs/selftest.ts:28` | `CONFIRMED` |
@@ -2198,81 +2361,89 @@ Total edges: 2612
 | `FUNCTION_CALL` | `handleBuildInstallers()` | `fetch()` | `src/components/ExecutablesView.tsx:47` | `CONFIRMED` |
 | `FUNCTION_CALL` | `handleBuildInstallers()` | `res.json()` | `src/components/ExecutablesView.tsx:47` | `CONFIRMED` |
 | `FUNCTION_CALL` | `handleBuildInstallers()` | `onRefresh()` | `src/components/ExecutablesView.tsx:47` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `useState()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `findings.filter()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `search.trim()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `search.toLowerCase()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `includes()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `f.ruleId.toLowerCase()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `f.filePath.toLowerCase()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `toLowerCase()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `f.message.toLowerCase()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `useEffect()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `setSelectedId()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `setLoadingDetail()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `setActionError()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `fetch()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `encodeURIComponent()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `res.json()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `setDetail()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `setClassificationChoice()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `setDispositionChoice()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `loadDetail()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `setActionStatus()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `JSON.stringify()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `onRefresh()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `setSearch()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `map()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `setStateFilter()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `tab.charAt()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `tab.slice()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `filtered.map()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `severityColor()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `runAction()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `detail.evidence.map()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `String()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `setRationaleInput()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `setProposedChanges()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `detail.plans.map()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `setApproverName()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `detail.verificationResults.map()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `Number()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `detail.closures.map()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `FindingsView()` | `detail.history.map()` | `src/components/FindingsView.tsx:22` | `CONFIRMED` |
-| `FUNCTION_CALL` | `loadDetail()` | `setLoadingDetail()` | `src/components/FindingsView.tsx:58` | `CONFIRMED` |
-| `FUNCTION_CALL` | `loadDetail()` | `setActionError()` | `src/components/FindingsView.tsx:58` | `CONFIRMED` |
-| `FUNCTION_CALL` | `loadDetail()` | `fetch()` | `src/components/FindingsView.tsx:58` | `CONFIRMED` |
-| `FUNCTION_CALL` | `loadDetail()` | `encodeURIComponent()` | `src/components/FindingsView.tsx:58` | `CONFIRMED` |
-| `FUNCTION_CALL` | `loadDetail()` | `res.json()` | `src/components/FindingsView.tsx:58` | `CONFIRMED` |
-| `FUNCTION_CALL` | `loadDetail()` | `setDetail()` | `src/components/FindingsView.tsx:58` | `CONFIRMED` |
-| `FUNCTION_CALL` | `loadDetail()` | `setClassificationChoice()` | `src/components/FindingsView.tsx:58` | `CONFIRMED` |
-| `FUNCTION_CALL` | `loadDetail()` | `setDispositionChoice()` | `src/components/FindingsView.tsx:58` | `CONFIRMED` |
-| `FUNCTION_CALL` | `runAction()` | `setActionError()` | `src/components/FindingsView.tsx:86` | `CONFIRMED` |
-| `FUNCTION_CALL` | `runAction()` | `setActionStatus()` | `src/components/FindingsView.tsx:86` | `CONFIRMED` |
-| `FUNCTION_CALL` | `runAction()` | `fetch()` | `src/components/FindingsView.tsx:86` | `CONFIRMED` |
-| `FUNCTION_CALL` | `runAction()` | `JSON.stringify()` | `src/components/FindingsView.tsx:86` | `CONFIRMED` |
-| `FUNCTION_CALL` | `runAction()` | `res.json()` | `src/components/FindingsView.tsx:86` | `CONFIRMED` |
-| `FUNCTION_CALL` | `runAction()` | `onRefresh()` | `src/components/FindingsView.tsx:86` | `CONFIRMED` |
-| `FUNCTION_CALL` | `runAction()` | `loadDetail()` | `src/components/FindingsView.tsx:86` | `CONFIRMED` |
-| `FUNCTION_CALL` | `OverviewView()` | `decisionTone()` | `src/components/OverviewView.tsx:53` | `CONFIRMED` |
-| `FUNCTION_CALL` | `OverviewView()` | `filter()` | `src/components/OverviewView.tsx:53` | `CONFIRMED` |
-| `FUNCTION_CALL` | `OverviewView()` | `Object.values()` | `src/components/OverviewView.tsx:53` | `CONFIRMED` |
-| `FUNCTION_CALL` | `OverviewView()` | `onNavigate()` | `src/components/OverviewView.tsx:53` | `CONFIRMED` |
-| `FUNCTION_CALL` | `OverviewView()` | `onRunLiveScan()` | `src/components/OverviewView.tsx:53` | `CONFIRMED` |
-| `FUNCTION_CALL` | `OverviewView()` | `onSwitchWorkspace()` | `src/components/OverviewView.tsx:53` | `CONFIRMED` |
-| `FUNCTION_CALL` | `OverviewView()` | `workspaces.map()` | `src/components/OverviewView.tsx:53` | `CONFIRMED` |
-| `FUNCTION_CALL` | `OverviewView()` | `map()` | `src/components/OverviewView.tsx:53` | `CONFIRMED` |
-| `FUNCTION_CALL` | `OverviewView()` | `onModeChange()` | `src/components/OverviewView.tsx:53` | `CONFIRMED` |
-| `FUNCTION_CALL` | `OverviewView()` | `m.charAt()` | `src/components/OverviewView.tsx:53` | `CONFIRMED` |
-| `FUNCTION_CALL` | `OverviewView()` | `toLowerCase()` | `src/components/OverviewView.tsx:53` | `CONFIRMED` |
-| `FUNCTION_CALL` | `OverviewView()` | `m.slice()` | `src/components/OverviewView.tsx:53` | `CONFIRMED` |
-| `FUNCTION_CALL` | `OverviewView()` | `compliance.blockingReasons.map()` | `src/components/OverviewView.tsx:53` | `CONFIRMED` |
-| `FUNCTION_CALL` | `OverviewView()` | `compliance.reviewRequiredReasons.map()` | `src/components/OverviewView.tsx:53` | `CONFIRMED` |
-| `FUNCTION_CALL` | `OverviewView()` | `scanConfig.includedPaths.join()` | `src/components/OverviewView.tsx:53` | `CONFIRMED` |
-| `FUNCTION_CALL` | `OverviewView()` | `metrics.map()` | `src/components/OverviewView.tsx:53` | `CONFIRMED` |
-| `FUNCTION_CALL` | `OverviewView()` | `Object.keys()` | `src/components/OverviewView.tsx:53` | `CONFIRMED` |
-| `FUNCTION_CALL` | `OverviewView()` | `Object.entries()` | `src/components/OverviewView.tsx:53` | `CONFIRMED` |
-| `FUNCTION_CALL` | `OverviewView()` | `recentScans.map()` | `src/components/OverviewView.tsx:53` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `useState()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `findings.filter()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `search.trim()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `search.toLowerCase()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `includes()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `f.ruleId.toLowerCase()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `f.filePath.toLowerCase()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `toLowerCase()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `f.message.toLowerCase()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `useEffect()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `setSelectedId()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `setLoadingDetail()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `setActionError()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `setPendingConfirmation()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `setConfirmChecked()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `fetch()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `encodeURIComponent()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `res.json()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `setDetail()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `setClassificationChoice()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `setDispositionChoice()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `loadDetail()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `setActionStatus()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `onRequestLevel3Unlock()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `JSON.stringify()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `onRefresh()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `setSearch()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `map()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `setStateFilter()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `tab.charAt()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `tab.slice()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `filtered.map()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `severityColor()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `runAction()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `detail.evidence.map()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `String()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `setRationaleInput()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `setProposedChanges()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `detail.plans.map()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `setApproverName()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `detail.verificationResults.map()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `Number()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `detail.closures.map()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `FindingsView()` | `detail.history.map()` | `src/components/FindingsView.tsx:38` | `CONFIRMED` |
+| `FUNCTION_CALL` | `loadDetail()` | `setLoadingDetail()` | `src/components/FindingsView.tsx:82` | `CONFIRMED` |
+| `FUNCTION_CALL` | `loadDetail()` | `setActionError()` | `src/components/FindingsView.tsx:82` | `CONFIRMED` |
+| `FUNCTION_CALL` | `loadDetail()` | `setPendingConfirmation()` | `src/components/FindingsView.tsx:82` | `CONFIRMED` |
+| `FUNCTION_CALL` | `loadDetail()` | `setConfirmChecked()` | `src/components/FindingsView.tsx:82` | `CONFIRMED` |
+| `FUNCTION_CALL` | `loadDetail()` | `fetch()` | `src/components/FindingsView.tsx:82` | `CONFIRMED` |
+| `FUNCTION_CALL` | `loadDetail()` | `encodeURIComponent()` | `src/components/FindingsView.tsx:82` | `CONFIRMED` |
+| `FUNCTION_CALL` | `loadDetail()` | `res.json()` | `src/components/FindingsView.tsx:82` | `CONFIRMED` |
+| `FUNCTION_CALL` | `loadDetail()` | `setDetail()` | `src/components/FindingsView.tsx:82` | `CONFIRMED` |
+| `FUNCTION_CALL` | `loadDetail()` | `setClassificationChoice()` | `src/components/FindingsView.tsx:82` | `CONFIRMED` |
+| `FUNCTION_CALL` | `loadDetail()` | `setDispositionChoice()` | `src/components/FindingsView.tsx:82` | `CONFIRMED` |
+| `FUNCTION_CALL` | `runAction()` | `setActionError()` | `src/components/FindingsView.tsx:112` | `CONFIRMED` |
+| `FUNCTION_CALL` | `runAction()` | `setActionStatus()` | `src/components/FindingsView.tsx:112` | `CONFIRMED` |
+| `FUNCTION_CALL` | `runAction()` | `onRequestLevel3Unlock()` | `src/components/FindingsView.tsx:112` | `CONFIRMED` |
+| `FUNCTION_CALL` | `runAction()` | `fetch()` | `src/components/FindingsView.tsx:112` | `CONFIRMED` |
+| `FUNCTION_CALL` | `runAction()` | `JSON.stringify()` | `src/components/FindingsView.tsx:112` | `CONFIRMED` |
+| `FUNCTION_CALL` | `runAction()` | `res.json()` | `src/components/FindingsView.tsx:112` | `CONFIRMED` |
+| `FUNCTION_CALL` | `runAction()` | `setPendingConfirmation()` | `src/components/FindingsView.tsx:112` | `CONFIRMED` |
+| `FUNCTION_CALL` | `runAction()` | `setConfirmChecked()` | `src/components/FindingsView.tsx:112` | `CONFIRMED` |
+| `FUNCTION_CALL` | `runAction()` | `onRefresh()` | `src/components/FindingsView.tsx:112` | `CONFIRMED` |
+| `FUNCTION_CALL` | `runAction()` | `loadDetail()` | `src/components/FindingsView.tsx:112` | `CONFIRMED` |
+| `FUNCTION_CALL` | `OverviewView()` | `decisionTone()` | `src/components/OverviewView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `OverviewView()` | `filter()` | `src/components/OverviewView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `OverviewView()` | `Object.values()` | `src/components/OverviewView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `OverviewView()` | `onNavigate()` | `src/components/OverviewView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `OverviewView()` | `onRunLiveScan()` | `src/components/OverviewView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `OverviewView()` | `onSwitchWorkspace()` | `src/components/OverviewView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `OverviewView()` | `workspaces.map()` | `src/components/OverviewView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `OverviewView()` | `map()` | `src/components/OverviewView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `OverviewView()` | `onModeChange()` | `src/components/OverviewView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `OverviewView()` | `m.charAt()` | `src/components/OverviewView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `OverviewView()` | `toLowerCase()` | `src/components/OverviewView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `OverviewView()` | `m.slice()` | `src/components/OverviewView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `OverviewView()` | `compliance.blockingReasons.map()` | `src/components/OverviewView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `OverviewView()` | `compliance.reviewRequiredReasons.map()` | `src/components/OverviewView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `OverviewView()` | `scanConfig.includedPaths.join()` | `src/components/OverviewView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `OverviewView()` | `metrics.map()` | `src/components/OverviewView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `OverviewView()` | `Object.keys()` | `src/components/OverviewView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `OverviewView()` | `Object.entries()` | `src/components/OverviewView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `OverviewView()` | `recentScans.map()` | `src/components/OverviewView.tsx:54` | `CONFIRMED` |
 | `FUNCTION_CALL` | `ProcessingLogsView()` | `useState()` | `src/components/ProcessingLogsView.tsx:48` | `CONFIRMED` |
 | `FUNCTION_CALL` | `ProcessingLogsView()` | `useCallback()` | `src/components/ProcessingLogsView.tsx:48` | `CONFIRMED` |
 | `FUNCTION_CALL` | `ProcessingLogsView()` | `setLoading()` | `src/components/ProcessingLogsView.tsx:48` | `CONFIRMED` |
@@ -2415,139 +2586,192 @@ Total edges: 2612
 | `FUNCTION_CALL` | `renderTreeNodes()` | `setExpandedDirs()` | `src/components/ScanConfigView.tsx:182` | `CONFIRMED` |
 | `FUNCTION_CALL` | `renderTreeNodes()` | `togglePathIncluded()` | `src/components/ScanConfigView.tsx:182` | `CONFIRMED` |
 | `FUNCTION_CALL` | `renderTreeNodes()` | `renderTreeNodes()` | `src/components/ScanConfigView.tsx:182` | `CONFIRMED` |
-| `FUNCTION_CALL` | `formatBytes()` | `Number.isFinite()` | `src/components/WorkspacesView.tsx:43` | `CONFIRMED` |
-| `FUNCTION_CALL` | `formatBytes()` | `toFixed()` | `src/components/WorkspacesView.tsx:43` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `useState()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `useRef()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `useCallback()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `fetch()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `res.json()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `setDrives()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `loadDirectory()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `setBrowseError()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `encodeURIComponent()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `setBrowse()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `setManualPath()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `useEffect()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `loadDrives()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `Array.from()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `filter()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `rel.split()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `parts.some()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `SKIP_UPLOAD_SEGMENTS.has()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `file.name.lastIndexOf()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `toLowerCase()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `file.name.slice()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `ALLOWED_UPLOAD_EXTS.has()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `file.text()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `join()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `parts.slice()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `collected.push()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `setPendingFiles()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `uploadName.trim()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `setUploadName()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `setErrorMsg()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `processBrowserFileList()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `e.preventDefault()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `setIsDragging()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `setStatusMsg()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `setBusyMsg()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `JSON.stringify()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `pendingFiles.map()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `onRefresh()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `gitUrl.trim()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `gitName.trim()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `setGitUrl()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `setGitName()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `onNavigate()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `workspaces.map()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `handleSwitchWorkspace()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `handleDeleteWorkspace()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `setImportTab()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `setAutoScanOnImport()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `Boolean()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `handleImportUploadedFiles()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `map()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `pendingFiles.slice()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `formatBytes()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `drives.map()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `handleImportHostPath()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `browse.projectMarkers.join()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `browse.entries.map()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `WorkspacesView()` | `handleImportGitRepo()` | `src/components/WorkspacesView.tsx:51` | `CONFIRMED` |
-| `FUNCTION_CALL` | `loadDirectory()` | `setBrowseError()` | `src/components/WorkspacesView.tsx:92` | `CONFIRMED` |
-| `FUNCTION_CALL` | `loadDirectory()` | `fetch()` | `src/components/WorkspacesView.tsx:92` | `CONFIRMED` |
-| `FUNCTION_CALL` | `loadDirectory()` | `encodeURIComponent()` | `src/components/WorkspacesView.tsx:92` | `CONFIRMED` |
-| `FUNCTION_CALL` | `loadDirectory()` | `res.json()` | `src/components/WorkspacesView.tsx:92` | `CONFIRMED` |
-| `FUNCTION_CALL` | `loadDirectory()` | `setBrowse()` | `src/components/WorkspacesView.tsx:92` | `CONFIRMED` |
-| `FUNCTION_CALL` | `loadDirectory()` | `setManualPath()` | `src/components/WorkspacesView.tsx:92` | `CONFIRMED` |
-| `FUNCTION_CALL` | `processBrowserFileList()` | `Array.from()` | `src/components/WorkspacesView.tsx:112` | `CONFIRMED` |
-| `FUNCTION_CALL` | `processBrowserFileList()` | `filter()` | `src/components/WorkspacesView.tsx:112` | `CONFIRMED` |
-| `FUNCTION_CALL` | `processBrowserFileList()` | `rel.split()` | `src/components/WorkspacesView.tsx:112` | `CONFIRMED` |
-| `FUNCTION_CALL` | `processBrowserFileList()` | `parts.some()` | `src/components/WorkspacesView.tsx:112` | `CONFIRMED` |
-| `FUNCTION_CALL` | `processBrowserFileList()` | `SKIP_UPLOAD_SEGMENTS.has()` | `src/components/WorkspacesView.tsx:112` | `CONFIRMED` |
-| `FUNCTION_CALL` | `processBrowserFileList()` | `file.name.lastIndexOf()` | `src/components/WorkspacesView.tsx:112` | `CONFIRMED` |
-| `FUNCTION_CALL` | `processBrowserFileList()` | `toLowerCase()` | `src/components/WorkspacesView.tsx:112` | `CONFIRMED` |
-| `FUNCTION_CALL` | `processBrowserFileList()` | `file.name.slice()` | `src/components/WorkspacesView.tsx:112` | `CONFIRMED` |
-| `FUNCTION_CALL` | `processBrowserFileList()` | `ALLOWED_UPLOAD_EXTS.has()` | `src/components/WorkspacesView.tsx:112` | `CONFIRMED` |
-| `FUNCTION_CALL` | `processBrowserFileList()` | `file.text()` | `src/components/WorkspacesView.tsx:112` | `CONFIRMED` |
-| `FUNCTION_CALL` | `processBrowserFileList()` | `join()` | `src/components/WorkspacesView.tsx:112` | `CONFIRMED` |
-| `FUNCTION_CALL` | `processBrowserFileList()` | `parts.slice()` | `src/components/WorkspacesView.tsx:112` | `CONFIRMED` |
-| `FUNCTION_CALL` | `processBrowserFileList()` | `collected.push()` | `src/components/WorkspacesView.tsx:112` | `CONFIRMED` |
-| `FUNCTION_CALL` | `processBrowserFileList()` | `setPendingFiles()` | `src/components/WorkspacesView.tsx:112` | `CONFIRMED` |
-| `FUNCTION_CALL` | `processBrowserFileList()` | `uploadName.trim()` | `src/components/WorkspacesView.tsx:112` | `CONFIRMED` |
-| `FUNCTION_CALL` | `processBrowserFileList()` | `setUploadName()` | `src/components/WorkspacesView.tsx:112` | `CONFIRMED` |
-| `FUNCTION_CALL` | `processBrowserFileList()` | `setErrorMsg()` | `src/components/WorkspacesView.tsx:112` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleFolderInputChange()` | `processBrowserFileList()` | `src/components/WorkspacesView.tsx:153` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleDrop()` | `e.preventDefault()` | `src/components/WorkspacesView.tsx:159` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleDrop()` | `setIsDragging()` | `src/components/WorkspacesView.tsx:159` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleDrop()` | `processBrowserFileList()` | `src/components/WorkspacesView.tsx:159` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportUploadedFiles()` | `setErrorMsg()` | `src/components/WorkspacesView.tsx:167` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportUploadedFiles()` | `setStatusMsg()` | `src/components/WorkspacesView.tsx:167` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportUploadedFiles()` | `setBusyMsg()` | `src/components/WorkspacesView.tsx:167` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportUploadedFiles()` | `fetch()` | `src/components/WorkspacesView.tsx:167` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportUploadedFiles()` | `JSON.stringify()` | `src/components/WorkspacesView.tsx:167` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportUploadedFiles()` | `uploadName.trim()` | `src/components/WorkspacesView.tsx:167` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportUploadedFiles()` | `pendingFiles.map()` | `src/components/WorkspacesView.tsx:167` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportUploadedFiles()` | `res.json()` | `src/components/WorkspacesView.tsx:167` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportUploadedFiles()` | `setPendingFiles()` | `src/components/WorkspacesView.tsx:167` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportUploadedFiles()` | `setUploadName()` | `src/components/WorkspacesView.tsx:167` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportUploadedFiles()` | `onRefresh()` | `src/components/WorkspacesView.tsx:167` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportHostPath()` | `setErrorMsg()` | `src/components/WorkspacesView.tsx:197` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportHostPath()` | `setStatusMsg()` | `src/components/WorkspacesView.tsx:197` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportHostPath()` | `setBusyMsg()` | `src/components/WorkspacesView.tsx:197` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportHostPath()` | `fetch()` | `src/components/WorkspacesView.tsx:197` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportHostPath()` | `JSON.stringify()` | `src/components/WorkspacesView.tsx:197` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportHostPath()` | `res.json()` | `src/components/WorkspacesView.tsx:197` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportHostPath()` | `onRefresh()` | `src/components/WorkspacesView.tsx:197` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportGitRepo()` | `gitUrl.trim()` | `src/components/WorkspacesView.tsx:225` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportGitRepo()` | `setErrorMsg()` | `src/components/WorkspacesView.tsx:225` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportGitRepo()` | `setStatusMsg()` | `src/components/WorkspacesView.tsx:225` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportGitRepo()` | `setBusyMsg()` | `src/components/WorkspacesView.tsx:225` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportGitRepo()` | `fetch()` | `src/components/WorkspacesView.tsx:225` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportGitRepo()` | `JSON.stringify()` | `src/components/WorkspacesView.tsx:225` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportGitRepo()` | `gitName.trim()` | `src/components/WorkspacesView.tsx:225` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportGitRepo()` | `res.json()` | `src/components/WorkspacesView.tsx:225` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportGitRepo()` | `setGitUrl()` | `src/components/WorkspacesView.tsx:225` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportGitRepo()` | `setGitName()` | `src/components/WorkspacesView.tsx:225` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleImportGitRepo()` | `onRefresh()` | `src/components/WorkspacesView.tsx:225` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleSwitchWorkspace()` | `setErrorMsg()` | `src/components/WorkspacesView.tsx:255` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleSwitchWorkspace()` | `setBusyMsg()` | `src/components/WorkspacesView.tsx:255` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleSwitchWorkspace()` | `fetch()` | `src/components/WorkspacesView.tsx:255` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleSwitchWorkspace()` | `JSON.stringify()` | `src/components/WorkspacesView.tsx:255` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleSwitchWorkspace()` | `res.json()` | `src/components/WorkspacesView.tsx:255` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleSwitchWorkspace()` | `onRefresh()` | `src/components/WorkspacesView.tsx:255` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleDeleteWorkspace()` | `setErrorMsg()` | `src/components/WorkspacesView.tsx:274` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleDeleteWorkspace()` | `fetch()` | `src/components/WorkspacesView.tsx:274` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleDeleteWorkspace()` | `encodeURIComponent()` | `src/components/WorkspacesView.tsx:274` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleDeleteWorkspace()` | `res.json()` | `src/components/WorkspacesView.tsx:274` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleDeleteWorkspace()` | `setStatusMsg()` | `src/components/WorkspacesView.tsx:274` | `CONFIRMED` |
-| `FUNCTION_CALL` | `handleDeleteWorkspace()` | `onRefresh()` | `src/components/WorkspacesView.tsx:274` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `App <button onClick>@244` | `GET /api/overview` | `src/App.tsx:244` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `App <button onClick>@265` | `GET /api/overview` | `src/App.tsx:265` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `App <select onChange>@286` | `GET /api/overview` | `src/App.tsx:286` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `App <button onClick>@319` | `GET /api/overview` | `src/App.tsx:319` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `App <button onClick>@338` | `GET /api/overview` | `src/App.tsx:338` | `CONFIRMED` |
+| `FUNCTION_CALL` | `SecurityGateModal()` | `useState()` | `src/components/SecurityGateModal.tsx:15` | `CONFIRMED` |
+| `FUNCTION_CALL` | `SecurityGateModal()` | `e.preventDefault()` | `src/components/SecurityGateModal.tsx:15` | `CONFIRMED` |
+| `FUNCTION_CALL` | `SecurityGateModal()` | `setErrorMsg()` | `src/components/SecurityGateModal.tsx:15` | `CONFIRMED` |
+| `FUNCTION_CALL` | `SecurityGateModal()` | `passcode.trim()` | `src/components/SecurityGateModal.tsx:15` | `CONFIRMED` |
+| `FUNCTION_CALL` | `SecurityGateModal()` | `setSubmitting()` | `src/components/SecurityGateModal.tsx:15` | `CONFIRMED` |
+| `FUNCTION_CALL` | `SecurityGateModal()` | `fetch()` | `src/components/SecurityGateModal.tsx:15` | `CONFIRMED` |
+| `FUNCTION_CALL` | `SecurityGateModal()` | `JSON.stringify()` | `src/components/SecurityGateModal.tsx:15` | `CONFIRMED` |
+| `FUNCTION_CALL` | `SecurityGateModal()` | `operatorName.trim()` | `src/components/SecurityGateModal.tsx:15` | `CONFIRMED` |
+| `FUNCTION_CALL` | `SecurityGateModal()` | `res.json()` | `src/components/SecurityGateModal.tsx:15` | `CONFIRMED` |
+| `FUNCTION_CALL` | `SecurityGateModal()` | `setPasscode()` | `src/components/SecurityGateModal.tsx:15` | `CONFIRMED` |
+| `FUNCTION_CALL` | `SecurityGateModal()` | `setConfirmPasscode()` | `src/components/SecurityGateModal.tsx:15` | `CONFIRMED` |
+| `FUNCTION_CALL` | `SecurityGateModal()` | `onAuthenticated()` | `src/components/SecurityGateModal.tsx:15` | `CONFIRMED` |
+| `FUNCTION_CALL` | `SecurityGateModal()` | `onLocked()` | `src/components/SecurityGateModal.tsx:15` | `CONFIRMED` |
+| `FUNCTION_CALL` | `SecurityGateModal()` | `map()` | `src/components/SecurityGateModal.tsx:15` | `CONFIRMED` |
+| `FUNCTION_CALL` | `SecurityGateModal()` | `tier.name.replace()` | `src/components/SecurityGateModal.tsx:15` | `CONFIRMED` |
+| `FUNCTION_CALL` | `SecurityGateModal()` | `toLocaleTimeString()` | `src/components/SecurityGateModal.tsx:15` | `CONFIRMED` |
+| `FUNCTION_CALL` | `SecurityGateModal()` | `handleLockNow()` | `src/components/SecurityGateModal.tsx:15` | `CONFIRMED` |
+| `FUNCTION_CALL` | `SecurityGateModal()` | `setOperatorName()` | `src/components/SecurityGateModal.tsx:15` | `CONFIRMED` |
+| `FUNCTION_CALL` | `SecurityGateModal()` | `status.recentAudit.map()` | `src/components/SecurityGateModal.tsx:15` | `CONFIRMED` |
+| `FUNCTION_CALL` | `SecurityGateModal()` | `slice()` | `src/components/SecurityGateModal.tsx:15` | `CONFIRMED` |
+| `FUNCTION_CALL` | `SecurityGateModal()` | `evt.createdAt.replace()` | `src/components/SecurityGateModal.tsx:15` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleClaim()` | `e.preventDefault()` | `src/components/SecurityGateModal.tsx:35` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleClaim()` | `setErrorMsg()` | `src/components/SecurityGateModal.tsx:35` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleClaim()` | `passcode.trim()` | `src/components/SecurityGateModal.tsx:35` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleClaim()` | `setSubmitting()` | `src/components/SecurityGateModal.tsx:35` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleClaim()` | `fetch()` | `src/components/SecurityGateModal.tsx:35` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleClaim()` | `JSON.stringify()` | `src/components/SecurityGateModal.tsx:35` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleClaim()` | `operatorName.trim()` | `src/components/SecurityGateModal.tsx:35` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleClaim()` | `res.json()` | `src/components/SecurityGateModal.tsx:35` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleClaim()` | `setPasscode()` | `src/components/SecurityGateModal.tsx:35` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleClaim()` | `setConfirmPasscode()` | `src/components/SecurityGateModal.tsx:35` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleClaim()` | `onAuthenticated()` | `src/components/SecurityGateModal.tsx:35` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleUnlock()` | `e.preventDefault()` | `src/components/SecurityGateModal.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleUnlock()` | `setErrorMsg()` | `src/components/SecurityGateModal.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleUnlock()` | `passcode.trim()` | `src/components/SecurityGateModal.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleUnlock()` | `setSubmitting()` | `src/components/SecurityGateModal.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleUnlock()` | `fetch()` | `src/components/SecurityGateModal.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleUnlock()` | `JSON.stringify()` | `src/components/SecurityGateModal.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleUnlock()` | `operatorName.trim()` | `src/components/SecurityGateModal.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleUnlock()` | `res.json()` | `src/components/SecurityGateModal.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleUnlock()` | `setPasscode()` | `src/components/SecurityGateModal.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleUnlock()` | `onAuthenticated()` | `src/components/SecurityGateModal.tsx:65` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleLockNow()` | `setSubmitting()` | `src/components/SecurityGateModal.tsx:87` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleLockNow()` | `setErrorMsg()` | `src/components/SecurityGateModal.tsx:87` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleLockNow()` | `fetch()` | `src/components/SecurityGateModal.tsx:87` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleLockNow()` | `res.json()` | `src/components/SecurityGateModal.tsx:87` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleLockNow()` | `onLocked()` | `src/components/SecurityGateModal.tsx:87` | `CONFIRMED` |
+| `FUNCTION_CALL` | `formatBytes()` | `Number.isFinite()` | `src/components/WorkspacesView.tsx:46` | `CONFIRMED` |
+| `FUNCTION_CALL` | `formatBytes()` | `toFixed()` | `src/components/WorkspacesView.tsx:46` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `useState()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `useRef()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `useCallback()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `fetch()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `res.json()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `setDrives()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `loadDirectory()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `setBrowseError()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `encodeURIComponent()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `setBrowse()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `setManualPath()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `useEffect()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `loadDrives()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `Array.from()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `filter()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `rel.split()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `parts.some()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `SKIP_UPLOAD_SEGMENTS.has()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `file.name.lastIndexOf()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `toLowerCase()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `file.name.slice()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `ALLOWED_UPLOAD_EXTS.has()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `file.text()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `join()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `parts.slice()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `collected.push()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `setPendingFiles()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `uploadName.trim()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `setUploadName()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `setErrorMsg()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `processBrowserFileList()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `e.preventDefault()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `setIsDragging()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `setStatusMsg()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `setBusyMsg()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `JSON.stringify()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `pendingFiles.map()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `onRefresh()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `gitUrl.trim()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `gitName.trim()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `setGitUrl()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `setGitName()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `onRequestLevel3Unlock()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `setPendingDeleteId()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `onNavigate()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `workspaces.map()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `handleSwitchWorkspace()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `handleDeleteWorkspace()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `setImportTab()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `setAutoScanOnImport()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `Boolean()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `handleImportUploadedFiles()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `map()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `pendingFiles.slice()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `formatBytes()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `drives.map()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `handleImportHostPath()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `browse.projectMarkers.join()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `browse.entries.map()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `WorkspacesView()` | `handleImportGitRepo()` | `src/components/WorkspacesView.tsx:54` | `CONFIRMED` |
+| `FUNCTION_CALL` | `loadDirectory()` | `setBrowseError()` | `src/components/WorkspacesView.tsx:99` | `CONFIRMED` |
+| `FUNCTION_CALL` | `loadDirectory()` | `fetch()` | `src/components/WorkspacesView.tsx:99` | `CONFIRMED` |
+| `FUNCTION_CALL` | `loadDirectory()` | `encodeURIComponent()` | `src/components/WorkspacesView.tsx:99` | `CONFIRMED` |
+| `FUNCTION_CALL` | `loadDirectory()` | `res.json()` | `src/components/WorkspacesView.tsx:99` | `CONFIRMED` |
+| `FUNCTION_CALL` | `loadDirectory()` | `setBrowse()` | `src/components/WorkspacesView.tsx:99` | `CONFIRMED` |
+| `FUNCTION_CALL` | `loadDirectory()` | `setManualPath()` | `src/components/WorkspacesView.tsx:99` | `CONFIRMED` |
+| `FUNCTION_CALL` | `processBrowserFileList()` | `Array.from()` | `src/components/WorkspacesView.tsx:119` | `CONFIRMED` |
+| `FUNCTION_CALL` | `processBrowserFileList()` | `filter()` | `src/components/WorkspacesView.tsx:119` | `CONFIRMED` |
+| `FUNCTION_CALL` | `processBrowserFileList()` | `rel.split()` | `src/components/WorkspacesView.tsx:119` | `CONFIRMED` |
+| `FUNCTION_CALL` | `processBrowserFileList()` | `parts.some()` | `src/components/WorkspacesView.tsx:119` | `CONFIRMED` |
+| `FUNCTION_CALL` | `processBrowserFileList()` | `SKIP_UPLOAD_SEGMENTS.has()` | `src/components/WorkspacesView.tsx:119` | `CONFIRMED` |
+| `FUNCTION_CALL` | `processBrowserFileList()` | `file.name.lastIndexOf()` | `src/components/WorkspacesView.tsx:119` | `CONFIRMED` |
+| `FUNCTION_CALL` | `processBrowserFileList()` | `toLowerCase()` | `src/components/WorkspacesView.tsx:119` | `CONFIRMED` |
+| `FUNCTION_CALL` | `processBrowserFileList()` | `file.name.slice()` | `src/components/WorkspacesView.tsx:119` | `CONFIRMED` |
+| `FUNCTION_CALL` | `processBrowserFileList()` | `ALLOWED_UPLOAD_EXTS.has()` | `src/components/WorkspacesView.tsx:119` | `CONFIRMED` |
+| `FUNCTION_CALL` | `processBrowserFileList()` | `file.text()` | `src/components/WorkspacesView.tsx:119` | `CONFIRMED` |
+| `FUNCTION_CALL` | `processBrowserFileList()` | `join()` | `src/components/WorkspacesView.tsx:119` | `CONFIRMED` |
+| `FUNCTION_CALL` | `processBrowserFileList()` | `parts.slice()` | `src/components/WorkspacesView.tsx:119` | `CONFIRMED` |
+| `FUNCTION_CALL` | `processBrowserFileList()` | `collected.push()` | `src/components/WorkspacesView.tsx:119` | `CONFIRMED` |
+| `FUNCTION_CALL` | `processBrowserFileList()` | `setPendingFiles()` | `src/components/WorkspacesView.tsx:119` | `CONFIRMED` |
+| `FUNCTION_CALL` | `processBrowserFileList()` | `uploadName.trim()` | `src/components/WorkspacesView.tsx:119` | `CONFIRMED` |
+| `FUNCTION_CALL` | `processBrowserFileList()` | `setUploadName()` | `src/components/WorkspacesView.tsx:119` | `CONFIRMED` |
+| `FUNCTION_CALL` | `processBrowserFileList()` | `setErrorMsg()` | `src/components/WorkspacesView.tsx:119` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleFolderInputChange()` | `processBrowserFileList()` | `src/components/WorkspacesView.tsx:160` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleDrop()` | `e.preventDefault()` | `src/components/WorkspacesView.tsx:166` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleDrop()` | `setIsDragging()` | `src/components/WorkspacesView.tsx:166` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleDrop()` | `processBrowserFileList()` | `src/components/WorkspacesView.tsx:166` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportUploadedFiles()` | `setErrorMsg()` | `src/components/WorkspacesView.tsx:174` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportUploadedFiles()` | `setStatusMsg()` | `src/components/WorkspacesView.tsx:174` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportUploadedFiles()` | `setBusyMsg()` | `src/components/WorkspacesView.tsx:174` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportUploadedFiles()` | `fetch()` | `src/components/WorkspacesView.tsx:174` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportUploadedFiles()` | `JSON.stringify()` | `src/components/WorkspacesView.tsx:174` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportUploadedFiles()` | `uploadName.trim()` | `src/components/WorkspacesView.tsx:174` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportUploadedFiles()` | `pendingFiles.map()` | `src/components/WorkspacesView.tsx:174` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportUploadedFiles()` | `res.json()` | `src/components/WorkspacesView.tsx:174` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportUploadedFiles()` | `setPendingFiles()` | `src/components/WorkspacesView.tsx:174` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportUploadedFiles()` | `setUploadName()` | `src/components/WorkspacesView.tsx:174` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportUploadedFiles()` | `onRefresh()` | `src/components/WorkspacesView.tsx:174` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportHostPath()` | `setErrorMsg()` | `src/components/WorkspacesView.tsx:204` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportHostPath()` | `setStatusMsg()` | `src/components/WorkspacesView.tsx:204` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportHostPath()` | `setBusyMsg()` | `src/components/WorkspacesView.tsx:204` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportHostPath()` | `fetch()` | `src/components/WorkspacesView.tsx:204` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportHostPath()` | `JSON.stringify()` | `src/components/WorkspacesView.tsx:204` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportHostPath()` | `res.json()` | `src/components/WorkspacesView.tsx:204` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportHostPath()` | `onRefresh()` | `src/components/WorkspacesView.tsx:204` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportGitRepo()` | `gitUrl.trim()` | `src/components/WorkspacesView.tsx:232` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportGitRepo()` | `setErrorMsg()` | `src/components/WorkspacesView.tsx:232` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportGitRepo()` | `setStatusMsg()` | `src/components/WorkspacesView.tsx:232` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportGitRepo()` | `setBusyMsg()` | `src/components/WorkspacesView.tsx:232` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportGitRepo()` | `fetch()` | `src/components/WorkspacesView.tsx:232` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportGitRepo()` | `JSON.stringify()` | `src/components/WorkspacesView.tsx:232` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportGitRepo()` | `gitName.trim()` | `src/components/WorkspacesView.tsx:232` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportGitRepo()` | `res.json()` | `src/components/WorkspacesView.tsx:232` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportGitRepo()` | `setGitUrl()` | `src/components/WorkspacesView.tsx:232` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportGitRepo()` | `setGitName()` | `src/components/WorkspacesView.tsx:232` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleImportGitRepo()` | `onRefresh()` | `src/components/WorkspacesView.tsx:232` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleSwitchWorkspace()` | `setErrorMsg()` | `src/components/WorkspacesView.tsx:262` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleSwitchWorkspace()` | `setBusyMsg()` | `src/components/WorkspacesView.tsx:262` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleSwitchWorkspace()` | `fetch()` | `src/components/WorkspacesView.tsx:262` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleSwitchWorkspace()` | `JSON.stringify()` | `src/components/WorkspacesView.tsx:262` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleSwitchWorkspace()` | `res.json()` | `src/components/WorkspacesView.tsx:262` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleSwitchWorkspace()` | `onRefresh()` | `src/components/WorkspacesView.tsx:262` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleDeleteWorkspace()` | `onRequestLevel3Unlock()` | `src/components/WorkspacesView.tsx:281` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleDeleteWorkspace()` | `setErrorMsg()` | `src/components/WorkspacesView.tsx:281` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleDeleteWorkspace()` | `fetch()` | `src/components/WorkspacesView.tsx:281` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleDeleteWorkspace()` | `encodeURIComponent()` | `src/components/WorkspacesView.tsx:281` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleDeleteWorkspace()` | `JSON.stringify()` | `src/components/WorkspacesView.tsx:281` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleDeleteWorkspace()` | `res.json()` | `src/components/WorkspacesView.tsx:281` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleDeleteWorkspace()` | `setPendingDeleteId()` | `src/components/WorkspacesView.tsx:281` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleDeleteWorkspace()` | `setStatusMsg()` | `src/components/WorkspacesView.tsx:281` | `CONFIRMED` |
+| `FUNCTION_CALL` | `handleDeleteWorkspace()` | `onRefresh()` | `src/components/WorkspacesView.tsx:281` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `App <button onClick>@295` | `GET /api/security/status` | `src/App.tsx:295` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `App <button onClick>@317` | `GET /api/security/status` | `src/App.tsx:317` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `App <button onClick>@341` | `GET /api/security/status` | `src/App.tsx:341` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `App <select onChange>@362` | `GET /api/security/status` | `src/App.tsx:362` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `App <button onClick>@395` | `GET /api/security/status` | `src/App.tsx:395` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `App <button onClick>@414` | `GET /api/security/status` | `src/App.tsx:414` | `CONFIRMED` |
 | `UI_TO_BACKEND` | `AcceptanceView <button onClick>@31` | `POST /api/selftest` | `src/components/AcceptanceView.tsx:31` | `CONFIRMED` |
 | `UI_TO_BACKEND` | `ArchitectureView <button onClick>@105` | `GET /api/variables` | `src/components/ArchitectureView.tsx:105` | `CONFIRMED` |
 | `UI_TO_BACKEND` | `ArchitectureView <input onChange>@123` | `GET /api/variables` | `src/components/ArchitectureView.tsx:123` | `CONFIRMED` |
@@ -2587,32 +2811,43 @@ Total edges: 2612
 | `UI_TO_BACKEND` | `ScanConfigView <input onChange>@579` | `POST /api/scan-config` | `src/components/ScanConfigView.tsx:579` | `CONFIRMED` |
 | `UI_TO_BACKEND` | `ScanConfigView <select onChange>@593` | `POST /api/scan-config` | `src/components/ScanConfigView.tsx:593` | `CONFIRMED` |
 | `UI_TO_BACKEND` | `ScanConfigView <input onChange>@607` | `POST /api/scan-config` | `src/components/ScanConfigView.tsx:607` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@324` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:324` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@331` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:331` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@376` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:376` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@385` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:385` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@394` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:394` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@417` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:417` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@429` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:429` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@441` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:441` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <input onChange>@456` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:456` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <input onChange>@491` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:491` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <input onChange>@499` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:499` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@506` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:506` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@514` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:514` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <input onChange>@532` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:532` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@545` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:545` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@552` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:552` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `SecurityGateModal <button onClick>@123` | `POST /api/security/claim` | `src/components/SecurityGateModal.tsx:123` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `SecurityGateModal <button onClick>@197` | `POST /api/security/claim` | `src/components/SecurityGateModal.tsx:197` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `SecurityGateModal <form onSubmit>@208` | `POST /api/security/claim` | `src/components/SecurityGateModal.tsx:208` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `SecurityGateModal <input onChange>@219` | `POST /api/security/claim` | `src/components/SecurityGateModal.tsx:219` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `SecurityGateModal <input onChange>@226` | `POST /api/security/claim` | `src/components/SecurityGateModal.tsx:226` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `SecurityGateModal <input onChange>@234` | `POST /api/security/claim` | `src/components/SecurityGateModal.tsx:234` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `SecurityGateModal <form onSubmit>@253` | `POST /api/security/claim` | `src/components/SecurityGateModal.tsx:253` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `SecurityGateModal <input onChange>@264` | `POST /api/security/claim` | `src/components/SecurityGateModal.tsx:264` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `SecurityGateModal <input onChange>@271` | `POST /api/security/claim` | `src/components/SecurityGateModal.tsx:271` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@347` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:347` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@354` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:354` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@399` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:399` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@408` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:408` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@419` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:419` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@426` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:426` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@435` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:435` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@464` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:464` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@476` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:476` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@488` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:488` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <input onChange>@503` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:503` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <input onChange>@538` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:538` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <input onChange>@546` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:546` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@553` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:553` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@561` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:561` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <input onChange>@579` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:579` | `CONFIRMED` |
 | `UI_TO_BACKEND` | `WorkspacesView <button onClick>@592` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:592` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@605` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:605` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <input onChange>@619` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:619` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@626` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:626` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@633` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:633` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@653` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:653` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@672` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:672` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@679` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:679` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@696` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:696` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@720` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:720` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <input onChange>@745` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:745` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <input onChange>@752` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:752` | `CONFIRMED` |
-| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@760` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:760` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@599` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:599` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@639` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:639` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@652` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:652` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <input onChange>@666` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:666` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@673` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:673` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@680` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:680` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@700` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:700` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@719` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:719` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@726` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:726` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@743` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:743` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@767` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:767` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <input onChange>@792` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:792` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <input onChange>@799` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:799` | `CONFIRMED` |
+| `UI_TO_BACKEND` | `WorkspacesView <button onClick>@807` | `GET /api/fs/drives` | `src/components/WorkspacesView.tsx:807` | `CONFIRMED` |

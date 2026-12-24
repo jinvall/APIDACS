@@ -1,10 +1,10 @@
 # Type, Interface, and Contract Registry
 
-Total tracked types: 96
+Total tracked types: 108
 
 | Name | Kind | File | Exported | Members |
 |---|---|---|---|---:|
-| `NavSection` | `type` | `src/App.tsx:36` | no | 0 |
+| `NavSection` | `type` | `src/App.tsx:40` | no | 0 |
 | `TestRecord` | `interface` | `src/apidacs/analyzer.ts:56` | no | 11 |
 | `AnalysisOutput` | `interface` | `src/apidacs/analyzer.ts:70` | no | 9 |
 | `AstNode` | `interface` | `src/apidacs/analyzer.ts:82` | no | 2 |
@@ -33,6 +33,12 @@ Total tracked types: 96
 | `CustomScanPreset` | `interface` | `src/apidacs/scan-config.ts:16` | no | 5 |
 | `ScanConfig` | `interface` | `src/apidacs/scan-config.ts:24` | no | 15 |
 | `BuiltInPresetMeta` | `interface` | `src/apidacs/scan-config.ts:98` | no | 4 |
+| `SecurityTierLevel` | `type` | `src/apidacs/security-tiers.ts:7` | no | 0 |
+| `SecurityTierDescriptor` | `interface` | `src/apidacs/security-tiers.ts:9` | no | 6 |
+| `SecurityAuditRecord` | `interface` | `src/apidacs/security-tiers.ts:57` | no | 8 |
+| `SecurityStatusPayload` | `interface` | `src/apidacs/security-tiers.ts:68` | no | 3 |
+| `VerifiedTokenPayload` | `interface` | `src/apidacs/security-tiers.ts:80` | no | 5 |
+| `SecurityTierManager` | `class` | `src/apidacs/security-tiers.ts:116` | yes | 15 |
 | `SelfTestCaseResult` | `interface` | `src/apidacs/selftest.ts:9` | no | 7 |
 | `SelfTestSuiteResult` | `interface` | `src/apidacs/selftest.ts:19` | no | 6 |
 | `LifecycleState` | `enum` | `src/apidacs/types.ts:1` | no | 0 |
@@ -76,12 +82,14 @@ Total tracked types: 96
 | `ChatViewProps` | `interface` | `src/components/ChatView.tsx:16` | no | 1 |
 | `DocListItem` | `interface` | `src/components/DocsView.tsx:4` | no | 3 |
 | `ExecutablesViewProps` | `interface` | `src/components/ExecutablesView.tsx:5` | no | 2 |
-| `FindingsViewProps` | `interface` | `src/components/FindingsView.tsx:5` | no | 2 |
-| `OverviewViewProps` | `interface` | `src/components/OverviewView.tsx:14` | no | 6 |
+| `FindingsViewProps` | `interface` | `src/components/FindingsView.tsx:14` | no | 5 |
+| `PendingConfirmation` | `type` | `src/components/FindingsView.tsx:22` | no | 0 |
+| `OverviewViewProps` | `interface` | `src/components/OverviewView.tsx:14` | no | 7 |
 | `ProcessingLogsViewProps` | `interface` | `src/components/ProcessingLogsView.tsx:10` | no | 5 |
 | `ScanConfigViewProps` | `interface` | `src/components/ScanConfigView.tsx:22` | no | 4 |
-| `WorkspacesViewProps` | `interface` | `src/components/WorkspacesView.tsx:24` | no | 5 |
-| `PendingUploadFile` | `interface` | `src/components/WorkspacesView.tsx:32` | no | 3 |
+| `SecurityGateModalProps` | `interface` | `src/components/SecurityGateModal.tsx:5` | no | 7 |
+| `WorkspacesViewProps` | `interface` | `src/components/WorkspacesView.tsx:24` | no | 8 |
+| `PendingUploadFile` | `interface` | `src/components/WorkspacesView.tsx:35` | no | 3 |
 | `InteractionMode` | `type` | `src/types/apidacs.ts:1` | no | 0 |
 | `WorkspaceEntry` | `interface` | `src/types/apidacs.ts:3` | no | 8 |
 | `ScanConfigPayload` | `interface` | `src/types/apidacs.ts:14` | no | 15 |
@@ -100,3 +108,7 @@ Total tracked types: 96
 | `ScanPresetItem` | `interface` | `src/types/apidacs.ts:284` | no | 4 |
 | `ProcessingLogEntryItem` | `interface` | `src/types/apidacs.ts:291` | no | 10 |
 | `ScanRunItem` | `interface` | `src/types/apidacs.ts:314` | no | 9 |
+| `SecurityTierLevel` | `type` | `src/types/apidacs.ts:326` | no | 0 |
+| `SecurityTierDescriptor` | `interface` | `src/types/apidacs.ts:328` | no | 6 |
+| `SecurityAuditRecord` | `interface` | `src/types/apidacs.ts:337` | no | 8 |
+| `SecurityStatusPayload` | `interface` | `src/types/apidacs.ts:348` | no | 3 |

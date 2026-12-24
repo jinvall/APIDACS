@@ -1,6 +1,6 @@
 # Function and Method Registry
 
-Total tracked functions: 171
+Total tracked functions: 193
 
 | Function | File | Exported | Params | Callers | Callees | Ignores Config |
 |---|---|---|---:|---:|---:|---|
@@ -9,15 +9,17 @@ Total tracked functions: 171
 | `writeAtomic` | `scripts/build-release.mjs:37` | no | 2 | 1 | 2 | no |
 | `addOptionalIcons` | `scripts/build-release.mjs:99` | no | 1 | 0 | 3 | no |
 | `buildZipArchive` | `scripts/build-release.mjs:107` | no | 4 | 0 | 8 | no |
-| `getActiveWorkspaceInfo` | `server.ts:66` | no | 0 | 4 | 1 | no |
-| `getActiveRoot` | `server.ts:70` | no | 0 | 6 | 1 | no |
-| `withRegistry` | `server.ts:74` | no | 1 | 30 | 3 | no |
-| `startServer` | `server.ts:85` | no | 0 | 0 | 101 | no |
-| `App` | `src/App.tsx:61` | yes | 0 | 0 | 42 | no |
-| `handleRunLiveScan` | `src/App.tsx:128` | no | 1 | 1 | 20 | no |
-| `handleModeChange` | `src/App.tsx:188` | no | 1 | 0 | 3 | no |
-| `handleSwitchWorkspace` | `src/App.tsx:197` | no | 1 | 2 | 4 | no |
-| `handleSelectInteractionMode` | `src/App.tsx:207` | no | 1 | 1 | 2 | no |
+| `requireLevel3` | `server.ts:68` | no | 2 | 9 | 6 | no |
+| `getActiveWorkspaceInfo` | `server.ts:129` | no | 0 | 4 | 1 | no |
+| `getActiveRoot` | `server.ts:133` | no | 0 | 6 | 1 | no |
+| `withRegistry` | `server.ts:137` | no | 1 | 30 | 3 | no |
+| `startServer` | `server.ts:148` | no | 0 | 0 | 107 | no |
+| `App` | `src/App.tsx:65` | yes | 0 | 0 | 50 | no |
+| `openSecurityGate` | `src/App.tsx:158` | no | 1 | 3 | 3 | no |
+| `handleRunLiveScan` | `src/App.tsx:164` | no | 1 | 1 | 20 | no |
+| `handleModeChange` | `src/App.tsx:224` | no | 1 | 0 | 7 | no |
+| `handleSwitchWorkspace` | `src/App.tsx:246` | no | 1 | 2 | 4 | no |
+| `handleSelectInteractionMode` | `src/App.tsx:256` | no | 1 | 1 | 2 | no |
 | `walkAst` | `src/apidacs/analyzer.ts:88` | no | 3 | 7 | 4 | no |
 | `getCalleeName` | `src/apidacs/analyzer.ts:108` | no | 1 | 8 | 1 | no |
 | `isLoggingCall` | `src/apidacs/analyzer.ts:125` | no | 1 | 1 | 1 | no |
@@ -37,10 +39,11 @@ Total tracked functions: 171
 | `inferIntendedConsumer` | `src/apidacs/analyzer.ts:1438` | no | 2 | 1 | 1 | no |
 | `analyzePythonFile` | `src/apidacs/analyzer.ts:1448` | no | 9 | 1 | 26 | no |
 | `parseArgs` | `src/apidacs/cli.ts:33` | no | 1 | 1 | 5 | no |
-| `printJsonOrText` | `src/apidacs/cli.ts:64` | no | 3 | 37 | 3 | no |
+| `printJsonOrText` | `src/apidacs/cli.ts:64` | no | 3 | 38 | 3 | no |
 | `printHelp` | `src/apidacs/cli.ts:72` | no | 0 | 2 | 1 | no |
 | `runCli` | `src/apidacs/cli.ts:123` | yes | 1 | 0 | 64 | no |
-| `startStandaloneServe` | `src/apidacs/cli.ts:537` | no | 2 | 1 | 14 | no |
+| `escapeHtml` | `src/apidacs/cli.ts:548` | no | 1 | 3 | 2 | no |
+| `startStandaloneServe` | `src/apidacs/cli.ts:557` | no | 2 | 1 | 20 | no |
 | `getDocsDir` | `src/apidacs/docs.ts:25` | yes | 1 | 6 | 2 | no |
 | `generateAllMarkdownDocs` | `src/apidacs/docs.ts:29` | yes | 2 | 15 | 26 | no |
 | `validateDocumentationConsistency` | `src/apidacs/docs.ts:302` | yes | 2 | 5 | 8 | no |
@@ -86,9 +89,9 @@ Total tracked functions: 171
 | `toCanonicalRelativePath` | `src/apidacs/platform.ts:36` | yes | 2 | 5 | 4 | no |
 | `resolveContainedPath` | `src/apidacs/platform.ts:46` | yes | 2 | 6 | 2 | no |
 | `hashNormalizedContent` | `src/apidacs/platform.ts:59` | yes | 1 | 3 | 4 | no |
-| `stableId` | `src/apidacs/platform.ts:64` | yes | 1 | 56 | 5 | no |
+| `stableId` | `src/apidacs/platform.ts:64` | yes | 1 | 57 | 5 | no |
 | `safeSpawn` | `src/apidacs/platform.ts:73` | yes | 4 | 10 | 2 | no |
-| `ensureDir` | `src/apidacs/platform.ts:95` | yes | 1 | 14 | 1 | no |
+| `ensureDir` | `src/apidacs/platform.ts:95` | yes | 1 | 15 | 1 | no |
 | `constructor` | `src/apidacs/registry.ts:32` | no | 2 | 0 | 6 | no |
 | `close` | `src/apidacs/registry.ts:44` | no | 0 | 0 | 1 | no |
 | `transaction` | `src/apidacs/registry.ts:48` | no | 1 | 2 | 2 | no |
@@ -113,6 +116,21 @@ Total tracked functions: 171
 | `loadScanConfig` | `src/apidacs/scan-config.ts:183` | yes | 1 | 10 | 5 | no |
 | `mergeScanConfig` | `src/apidacs/scan-config.ts:196` | yes | 2 | 6 | 12 | no |
 | `saveScanConfig` | `src/apidacs/scan-config.ts:240` | yes | 2 | 2 | 7 | no |
+| `getSessionSecret` | `src/apidacs/security-tiers.ts:94` | no | 0 | 2 | 3 | no |
+| `getEnvPasscode` | `src/apidacs/security-tiers.ts:102` | no | 0 | 3 | 0 | no |
+| `base64UrlEncode` | `src/apidacs/security-tiers.ts:108` | no | 1 | 1 | 2 | no |
+| `base64UrlDecode` | `src/apidacs/security-tiers.ts:112` | no | 1 | 1 | 2 | no |
+| `constructor` | `src/apidacs/security-tiers.ts:123` | no | 1 | 0 | 4 | no |
+| `close` | `src/apidacs/security-tiers.ts:151` | no | 0 | 0 | 1 | no |
+| `getPasscodeSource` | `src/apidacs/security-tiers.ts:155` | no | 0 | 2 | 3 | no |
+| `getStatus` | `src/apidacs/security-tiers.ts:161` | no | 1 | 0 | 9 | no |
+| `claimInitialPasscode` | `src/apidacs/security-tiers.ts:190` | no | 2 | 0 | 12 | no |
+| `unlockWithPasscode` | `src/apidacs/security-tiers.ts:231` | no | 2 | 0 | 15 | no |
+| `revokeBearerHeader` | `src/apidacs/security-tiers.ts:284` | no | 1 | 0 | 3 | no |
+| `verifyBearerHeader` | `src/apidacs/security-tiers.ts:292` | no | 1 | 2 | 14 | no |
+| `recordAudit` | `src/apidacs/security-tiers.ts:331` | no | 6 | 5 | 7 | no |
+| `issueToken` | `src/apidacs/security-tiers.ts:349` | no | 1 | 2 | 10 | no |
+| `getSecurityDbExists` | `src/apidacs/security-tiers.ts:368` | yes | 1 | 0 | 3 | no |
 | `withTempWorkspace` | `src/apidacs/selftest.ts:28` | no | 3 | 15 | 9 | no |
 | `runSelfTestSuite` | `src/apidacs/selftest.ts:42` | yes | 0 | 2 | 35 | no |
 | `testCase` | `src/apidacs/selftest.ts:45` | no | 4 | 15 | 3 | no |
@@ -146,12 +164,12 @@ Total tracked functions: 171
 | `ExecutablesView` | `src/components/ExecutablesView.tsx:23` | yes | 0 | 0 | 10 | no |
 | `handleRebuildCli` | `src/components/ExecutablesView.tsx:28` | no | 0 | 0 | 6 | no |
 | `handleBuildInstallers` | `src/components/ExecutablesView.tsx:47` | no | 0 | 0 | 5 | no |
-| `severityColor` | `src/components/FindingsView.tsx:10` | no | 1 | 1 | 0 | no |
-| `FindingsView` | `src/components/FindingsView.tsx:22` | yes | 0 | 0 | 41 | no |
-| `loadDetail` | `src/components/FindingsView.tsx:58` | no | 1 | 2 | 8 | no |
-| `runAction` | `src/components/FindingsView.tsx:86` | no | 3 | 7 | 7 | no |
-| `decisionTone` | `src/components/OverviewView.tsx:34` | no | 1 | 1 | 0 | no |
-| `OverviewView` | `src/components/OverviewView.tsx:53` | yes | 0 | 0 | 19 | no |
+| `severityColor` | `src/components/FindingsView.tsx:26` | no | 1 | 1 | 0 | no |
+| `FindingsView` | `src/components/FindingsView.tsx:38` | yes | 0 | 0 | 44 | no |
+| `loadDetail` | `src/components/FindingsView.tsx:82` | no | 1 | 2 | 10 | no |
+| `runAction` | `src/components/FindingsView.tsx:112` | no | 4 | 7 | 10 | no |
+| `decisionTone` | `src/components/OverviewView.tsx:35` | no | 1 | 1 | 0 | no |
+| `OverviewView` | `src/components/OverviewView.tsx:54` | yes | 0 | 0 | 19 | no |
 | `levelClass` | `src/components/ProcessingLogsView.tsx:33` | no | 1 | 1 | 0 | no |
 | `ProcessingLogsView` | `src/components/ProcessingLogsView.tsx:48` | yes | 0 | 0 | 45 | no |
 | `exportLogs` | `src/components/ProcessingLogsView.tsx:110` | no | 1 | 2 | 7 | no |
@@ -164,14 +182,18 @@ Total tracked functions: 171
 | `toggleExtension` | `src/components/ScanConfigView.tsx:160` | no | 1 | 1 | 3 | no |
 | `addExclusion` | `src/components/ScanConfigView.tsx:169` | no | 0 | 0 | 4 | no |
 | `renderTreeNodes` | `src/components/ScanConfigView.tsx:182` | no | 2 | 2 | 8 | no |
-| `formatBytes` | `src/components/WorkspacesView.tsx:43` | no | 1 | 3 | 2 | no |
-| `WorkspacesView` | `src/components/WorkspacesView.tsx:51` | yes | 0 | 0 | 58 | no |
-| `loadDirectory` | `src/components/WorkspacesView.tsx:92` | no | 1 | 5 | 6 | no |
-| `processBrowserFileList` | `src/components/WorkspacesView.tsx:112` | no | 1 | 2 | 17 | no |
-| `handleFolderInputChange` | `src/components/WorkspacesView.tsx:153` | no | 1 | 0 | 1 | no |
-| `handleDrop` | `src/components/WorkspacesView.tsx:159` | no | 1 | 0 | 3 | no |
-| `handleImportUploadedFiles` | `src/components/WorkspacesView.tsx:167` | no | 0 | 1 | 11 | no |
-| `handleImportHostPath` | `src/components/WorkspacesView.tsx:197` | no | 3 | 5 | 7 | no |
-| `handleImportGitRepo` | `src/components/WorkspacesView.tsx:225` | no | 0 | 1 | 11 | no |
-| `handleSwitchWorkspace` | `src/components/WorkspacesView.tsx:255` | no | 1 | 2 | 6 | no |
-| `handleDeleteWorkspace` | `src/components/WorkspacesView.tsx:274` | no | 1 | 1 | 6 | no |
+| `SecurityGateModal` | `src/components/SecurityGateModal.tsx:15` | yes | 0 | 0 | 21 | no |
+| `handleClaim` | `src/components/SecurityGateModal.tsx:35` | no | 1 | 0 | 11 | no |
+| `handleUnlock` | `src/components/SecurityGateModal.tsx:65` | no | 1 | 0 | 10 | no |
+| `handleLockNow` | `src/components/SecurityGateModal.tsx:87` | no | 0 | 1 | 5 | no |
+| `formatBytes` | `src/components/WorkspacesView.tsx:46` | no | 1 | 3 | 2 | no |
+| `WorkspacesView` | `src/components/WorkspacesView.tsx:54` | yes | 0 | 0 | 60 | no |
+| `loadDirectory` | `src/components/WorkspacesView.tsx:99` | no | 1 | 5 | 6 | no |
+| `processBrowserFileList` | `src/components/WorkspacesView.tsx:119` | no | 1 | 2 | 17 | no |
+| `handleFolderInputChange` | `src/components/WorkspacesView.tsx:160` | no | 1 | 0 | 1 | no |
+| `handleDrop` | `src/components/WorkspacesView.tsx:166` | no | 1 | 0 | 3 | no |
+| `handleImportUploadedFiles` | `src/components/WorkspacesView.tsx:174` | no | 0 | 1 | 11 | no |
+| `handleImportHostPath` | `src/components/WorkspacesView.tsx:204` | no | 3 | 5 | 7 | no |
+| `handleImportGitRepo` | `src/components/WorkspacesView.tsx:232` | no | 0 | 1 | 11 | no |
+| `handleSwitchWorkspace` | `src/components/WorkspacesView.tsx:262` | no | 1 | 2 | 6 | no |
+| `handleDeleteWorkspace` | `src/components/WorkspacesView.tsx:281` | no | 1 | 1 | 9 | no |
